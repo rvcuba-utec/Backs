@@ -1,0 +1,691 @@
+FILE: src/main/java/com/example/project/ProjectApplication.java
+package com.example.project;
+
+import org.springframework.boot.SpringApplication;
+import org.springframework.boot.autoconfigure.SpringBootApplication;
+
+@SpringBootApplication
+public class ProjectApplication {
+
+	public static void main(String[] args) {
+		SpringApplication.run(ProjectApplication.class, args);
+	}
+
+}
+\n---\n
+FILE: src/main/java/com/example/project/model/Sale.java
+package com.example.project.model;
+
+import jakarta.persistence.Entity;
+import jakarta.persistence.FetchType;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
+import jakarta.persistence.JoinColumn;
+import jakarta.persistence.ManyToOne;
+import jakarta.persistence.Table;
+import java.math.BigDecimal;
+import java.time.LocalDateTime;
+import lombok.AllArgsConstructor;
+import lombok.Data;
+import lombok.NoArgsConstructor;
+
+@Entity
+@Table(name = "sale")
+@Data
+@NoArgsConstructor
+@AllArgsConstructor
+public class Sale {
+
+    @Id
+    @GeneratedValue(strategy = GenerationType.UUID)
+    private String id;
+
+    private String sku;
+    private Integer units;
+    private BigDecimal price;
+    private String branch;
+    private LocalDateTime soldAt;
+
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "user_id")
+    private User seller;
+}
+\n---\n
+FILE: src/main/java/com/example/project/model/User.java
+package com.example.project.model;
+
+import com.example.project.enums.Role;
+import jakarta.persistence.Column;
+import jakarta.persistence.Entity;
+import jakarta.persistence.EnumType;
+import jakarta.persistence.Enumerated;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
+import jakarta.persistence.Table;
+import java.util.Collection;
+import java.util.List;
+import lombok.AllArgsConstructor;
+import lombok.Data;
+import lombok.NoArgsConstructor;
+import org.springframework.security.core.GrantedAuthority;
+import org.springframework.security.core.authority.SimpleGrantedAuthority;
+import org.springframework.security.core.userdetails.UserDetails;
+
+@Entity
+@Table(name = "users")
+@Data
+@NoArgsConstructor
+@AllArgsConstructor
+public class User implements UserDetails {
+
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Long id;
+
+    @Column(nullable = false, unique = true)
+    private String username;
+
+    @Column(nullable = false, unique = true)
+    private String email;
+
+    @Column(nullable = false)
+    private String password;
+
+    @Column(nullable = false, unique = true)
+    @Enumerated(EnumType.STRING)
+    private Role role;
+
+    private String branch;
+
+    // 1. Este es el método que te está dando el error
+    @Override
+    public Collection<? extends GrantedAuthority> getAuthorities() {
+        // Spring Security necesita los roles con el prefijo "ROLE_"
+        return List.of(new SimpleGrantedAuthority("ROLE_" + this.role.name()));
+    }
+
+    // 2. ¿La cuenta ha expirado? (True = No)
+    @Override
+    public boolean isAccountNonExpired() {
+        return true;
+    }
+
+    // 3. ¿La cuenta está bloqueada? (True = No)
+    @Override
+    public boolean isAccountNonLocked() {
+        return true;
+    }
+
+    // 4. ¿La contraseña ha expirado? (True = No)
+    @Override
+    public boolean isCredentialsNonExpired() {
+        return true;
+    }
+
+    // 5. ¿El usuario está activo? (True = Sí)
+    @Override
+    public boolean isEnabled() {
+        return true;
+    }
+}
+\n---\n
+FILE: src/main/java/com/example/project/repository/SaleRepository.java
+package com.example.project.repository;
+
+import com.example.project.model.Sale;
+import org.springframework.data.jpa.repository.JpaRepository;
+import org.springframework.stereotype.Repository;
+
+@Repository
+public interface SaleRepository extends JpaRepository<Sale, String> {}
+\n---\n
+FILE: src/main/java/com/example/project/repository/UserRepository.java
+package com.example.project.repository;
+
+import com.example.project.model.User;
+import java.util.Optional;
+import org.springframework.data.jpa.repository.JpaRepository;
+import org.springframework.stereotype.Repository;
+
+@Repository
+public interface UserRepository extends JpaRepository<User, Long> {
+    Optional<User> findByUsername(String username);
+    Boolean existsByUsername(String username);
+}
+\n---\n
+FILE: src/main/java/com/example/project/service/SaleService.java
+package com.example.project.service;
+
+import com.example.project.model.Sale;
+import com.example.project.repository.SaleRepository;
+import java.util.List;
+import org.springframework.stereotype.Service;
+
+@Service
+public class SaleService {
+
+    private final SaleRepository saleRepository;
+
+    public SaleService(SaleRepository saleRepository) {
+        this.saleRepository = saleRepository;
+    }
+
+    // Create sales
+    public Sale createSale(Sale sale) {
+        return saleRepository.save(sale);
+    }
+
+    // Get sales
+    public Sale getSaleById(String id) {
+        return saleRepository
+            .findById(id)
+            .orElseThrow(() ->
+                new RuntimeException("Sale not found with id: " + id)
+            );
+    }
+
+    public List<Sale> getAllSales() {
+        return saleRepository.findAll();
+    }
+
+    // Delete sales
+    public void deleteSale(String id) {
+        if (!saleRepository.existsById(id)) {
+            throw new RuntimeException(
+                "No se puede eliminar: Sale no encontrada con id: " + id
+            );
+        }
+        saleRepository.deleteById(id);
+    }
+}
+\n---\n
+FILE: src/main/java/com/example/project/service/AuthService.java
+package com.example.project.service;
+
+import com.example.project.dto.RegisterRequest;
+import com.example.project.model.User;
+import com.example.project.repository.UserRepository;
+import com.example.project.security.JwtUtil;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
+import org.springframework.stereotype.Service;
+
+@Service
+public class AuthService {
+
+    @Autowired
+    private UserRepository userRepository;
+
+    @Autowired
+    private BCryptPasswordEncoder passwordEncoder;
+
+    @Autowired
+    private JwtUtil jwtUtil; // <--- Inyectamos la utilidad
+
+    public User register(RegisterRequest registerRequest) {
+        if (userRepository.existsByUsername(registerRequest.getUsername())) {
+            throw new RuntimeException("El usuario ya existe");
+        }
+
+        User user = new User();
+        user.setUsername(registerRequest.getUsername());
+        user.setEmail(registerRequest.getEmail());
+        user.setRole(registerRequest.getRole());
+        user.setBranch(registerRequest.getBranch());
+
+        user.setPassword(passwordEncoder.encode(registerRequest.getPassword()));
+
+        return userRepository.save(user);
+    }
+
+    public String login(String username, String password) {
+        User user = userRepository
+            .findByUsername(username)
+            .orElseThrow(() -> new RuntimeException("Usuario no encontrado"));
+
+        if (!passwordEncoder.matches(password, user.getPassword())) {
+            throw new RuntimeException("Contraseña incorrecta");
+        }
+
+        // 4. Si la contraseña es correcta, generamos y devolvemos el TOKEN
+        return jwtUtil.generateToken(user.getUsername());
+    }
+}
+\n---\n
+FILE: src/main/java/com/example/project/service/UserService.java
+package com.example.project.service;
+
+import com.example.project.repository.UserRepository;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.security.core.userdetails.UserDetails;
+import org.springframework.security.core.userdetails.UserDetailsService;
+import org.springframework.security.core.userdetails.UsernameNotFoundException;
+
+public class UserService implements UserDetailsService {
+
+    @Autowired
+    private UserRepository userRepository;
+
+    @Override
+    public UserDetails loadUserByUsername(String username)
+        throws UsernameNotFoundException {
+        return userRepository
+            .findByUsername(username)
+            .orElseThrow(() ->
+                new UsernameNotFoundException(
+                    "Usuario no encontrado: " + username
+                )
+            );
+    }
+}
+\n---\n
+FILE: src/main/java/com/example/project/controller/SaleController.java
+package com.example.project.controller;
+
+import com.example.project.model.Sale;
+import com.example.project.service.SaleService;
+import java.util.List;
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.DeleteMapping;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RestController;
+
+@RestController
+@RequestMapping("/sales")
+public class SaleController {
+
+    private final SaleService saleService;
+
+    public SaleController(SaleService service) {
+        this.saleService = service;
+    }
+
+    @PostMapping
+    public ResponseEntity<Sale> create(@RequestBody Sale sale) {
+        Sale created = saleService.createSale(sale);
+        return ResponseEntity.status(201).body(created);
+    }
+
+    @GetMapping
+    public ResponseEntity<List<Sale>> getAll() {
+        return ResponseEntity.ok(saleService.getAllSales());
+    }
+
+    @GetMapping("/{id}")
+    public ResponseEntity<Sale> getById(@PathVariable String id) {
+        return ResponseEntity.ok(saleService.getSaleById(id));
+    }
+
+    @DeleteMapping("/{id}")
+    public ResponseEntity<Void> deleteById(@PathVariable String id) {
+        saleService.deleteSale(id);
+        return ResponseEntity.noContent().build();
+    }
+}
+\n---\n
+FILE: src/main/java/com/example/project/controller/AuthController.java
+package com.example.project.controller;
+
+import com.example.project.dto.AuthResponse;
+import com.example.project.dto.LoginRequest;
+import com.example.project.dto.RegisterRequest;
+import com.example.project.model.User;
+import com.example.project.service.AuthService;
+import jakarta.validation.Valid;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RestController;
+
+@RestController
+@RequestMapping("/auth")
+public class AuthController {
+
+    @Autowired
+    private AuthService authService;
+
+    @PostMapping("/register")
+    public ResponseEntity<?> register(
+        @Valid @RequestBody RegisterRequest request
+    ) {
+        try {
+            User newUser = authService.register(request);
+            return new ResponseEntity<>(newUser, HttpStatus.CREATED);
+        } catch (RuntimeException e) {
+            return ResponseEntity.badRequest().body(e.getMessage());
+        }
+    }
+
+    @PostMapping("/login")
+    public ResponseEntity<?> login(@RequestBody LoginRequest request) {
+        try {
+            String token = authService.login(
+                request.getUsername(),
+                request.getPassword()
+            );
+            return ResponseEntity.ok(new AuthResponse(token));
+        } catch (RuntimeException e) {
+            return ResponseEntity.status(HttpStatus.UNAUTHORIZED).body(
+                e.getMessage()
+            );
+        }
+    }
+}
+\n---\n
+FILE: src/main/java/com/example/project/controller/TestController.java
+package com.example.project.controller;
+
+import org.springframework.security.access.prepost.PreAuthorize;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RestController;
+
+@RestController
+@RequestMapping("/api")
+public class TestController {
+
+    @GetMapping("/publico")
+    public String publico() {
+        return "Este mensaje es público (si configuraste permitAll)";
+    }
+
+    @GetMapping("/protegido")
+    public String protegido() {
+        return "Si ves esto, tu TOKEN funciona correctamente.";
+    }
+
+    @GetMapping("/admin")
+    @PreAuthorize("hasRole('ADMIN')") // Busca ROLE_ADMIN
+    public String soloAdmin() {
+        return "Bienvenido, Administrador.";
+    }
+
+    @GetMapping("/branch")
+    @PreAuthorize("hasRole('BRANCH_USER')") // Busca ROLE_BRANCH_USER
+    public String soloBranch() {
+        return "Bienvenido, usuario de Sucursal.";
+    }
+}
+\n---\n
+FILE: src/main/java/com/example/project/dto/RegisterRequest.java
+package com.example.project.dto;
+
+import com.example.project.enums.Role;
+import jakarta.validation.constraints.Email;
+import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.NotNull;
+import jakarta.validation.constraints.Size;
+import lombok.Data;
+
+@Data
+public class RegisterRequest {
+
+    @NotBlank(message = "El username no puede estar vacio")
+    private String username;
+
+    @NotBlank(message = "El password no puede estar vacio")
+    @Size(min = 6, message = "El password debe tener mas de 6 caracteres")
+    private String password;
+
+    @Email
+    private String email;
+
+    @NotNull(message = "El rol es obligatorio (ADMIN o BRANCH_USER)")
+    private Role role;
+
+    @NotBlank(message = "Debes especificar la sucursal (branch)")
+    private String branch;
+}
+\n---\n
+FILE: src/main/java/com/example/project/dto/LoginRequest.java
+package com.example.project.dto;
+
+import jakarta.validation.constraints.NotBlank;
+import lombok.Data;
+
+@Data
+public class LoginRequest {
+
+    @NotBlank(message = "El nombre de usuario es requerido")
+    private String username;
+
+    @NotBlank(message = "La contraseña es requerida")
+    private String password;
+}
+\n---\n
+FILE: src/main/java/com/example/project/dto/AuthResponse.java
+package com.example.project.dto;
+
+import lombok.AllArgsConstructor;
+import lombok.Data;
+import lombok.NoArgsConstructor;
+
+@Data
+@AllArgsConstructor
+@NoArgsConstructor
+public class AuthResponse {
+
+    private String token;
+}
+\n---\n
+FILE: src/main/java/com/example/project/config/SecurityConfig.java
+package com.example.project.config;
+
+import com.example.project.security.JwtRequestFilter;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.context.annotation.Bean;
+import org.springframework.context.annotation.Configuration;
+import org.springframework.context.annotation.Lazy;
+import org.springframework.security.config.annotation.method.configuration.EnableMethodSecurity;
+import org.springframework.security.config.annotation.web.builders.HttpSecurity;
+import org.springframework.security.config.annotation.web.configuration.EnableWebSecurity;
+import org.springframework.security.config.http.SessionCreationPolicy;
+import org.springframework.security.core.userdetails.UserDetailsService;
+import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
+import org.springframework.security.web.SecurityFilterChain;
+import org.springframework.security.web.authentication.UsernamePasswordAuthenticationFilter;
+
+@Configuration
+@EnableWebSecurity // Importante para habilitar la seguridad web
+@EnableMethodSecurity // ESTA ES LA CLAVE: Permite usar @PreAuthorize en tus controllers
+public class SecurityConfig {
+
+    @Bean
+    @Lazy
+    public BCryptPasswordEncoder passwordEncoder() {
+        return new BCryptPasswordEncoder();
+    }
+
+    @Autowired
+    private JwtRequestFilter jwtRequestFilter;
+
+    @Bean
+    public SecurityFilterChain filterChain(HttpSecurity http) throws Exception {
+        http
+            .csrf(csrf -> csrf.disable()) // Correcto para APIs con JWT
+            .authorizeHttpRequests(
+                auth ->
+                    auth
+                        .requestMatchers("/auth/**")
+                        .permitAll() // Público
+                        .anyRequest()
+                        .authenticated() // Protegido
+            )
+            .sessionManagement(
+                session ->
+                    session.sessionCreationPolicy(
+                        SessionCreationPolicy.STATELESS
+                    ) //
+            );
+
+        // Tu filtro debe ir aquí para interceptar el token antes de que Spring pida usuario/pass
+        http.addFilterBefore(
+            jwtRequestFilter,
+            UsernamePasswordAuthenticationFilter.class
+        );
+
+        return http.build();
+    }
+
+    @Bean
+    public UserDetailsService userDetailsService(
+        com.example.project.repository.UserRepository userRepository
+    ) {
+        return username ->
+            userRepository
+                .findByUsername(username)
+                .orElseThrow(() ->
+                    new org.springframework.security.core.userdetails.UsernameNotFoundException(
+                        "Usuario no encontrado: " + username
+                    )
+                );
+    }
+}
+\n---\n
+FILE: src/main/java/com/example/project/enums/Role.java
+package com.example.project.enums;
+
+public enum Role {
+    ADMIN,
+    BRANCH_USER,
+}
+\n---\n
+FILE: src/main/java/com/example/project/security/JwtUtil.java
+package com.example.project.security;
+
+import io.jsonwebtoken.Jwts;
+import io.jsonwebtoken.SignatureAlgorithm;
+import io.jsonwebtoken.security.Keys;
+import java.security.Key;
+import java.util.Date;
+import org.springframework.stereotype.Component;
+
+@Component
+public class JwtUtil {
+
+    // Esta es la "llave maestra" para firmar los tokens.
+    // En un hackathon real, esto iría en application.properties
+    private final Key key = Keys.secretKeyFor(SignatureAlgorithm.HS256);
+
+    // Tiempo de vida del token (ejemplo: 10 horas)
+    private final long expirationTime = 36_000_000;
+
+    public String generateToken(String username) {
+        return Jwts.builder()
+            .setSubject(username)
+            .setIssuedAt(new Date())
+            .setExpiration(
+                new Date(System.currentTimeMillis() + expirationTime)
+            )
+            .signWith(key)
+            .compact();
+    }
+
+    public String extractUsername(String token) {
+        return Jwts.parserBuilder()
+            .setSigningKey(key)
+            .build()
+            .parseClaimsJws(token)
+            .getBody()
+            .getSubject();
+    }
+
+    public boolean validateToken(String token, String username) {
+        final String extractedUsername = extractUsername(token);
+        return (extractedUsername.equals(username) && !isTokenExpired(token));
+    }
+
+    private boolean isTokenExpired(String token) {
+        return Jwts.parserBuilder()
+            .setSigningKey(key)
+            .build()
+            .parseClaimsJws(token)
+            .getBody()
+            .getExpiration()
+            .before(new Date());
+    }
+}
+\n---\n
+FILE: src/main/java/com/example/project/security/JwtRequestFilter.java
+package com.example.project.security;
+
+import jakarta.servlet.FilterChain;
+import jakarta.servlet.ServletException;
+import jakarta.servlet.http.HttpServletRequest;
+import jakarta.servlet.http.HttpServletResponse;
+import java.io.IOException;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.context.annotation.Lazy;
+import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
+import org.springframework.security.core.context.SecurityContextHolder;
+import org.springframework.security.core.userdetails.UserDetails;
+import org.springframework.security.core.userdetails.UserDetailsService;
+import org.springframework.security.web.authentication.WebAuthenticationDetailsSource;
+import org.springframework.stereotype.Component;
+import org.springframework.web.filter.OncePerRequestFilter;
+
+@Component
+public class JwtRequestFilter extends OncePerRequestFilter {
+
+    @Autowired
+    @Lazy
+    private UserDetailsService userDetailsService;
+
+    @Autowired
+    private JwtUtil jwtUtil;
+
+    @Override
+    protected void doFilterInternal(
+        HttpServletRequest request,
+        HttpServletResponse response,
+        FilterChain chain
+    ) throws ServletException, IOException {
+        final String authorizationHeader = request.getHeader("Authorization");
+
+        String username = null;
+        String jwt = null;
+
+        // El token siempre debe venir como "Bearer <token>"
+        if (
+            authorizationHeader != null &&
+            authorizationHeader.startsWith("Bearer ")
+        ) {
+            jwt = authorizationHeader.substring(7);
+            username = jwtUtil.extractUsername(jwt); // Debes añadir este método a tu JwtUtil
+        }
+
+        if (
+            username != null &&
+            SecurityContextHolder.getContext().getAuthentication() == null
+        ) {
+            UserDetails userDetails =
+                this.userDetailsService.loadUserByUsername(username);
+
+            if (jwtUtil.validateToken(jwt, userDetails.getUsername())) {
+                UsernamePasswordAuthenticationToken authentication =
+                    new UsernamePasswordAuthenticationToken(
+                        userDetails,
+                        null,
+                        userDetails.getAuthorities()
+                    );
+                authentication.setDetails(
+                    new WebAuthenticationDetailsSource().buildDetails(request)
+                );
+                SecurityContextHolder.getContext().setAuthentication(
+                    authentication
+                );
+            }
+        }
+        chain.doFilter(request, response);
+    }
+}
+\n---\n

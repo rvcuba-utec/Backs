@@ -1,0 +1,1743 @@
+---
+title: "HIPOTESIS"
+format: html
+editor: visual
+---
+
+## Quarto
+
+Quarto enables you to weave together content and executable code into a finished document. To learn more about Quarto see <https://quarto.org>.
+
+## Running Code
+
+When you click the **Render** button a document will be generated that includes both content and the output of embedded code. You can embed code like this:
+
+```{r}
+1 + 1
+```
+
+You can add options to executable code like this
+
+```{r}
+#| echo: false
+2 * 2
+```
+
+The `echo: false` option disables the printing of code (only output is displayed).
+
+```{r}
+library(readr)
+library(plyr)
+library(dplyr)
+library(tidyr)
+library(tidyverse)
+```
+
+**¿Que son hipótesis?**
+
+Las hipótesis estadísticas son **proposiciones** que se plantean **referidas a la población** y que luego deben ser verificadas como verdaderas o falsas.
+
+Ejemplos:
+
+-   $\overline{X}>2$ No es proposición estadística. (porque se está planteando algo para la media de una muestra)
+
+-   $\mu > 2$ Si es proposición estadística. (porque se plantea algo para la media poblacional)
+
+-   $S\le 4$ No es proposición estadística. (porque se esta usando desviación muestral)
+
+-   $\sigma \le 4$ Si es proposición estadística. (porque se esta usando desviación poblacional)
+
+-   $\mu\le\overline{x}$ Aqui se entiende como que : la media de la población resulto ser a lo mas la media muestral.
+
+Estas hipótesis sirven **para tomar mejores decisiones**, mediante un procedimiento técnico estadístico.
+
+Ejemplos:
+
+1\) El día de elecciones las encuestadoras afirman que **entre las personas que han encuestado** se ha obtenido que a lo mas el 40% votó por el candidato A.
+
+-   Esta proposición plantea algo que es válido solo para la muestra ==\> *No es hipótesis estadística.*
+
+2\) En una farmacia **se hace un inventario** y el administrador afirma que la cantidad promedio de medicinas para la gripe que posee la farmacia, supera a 500 unidades.
+
+Esto **si es hipótesis estadística** *pues se está haciendo inventario y lo que se plantea es referido a la población*.
+
+***Cuando se quiere enunciar hipótesis , debe plantearse dos proposiciones contrarias***
+
+&&&&&&&&&&&&&&&&&&&&&&
+
+Proposición 1: " El Final será difícil"
+
+Proposición 2: " El Final no será difícil"
+
+&&&&&&&&&&&&&&&&&&&&&&
+
+Dicho en mayo del 2025:
+
+Proposición 1: Perú si clasifica al mundial.
+
+Proposición 2: Perú no clasifica al mundial.
+
+&&&&&&&&&&&&&&&&&&&&&&
+
+Una de las proposiciones que se enuncia se llamará ***Hipótesis nula*** (Ho) y la otra
+
+***Hipótesis alterna (Ha o H1)***
+
+*Nosostros escribimos con Ho y Ha.*
+
+**OJITO - OJITO:** Primero se enuncia Ho (nula), luego se enuncia Ha (alterna).
+
+## Hipótesis nula y alternativa
+
+::: incremental
+-   **Las pruebas de hipótesis** se utilizan para poner a prueba si una afirmación acerca de un parámetro poblacional $\Theta$ debe ser rechazada.
+
+-   La **hipótesis nula**, denotada $H_{0}$, es un supuesto tentativo acerca del parámetro poblacional $\Theta$ . Aquí por lo general se debe incluir: $\le, \ge,=.$
+
+-   La **hipótesis alternativa**, denotada $H_{a}$ , debe ser la afirmación opuesta de la hipótesis nula. Aquí se debe colocar lo contrario de lo usado en la nula: $>, <, \ne.$
+
+-   En el procedimiento de prueba de hipótesis se usan datos muestrales para poner a prueba dos afirmaciones inferenciales opuestas indicadas por Ho y Ha.
+:::
+
+**Resumen:**
+
+-   Ho: $\ge$, $\le$, $=$
+
+-   Ha: $<$, $>$, $\ne$
+
+Ejemplos:
+
+1\) Se sospecha que el porcentaje de analfabetismo en el Perú es **a lo mas 5%**.
+
+$$
+Ho: \pi \le 0.05.
+$$
+
+$$
+Ha: \pi >0.05
+$$
+
+2\) Se sospecha que la nota promedio de toda la sección en el parcial **será menos de 13.**
+
+$$
+Ho:\mu \ge 13
+$$
+
+$$
+Ha: \mu < 13
+$$
+
+## Formulación de las hipótesis
+
+::: incremental
+-   No siempre es obvio cómo formular las hipótesis $H_{0}$ y $H_{a}$.
+
+-   Se debe tener cuidado en estructurarlas de manera apropiada para que la conclusión de la prueba de hipótesis proporcione la información deseada.
+
+-   **El contexto de la situación es muy importante para determinar cómo deben formularse las hipótesis**.
+
+-   En algunas situaciones es más fácil identificar la $H_{a}$ primero y luego $H_{0}$.
+:::
+
+## Ejemplos:
+
+## 1) La hipótesis alternativa como hipótesis de investigación
+
+-   Un nuevo método de enseñanza ha sido desarrollado y los autores desean compararlo con los métodos existentes. Se desea determinar si el nuevo método es mejor o no.
+
+-   **Hipótesis alternativa** $H_{a}$: El nuevo método ***es mejor*** que el método actual.
+
+-   **Hipótesis nula** $H_{0}$: El nuevo método ***no es mejor*** que el método actual.
+
+***Bien planteado** será, escribir primero Ho y debajo el Ha. así:*
+
+-   $H_{0}$: El nuevo método ***no es mejor*** que el método actual.
+-   $H_{a}$: El nuevo método ***es mejor*** que el método actual.
+
+## Ejemplo: La hipótesis alternativa como hipótesis de investigación
+
+-   Se propone un nuevo programa de incentivos para vendedores de un determinado producto esperando un aumento de las ventas. Se desea determinar si el nuevo programa de capacitación es efectivo o no.
+
+    **Hipótesis nula** $H_{0}$: El nuevo programa no es efectivo.
+
+    **Hipótesis alternativa** $H_{a}$: El nuevo programa es efectivo.
+
+## Ejemplo: La hipótesis alternativa como hipótesis de investigación
+
+Se desarrolla un nuevo medicamento **para bajar la presión** sanguínea. Se desea comparar los efectos contra otros medicamentos existentes.
+
+-   **Hipótesis alternativa** $H_{a}$: El nuevo medicamento si ***baja la presión*** sanguínea más que el existente (es mejor)
+
+-   **Hipótesis nula** $H_{0}$: El nuevo medicamento ***no baja la presión*** sanguínea más que el existente. (no es mejor)
+
+    Para esta bien planteado se debe dar así:
+
+    $H{o}$: El nuevo medicamento ***no baja la presión*** sanguínea más que el existente ( no es mejor)
+
+    $H_{a}$: El nuevo medicamento ***baja la presión*** sanguínea más que el existente (es mejor)
+
+## Ejemplo: La hipótesis nula como un supuesto para ser rebatido
+
+1\) La etiqueta de una gaseosa afirma que contiene $0.5 l$
+
+-   **Hipótesis nula**
+
+    $H_{0}$: El supuesto es significativamente correcto. Es decir: $\mu = 0.5 \text{ l}$
+
+    **Hipótesis alternativa**
+
+    $H_{a}$: No hay suficiente evidencia para afirmar lo que se indica. Es decir: $\mu \ne 0.5 \text{ l}$
+
+2\) La etiqueta de una gaseosa afirma que contiene $1 l$. ¿Estarán estafando al cliente?
+
+**Hipótesis nula**
+
+-   $H_{0}$: $\mu \ge 1 \text{ l}$. No están estafando
+
+    **Hipótesis alternativa**
+
+    $H_{a}$: $\mu < 1 \text{ l}$ . Están estafando
+
+3\) La etiqueta de una gaseosa afirma que contiene $2 l$. ¿Estarán los clientes beneficiándose del producto?
+
+-   **Hipótesis nula**
+
+    $H_{0}$: $\mu \le 2 \text{ l}$. No se están beneficiando los clientes.
+
+    **Hipótesis alternativa**
+
+    $H_{a}$: $\mu > 2 \text{ l}$. Se están beneficiando los clientes.
+
+## Ejemplos: Control de calidad
+
+**Una empresa que fabrica llantas quiere poder afirmar que sus llantas duran como mínimo 28.000 millas en promedio. Sin embargo, tiene fuertes sospechas de que no están logrando ese objetivo. La empresa quiere realizar un estudio que involucra toma de datos para poner a prueba dicha hipótesis. Plantee las hipótesis nula y alternativa para este contexto. Piense cómo recolectaría los datos para poner a prueba dichas hipótesis en este contexto particular**
+
+## Hipótesis
+
+Como mínimo 28000 ==\> x \>=28000
+
+$$
+\begin{align*}
+& H_{0}: \text{ El tiempo de vida promedio de las llantas es por lo menos 28000 millas }\\
+& H_{a}: \text{ El tiempo de vida promedio de las llantas es inferior  a 28000 millas }
+\end{align*}
+$$
+
+En símbolos:
+
+$$
+Ho: \mu \ge 28000
+$$
+
+$$
+Ha: \mu < 28000
+$$
+
+**¿Qué más necesitamos para inferir cuál de estas hipótesis puede rechazarse?**
+
+Se debe establecer un criterio estadístico bajo el cual podamos decidir cuándo la diferencia del tiempo de vida promedio de las llantas es lo "suficientemente más grande que 28000 millas" para rechazar $H_{0}$.
+
+## Resumen: Hipótesis nula vs Hipótesis alternativa
+
+| Prueba de Cola inferior (Unilateral izquierda) | Cola superior (Unilateral derecha) | Dos colas (Bilateral) |
+|----|----|----|
+| $H_{0}: \Theta \geq \Theta_{0}$ | $H_{0}: \Theta \leq \Theta_{0}$ | $H_{0}: \Theta = \Theta_{0}$ |
+|  |  |  |
+| $H_{a}: \Theta < \Theta_{0}$ | $H_{a}: \Theta > \Theta_{0}$ | $H_{a}: \Theta \neq \Theta_{0}$ |
+
+# TIPOS DE ERRORES AL TOMAR UNA DECISIÓN
+
+Si tenemos que decidirnos **entre Elegir A o elegir B**, se tienen 4 posibilidades de ocurrencias , al tomar una decisión:
+
++------------------------+---------------------------------------------------------------+---------------------------------------------------------------+
+|                        | La realidad                                                   | La realidad                                                   |
++========================+===============================================================+===============================================================+
+| **Decisión que tomas** | **Ho es Verdadero**                                           | **Ho es Falso**                                               |
++------------------------+---------------------------------------------------------------+---------------------------------------------------------------+
+| **Rechazar Ho**        | ***Error Tipo 1**:* *rechazar Ho cuando en realidad Ho es V.* | No es Error.                                                  |
+|                        |                                                               |                                                               |
+| *(Aceptar Ha)*         |                                                               |                                                               |
++------------------------+---------------------------------------------------------------+---------------------------------------------------------------+
+| **Aceptar Ho**         | No es Error                                                   | ***Error Tipo 2:*** aceptar Ho cuando en realidad Ho es Falso |
+|                        |                                                               |                                                               |
+| (Rechazo Ha)           |                                                               |                                                               |
++------------------------+---------------------------------------------------------------+---------------------------------------------------------------+
+
+Cuando se va a elegir entre dos posibilidades opuestas, al tomar una decisión, se tiene dos casos buenos y dos casos malos.
+
+Ejemplo:
+
+Carlos es un paracaidista novato y el no revisó su mochila. Como el avión ya va a partir, se confía en la versión que le dice su amigo Pedro: " Yo revise tu equipo y ya está correcto".
+
+Carlos hace caso y sube al avión dispuesto a lanzarse, confiando en Pedro.
+
+ENUNCIAR LOS 2 TIPOS DE ERRORES.
+
+Solución:
+
+**Ho: El equipo de paracaidismo esta bien instalado (funciona bien) ( Me lanzo)**
+
+**Ha: El equipo de paracaidismo está mal instalado ( funciona mal) (No me lanzo)**
+
+ERROR TIPO i: "Rechazo Ho cuando en realidad , Ho es Verdadero"
+
+"creo que mi equipo esta mal instalado, pero en realidad si está bien instalado, pero yo no lo sabía".
+
+ERROR TIPO ii: " Acepto Ho cuando en realidad, Ho es Falso"
+
+"Creo que el equipo está bien instalado, pero en realidad está mal instalado, pero yo no lo sabía"
+
+Aquí el error mas grave es el TIPO II.
+
+Nota:
+
+$$
+P(ET1)=\alpha : \text{nivel de significación}\rightarrow \alpha=\text{P(Rech. Ho| Ho es V})
+$$
+
+$$
+P(ET2)= \beta \rightarrow \beta = \text{P(Aceptar Ho | Ho es F})
+$$
+
+$$
+\text{Potencia de la prueba}= 1-P(ET2)=1-\beta =\text{P(Rechazar Ho | Ho es F})\\
+\text{Nivel de confianza}=1-P(ET1)=1-\alpha
+$$
+
+NOTA:
+
+-   alfa y beta no necesariamente suman 1.
+
+-   alfa y beta son opuestos. Cuando uno aumenta, el otro baja.
+
+-   alfa y la potencia , si suman 1.
+
+-   alfa y beta , ambos en simultaneo se reducen, cuando se toma cada vez muestras mas grandes.
+
+**PROCEDIMIENTO DE PRUEBA DE HIPOTESIS**
+
+**PRUEBA DE UNA MEDIA**
+
+1\) Lo primero es **plantear las hipótesis** de medias:
+
+**Caso "mayor que"**
+
+$$
+H_{0}: \mu \leq \mu_{0}\\
+H_{a}: \mu > \mu_{0}
+$$ **Caso "menor que"** $$
+H_{0}: \mu \geq \mu_{0}\\
+H_{a}: \mu < \mu_{0}
+$$ **Caso "diferente"** $$
+H_{0}: \mu = \mu_{0}\\
+H_{a}: \mu \neq \mu_{0}
+$$
+
+2\) **ESTADÍSTICO DE PRUEBA:** *Considerando que **no se conoce la desviación poblacional*** $\sigma$**,** pero si se conoce la desviación muestral ***S*** ==\> Usar T student:
+
+$$
+To=\frac{\overline{x}-\mu o}{\frac{S}{\sqrt{n}}}
+$$
+
+## 3) Región de rechazo:
+
+Corresponde graficar una curva de T student. *El área debajo de la curva siempre es 1*. **Dependiendo de Ha**, debe sombrearse una o dos colas de la T. **Esta área sombreada** ***representa la Región de rechazo de Ho y su área total sombreada es ALFA. El área no sombreada es para no rechazar Ho.***
+
+-   Cuando en Ha se tiene: \> entonces se sombrea la cola derecha, desde un valor **VCd** (valor crítico): $VCd=T(n-1,1-\alpha) =qt(1-\alpha, n-1)$
+
+-   Cuando en Ha se tiene: \< entonces se sombrea la cola izquierda, desde un valor **VCi** (valor crítico): $VCi=T(n-1,\alpha) =qt(\alpha, n-1)$
+
+-   Cuando en Ha se tiene: $\ne$ entonces se sombrea ambas colas, comenzando en los valores críticos: $VCd=T(n-1,1-\alpha /2)$ y $VCi=T(n-1, \alpha/2 )=qt(\alpha /2, n-1)$
+
+4\) **Decisión:**
+
+\* Si el estadístico de prueba To cae en la región sombreada ==\> Rechazas Ho (Tomas Ha)
+
+\* Si el estadístico de prueba To no cae en la región sombreada ==\> No rechazo Ho (Acepto Ho)
+
+*Fin del procedimiento de hipótesis.*
+
+**NOTA:** En el caso en que **si se conozca** $\sigma$ ==\> cambiar T student por Z (normal estándar)
+
+$$
+Z=\frac{\overline{x}-\mu_o}{\frac{\sigma}{\sqrt{n}}}
+$$
+
+&&&&&&&&&&&&&&&&&&&&&&&&&.
+
+**P- Valor**:
+
+Es una probabilidad que permite obtener rápidamente la decisión, ya que se puede obtener con los códigos de R.
+
+-   Si **Ha: \>** ==\> $P-valor = P(T(n-1) > To)$ o $\text{P - valor}=P(Z> Zo)$
+-   Si **Ha: \<** ==\> $P-valor = P(T(n-1) < To)$ o $P - valor = P(Z < Zo)$
+-   Si **Ha:** $\ne$ ==\> $P-valor = 2P(T(n-1) > |To|)$ o $\text{P-valor}=2P(Z> |Zo|)$
+
+NOTA:\
+
+-   Si $p-valor < \alpha$ entonces RECHAZAR Ho.
+
+<!-- -->
+
+-   Si $p-valor >\alpha$ entonces NO RECHAZAR Ho.
+
+&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&
+
+Problema 1:
+
+En una planta azucarera, su producto principal son bolsas de azúcar de 1 kilo. El administrador desea comprobar si la máquina que hace el embolsado está correcta o no. Para ello ha tomado 36 bolsas de azucar de 1 kilo y al pesarlos ha obtenido un peso promedio de 0.98 kilos y una desviación muestral de 0.08 kilos.
+
+Con 5 % de significación ¿ puede afirmarse que la máquina está fallando?
+
+1\) Hipótesis:
+
+$$
+Ho: \mu = 1kilo...(no.falla)\\
+Ha: \mu \ne 1kilo...(si.falla)
+$$
+
+2\) Estadístico de prueba:
+
+$$
+To= \frac{0.98-1}{0.08/\sqrt{36}}=-1.5
+$$
+
+3\) Región de rechazo: Es una grafica de T, donde se sombrea ambas colas y cada region sombreada tiene área de 0.025.
+
+VCD= T(0.975,35) =2.03
+
+VCI=T(0.025,35) = -2.03
+
+```{r}
+qt(0.975,35)
+```
+
+La gráfica de la región crítica:
+
+```{r}
+# Nivel de significancia
+alpha <- 0.05
+#muestra:
+n=36
+
+# Valores críticos
+T_crit <- qt(1 - alpha/2, n-1)
+
+# Eje x
+x <- seq(-4, 4, length = 1000)
+
+# Densidad de T(n-1)
+y <- dt(x, n-1)
+
+# Grafica principal
+plot(x, y, type = "l", lwd = 3,
+     main = "Región crítica - Prueba bilateral",
+     xlab = "t",
+     ylab = "f(t)")
+
+# =========================
+# Cola izquierda
+# =========================
+x_left <- seq(-4, -T_crit, length = 300)
+y_left <- dt(x_left,n-1)
+
+polygon(c(x_left, rev(x_left)),
+        c(y_left, rep(0, length(y_left))),
+        col = rgb(1,0,0,0.4),
+        border = NA)
+
+# =========================
+# Cola derecha
+# =========================
+x_right <- seq(T_crit, 4, length = 300)
+y_right <- dt(x_right, n-1)
+
+polygon(c(x_right, rev(x_right)),
+        c(y_right, rep(0, length(y_right))),
+        col = rgb(1,0,0,0.4),
+        border = NA)
+
+# Líneas críticas
+abline(v = c(-T_crit, T_crit),
+       col = "red",
+       lwd = 2,
+       lty = 2)
+
+# Texto
+text(-T_crit, 0.05,
+     labels = round(-T_crit,2),
+     pos = 2,
+     col = "red")
+
+text(T_crit, 0.05,
+     labels = round(T_crit,2),
+     pos = 4,
+     col = "red")
+
+# Etiquetas de regiones
+text(-2.8, 0.02, "Rechazo H0", col = "darkred")
+text(2.8, 0.02, "Rechazo H0", col = "darkred")
+text(0, 0.15, "No rechazo H0", col = "blue")
+```
+
+4\) Decisión: Como $To = -1.5$ no está en la región sombreada ==\> No rechazo Ho: Con 5% de significación afirmo que la máquina no falla. No hay evidencias de que falle.
+
+**¿Cuál es el Proceso de Prueba de las hipótesis?**
+
+1\) Plantear las hipótesis.
+
+2\) Estadístico de prueba:
+
+$$
+To = \frac{\overline{x}- \mu_o}{S/\sqrt{n}}\\
+Zo = \frac{\overline{x}- \mu_o}{\sigma /\sqrt{n}}
+$$
+
+3\) Graficar o describir la región crítica o la región de rechazo de Ho: la parte sombreada indica el Rechazo de Ho. La parte no sombreada es el No rechazo de Ho. Aqui debe calcularse el valor crítico, que es calculado con *`qt`* o *`qnorm`* usando siempre como probabilidad , el área total que hay a su izquierda.
+
+4\) Decisión:
+
+-   Si el estadístico de prueba cae en la región sombreada ==\> Rechazo Ho (Las evidencias confirman que sucederá lo de Ha)
+
+-   Si el estadístico de prueba cae en la región no sombreada ==\> No rechazo ho ( No hay evidencias de que sucederá Ha, es decir se espera que suceda ho)
+
+**Problema 2:**
+
+En el ejemplo anterior: para que valores de $\overline{x}$ se acepta Ho. Con los datos del el ejemplo.
+
+Solución:
+
+En el ejemplo las hipotesis son:
+
+1\) Hipótesis:
+
+$$ Ho: \mu = 1kilo...(no.falla)\\ Ha: \mu \ne 1kilo...(si.falla) $$
+
+2\) Estadístico de prueba:
+
+$$ To= \frac{\overline{x}-1}{0.08/\sqrt{36}} $$
+
+3\) Región de rechazo: Es una grafica de T, donde se sombrea ambas colas y cada region sombreada tiene área de 0.025.
+
+VCD= T(0.975,35) =2.03
+
+VCI=T(0.025,35) = -2.03
+
+En este problema me piden los valores de la media muestral, para aceptar Ho , es decir para no rechazar Ho. Luego el Estadistico de prueba debe caer en la región no sombreada:
+
+$$
+-2.03<To < 2.03 \rightarrow -2.03<\frac{\overline{x}-1}{0.08/6} <2.03\\
+-0.0271<\overline{x}-1<0.0271\\
+0.9729< \overline{x} < 1.0271
+$$
+
+**Problema 3:**
+
+Del ejemplo 1:
+
+Calcule el P-valor de la prueba estadística del problema.
+
+Solución:
+
+Ya se tiene que:
+
+-   Cuando **Ha:** $\ne$ ==\> $P-valor = 2P(T(n-1) > |To|)$
+
+P-valor= 2P(T(35)\>\|-1.5\|) = 2P(T(35) \> 1.5)
+
+```{r}
+Pvalor<-2*pt(1.5,35, lower.tail=F)
+Pvalor
+```
+
+Pvalor = 0.14258.
+
+Pero recordar:
+
+Si Pvalor \< Alfa ==\> Rechazar Ho
+
+Si Pvalor \> Alfa ==\> No rechazo Ho
+
+Aqui se tiene:
+
+Pvalor =0.14258 \> Alfa=0.05 ==\> **No rechazo Ho:** Acepto Ho ==\> Con 5% de significación , no hay evidencias de que la maquina esté fallando. Todo indica que no falla.
+
+&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&
+
+Consideremos el data frame: *Asistentestaller.csv.*
+
+Lectura de la data:
+
+```{r}
+DF<- read_csv("Asistentestaller (5).csv")
+DF
+```
+
+La data tiene 2039 filas.
+
+Vamos a eliminar todas las filas (observaciones) que contengan algun NA.
+
+```{r}
+DFL<-drop_na(DF)  
+# se halla asi  "data frame limpio"
+DFL
+```
+
+DFL tiene 1443 filas.
+
+**Problema 1:**
+
+```{r}
+# Seleccionen una  muestra  de tamaño 50 sin reposición  de DFL  y usando 10% de significación, ¿puede afirmarse que la edad promedio de asistentes al taller es superior a 19 años? 
+
+```
+
+**Solución.**
+
+# Seleccionando una muestra de tamaño 50:
+
+```{r}
+n=50
+#MDFL<- sample_n(DFL,n,replace=FALSE) # al poner FALSE será sin reemplazo
+# Sin reemplazo: sacar un elemento y no devolverlo.
+#MDFL   #muestra del data frame limpio
+```
+
+```{r}
+ MDFL  # esta es la muestra con la cual debo trabajar de tamaño 50
+
+```
+
+# Esta muestra tienes que descargar a la computadora poniéndole un nombre, mediante:
+
+```{r}
+write.csv(MDFL,"muestraDFL.csv")
+```
+
+*DFLmuestra* ya está en formato csv.
+
+Ahora lo invocamos:
+
+```{r}
+ML<-read_csv("muestraDFL.csv")  # ya no se pone csv, pues ya está en csv.
+ML  # muestra limpia
+```
+
+y ya se puede trabajar con esta muestra seleccionada ML.
+
+y les comparto la muestra ML a mis compañeros o integrantes del grupo y tambien al teacher , en el proyecto.
+
+&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&
+
+Problema 5:
+
+Seleccionen una muestra de tamaño 50 sin reposición de DFL de y **usando 10% de significación,** ¿puede afirmarse que la edad promedio de asistentes al taller es superior a 19 años?
+
+SOLUCIÓN:
+
+¿La edad promedio de asistentes es mayor a 19?
+
+Alfa=0.10 ==\> confianza = 0.90
+
+n=50
+
+1\) **HIPOTESIS:**
+
+$$
+Ho: \mu _{edad.promedio.de. asistentes}\le 19
+$$
+
+$$
+Ha: \mu _{edad.promedio.de. asistentes}> 19$$
+
+2\) Cuando se tenga un data frame ML: LO HACEMOS USANDO ***t.test:***
+
+```{r}
+t.test(ML$Edad, mu=19, alternative = "greater", conf.level =0.90 )
+```
+
+De este reporte se tiene:
+
+-   IC unilateral derecho: $\mu > 18.81132$
+
+-   Estadístico de prueba: To= 0.22723
+
+-   Grados de libertad = GL= n-1 = 49
+
+-   $\overline{x}=19.04$
+
+-   ***p-valor: 0.4106***
+
+    Este p- valor nos da otra manera de hacer la prueba de hipótesis:
+
+*Si el p-valor \< Alpha ==\> Rechazas Ho (tomas Ha)*
+
+*Si el p-valor \> Alpha ==\>No rechazas Ho (tomas Ho)*
+
+Como Alpha=0.10\
+==\> ***p-valor: 0.4106\>***Alpha=0.10 ==\> **No Rechazo Ho** (Acepto Ho) ==\> Con 10% de significación **no hay evidencias** de que la edad promedio de asistentes pasa de 19 años ==\> es decir, todo indica que la edad promedio sería a lo mas 19 años.
+
+&&&&&&&&&
+
+**Hasta aqui hoy viernes.**
+
+**Segunda forma (lo tradicional)**
+
+Alfa= 0.10
+
+**Hipótesis:**
+
+Ho: $\mu \le 19$
+
+Ha: $\mu> 19$
+
+**Estadístico:**
+
+```{r}
+n=50
+muo=19
+media<-mean(ML$Edad, na.rm=T)
+desv<-sd(ML$Edad, na.rm=T)
+media
+desv
+To<-(media -muo)/(desv/sqrt(n))
+To
+```
+
+$$
+To=\frac{\overline{x}-\mu_o}{\frac{S}{\sqrt{n}}}=\frac{19.04-19}{1.2447/\sqrt{50}}=0.22772
+$$
+
+**Región crítica (RC)**: Es una curva simétrica sombreada en su cola derecha. Cuya área es alfa = 0.10.
+
+Dado que ***Ha: \> ==\>*** entonces la RC es *sombreado a la derecha.*
+
+**Valor crítico:** Es el borde de la región sombreada y siempre lleva el área total hacia la izquierda: *T(1- alfa, n-1)*= T(0.90, 49)
+
+```{r}
+qt(0.90, 49)
+```
+
+Valor crítico=1.299
+
+Gráfico de la región crítica:
+
+```{r}
+# Nivel de significancia
+alpha <- 0.10
+#muestra:
+n=50
+
+# Valores críticos
+T_crit <- qt(1 - alpha, n-1)
+
+# Eje x
+x <- seq(-4,4,  length = 1000)
+
+# Densidad de T(n-1)
+y <- dt(x, n-1)
+
+# Grafica principal
+plot(x, y, type = "l", lwd = 3,
+     main = "Región crítica - Prueba unilateral derecha",
+     xlab = "t",
+     ylab = "f(t)")
+
+# =========================
+# Cola izquierda
+# =========================
+# x_left <- seq(-4, -T_crit, length = 300)
+# y_left <- dt(x_left,n-1)
+
+#polygon(c(x_left, rev(x_left)),
+#       c(y_left, rep(0, length(y_left))),
+#        col = rgb(1,0,0,0.4),
+#        border = NA)
+
+# =========================
+# Cola derecha
+# =========================
+x_right <- seq(T_crit, 4, length = 300)
+y_right <- dt(x_right, n-1)
+
+polygon(c(x_right, rev(x_right)),
+        c(y_right, rep(0, length(y_right))),
+        col = rgb(1,0,0,0.4),
+        border = NA)
+
+# Líneas críticas
+abline(v = c(T_crit),
+       col = "red",
+       lwd = 2,
+       lty = 2)
+
+# Texto
+#text(-T_crit, 0.05,
+#     labels = round(T_crit,2),
+#    pos = 2,
+#     col = "red")
+
+text(T_crit, 0.10,
+     labels = round(T_crit,2),
+     pos = 4,
+     col = "red")
+
+# Etiquetas de regiones
+#text(-2.8, 0.02, "Rechazo H0", col = "darkred")
+text(2.8, 0.02, "Rechazo H0", col = "darkred")
+text(0, 0.15, "No rechazo H0", col = "blue")
+```
+
+Valor crítico= 1.299
+
+Decisión: Como To=0.2277no *está en la región sombreada* ==\> no *Rechazo Ho*:
+
+Tomo Ho==\> Con 10% de significación no hay evidencias de que la edad promedio de asistentes supera a 19 años.
+
+## En general:
+
+***Si P-valor \< alfa ==\> Rechazas Ho (Acepto Ha)***
+
+***Si P-valor \> alfa ==\> No rechazas Ho (Acepto Ho)***
+
+&&&&&&&&&&&&&&&&&&&&&
+
+&&&&&&&&&&&&&&&&&&&&& &&&&&&&&&&&&&&&&&&&&
+
+**Prueba de hipótesis de proporciones:**
+
+PROBLEMA:
+
+`El administrador de un supermercado afirma que menos del 10 % de los productos que ofrece su proveedor son defectuosos. Si la afirmación es correcta se procederá a mantener al proveedor, caso contrario cambiarán de proveedor. Para tomar una mejor decisión se selecciona una muestra de 180 productos de los cuales sólo 13 productos presentaron algún defecto. Usando un nivel de significancia del 5% ¿Qué decisión debe tomar el administrador?`
+
+Es un problema de proporciones (porcentajes)
+
+**DATOS DEL TEXTO:**
+
+*El administrador afirma que ( en su población) : **menos del 10% de productos son defectuosos.** ==\> si es cierto se mantiene el proveedor.*
+
+*Caso contrario se cambia de proveedor.*
+
+*muestra: n=180 ==\> Se halló: **13 defectuosos** ==\> Proporción muestral de defectuosos: p= 13/180= 7.222%*
+
+*Alfa = 0.05*
+
+*¿Decisión?*
+
+### PROCEDIMIENTO A SEGUIR EN PRUEBA DE PROPORCIONES:
+
+**Hipótesis:**\
+$$  H_{o}:\pi_\text{ defectuosos}\ge 0.10 ...(cambio.de. proveedor)$$ $$ H_{a}:\pi_\text{defectuosos} < 0.10...(mantengo.al.proveedor) $$
+
+**Nivel de significación:**
+
+$$ \alpha =0.05 $$
+
+**Estadístico de prueba:** la fórmula a usar es
+
+$$ Z_{o}=\frac{p-\pi_{o}}{\sqrt{\frac{\pi_{o}(1-\pi_{o})}{n}}} $$
+
+*p: proporción muestral*
+
+$\pi_0$ es la proporción real o poblacional que se está probando en la nula.
+
+```{r}
+n=180
+p<- 13/180  #(sacado de la muestra)
+PIo<- 0.10    # El valor de PI, que está en Ho. 
+Zo<-(p - PIo )/sqrt(PIo*(1-PIo)/n) 
+print(paste("el estadístico de prueba  es",Zo))
+```
+
+$$
+Z_0 = -1.2422
+$$
+
+**Región crítica:**
+
+$$\text{Dado que Ha: < , entonces, es una prueba de cola izquierda y  la región sombreada estará en el lado izquierdo de la gráfica y su área es } \alpha$$
+
+Gráfico de región crítica
+
+```{r}
+# Nivel de significancia
+alpha <- 0.05
+#muestra:
+n=180
+
+# Valores críticos
+z_crit <- qnorm(alpha)
+
+# Eje x
+x <- seq(-4, 4, length = 1000)
+
+# Densidad de T(n-1)
+y <- dnorm(x)
+
+# Grafica principal
+plot(x, y, type = "l", lwd = 3,
+     main = "Región crítica - Prueba unilateral izquierda",
+     xlab = "z",
+     ylab = "f(z)")
+
+# =========================
+# Cola izquierda
+# =========================
+x_left <- seq(-4, z_crit, length = 300)
+y_left <- dnorm(x_left)
+
+polygon(c(x_left, rev(x_left)),
+        c(y_left, rep(0, length(y_left))),
+        col = rgb(1,0,0,0.4),
+        border = NA)
+
+# =========================
+# Cola derecha
+# =========================
+#x_right <- seq(T_crit, 4, length = 300)
+#y_right <- dt(x_right, n-1)
+
+#polygon(c(x_right, rev(x_right)),
+ #       c(y_right, rep(0, length(y_right))),
+ #       col = rgb(1,0,0,0.4),
+ #       border = NA)
+
+# Líneas críticas
+abline(v = c(z_crit),
+       col = "red",
+       lwd = 2,
+       lty = 2)
+
+# Texto
+text(z_crit, 0.05,
+     labels = round(z_crit,2),
+     pos = 2,
+     col = "red")
+
+#text(T_crit, 0.05,
+#     labels = round(T_crit,2),
+#     pos = 4,
+#     col = "red")
+
+# Etiquetas de regiones
+text(-2.8, 0.02, "Rechazo H0", col = "darkred")
+#text(2.8, 0.02, "Rechazo H0", col = "darkred")
+text(0, 0.15, "No rechazo H0", col = "blue")
+```
+
+**Valor crítico:** es el número que está en el borde de la región sombreada y siempre se calcula con el área total que hay hacia su izquierda: Z(alfa, 0, 1)
+
+```{r}
+alfa<-0.05 
+VC<-qnorm(alfa,0,1)  # cuando Ha: <
+print(paste("el valor crítico es", VC))
+```
+
+V.C. = - 1.6448
+
+**Decisión:**
+
+$$ qui\text{Como el Zo=-1.24 está en la región no sombreada, no se rechaza Ho==> Acepto Ho } $$
+
+**Conclusión:**
+
+$$ \text{No hay evidencias que confirmen que lo que afirma el administrador es cierto.Se observa que se estaría equivocando. Por ello se debe cambiar de proveedor} $$
+
+O también:
+
+Con 5% de significación el administrador debe decidirse por el cambio de proveedor.
+
+&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&
+
+&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&
+
+### Forma 2: Calculando el pvalor
+
+Como:
+
+$$
+Ho: \pi \ge 0.10 ... (\pi_o =0.10)
+$$
+
+$$ H_{a}:\pi_\text{defectuosos} < 0.10\\  $$
+
+**RECORDAR:**
+
+**P- Valor**:
+
+Es una probabilidad que permite obtener rápidamente la decisión, ya que se puede obtener con los códigos de R.
+
+El p-valor depende de la desigualdad que hay en Ha:
+
+*En el caso en que se usa T student: (To: estadístico de prueba)*
+
+-   Si **Ha: \>** ==\> $P-valor = P(T(n-1) > To)$
+-   Si **Ha: \<** ==\> $P-valor = P(T(n-1) < To)$
+-   Si **Ha:** $\ne$ ==\> $P-valor = 2P(T(n-1) > |To|)$
+
+En el caso en que se use Z: (Zo: Estadístico de prueba)
+
+-   Si **Ha: \>** ==\> $P-valor = P(Z > Zo)$
+-   Si **Ha: \<** ==\> $P-valor = P(Z < Zo)$
+-   Si **Ha:** $\ne$ ==\> $P-valor = 2P(Z > |Zo|)$
+
+&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&
+
+Entonces, **en el problema de proporciones** que se está haciendo, se debe usar Z.
+
+Todo problema de hipótesis de proporciones , R Studio no tiene un código que lo halle.
+
+Porque mi Ha es \< entonces:
+
+$$ Pvalor=P(Z<Z_{o})=P(Z<-1.2422) $$
+
+```{r}
+pnorm(-1.2422,0,1)
+```
+
+**Pvalor** = 0.10708 **\> alfa**= 0.05 ==\> No se rechaza Ho ==\>Acepto Ho: debe cambiarse de proveedor.
+
+&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&
+
+**CONTINUACIÓN DEL PROBLEMA DE PROPORCIONES:**
+
+1\) ¿Para que valores de la proporción muestral se rechaza la hipótesis nula?
+
+2\) si se rechaza Ho cuando la proporción muestral es menor que 0.08, ¿Cuál es el nivel de significación?
+
+3\) se cree que la verdadera proporción poblacional es 0.09. Considerando que se rechaza Ho cuando la proporción muestral es menor que 0,08 ¿cuál es la potencia de la prueba?
+
+**SOLUCIÓN(1)**
+
+Se pide hallar valores de p (muestral) se rechaza Ho.
+
+y se tiene que :
+
+Rechazo Ho si: $Zo < V.C.$
+
+$$
+Z_{o}=\frac{p-0.10}{\sqrt{\frac{0.10(0.90)}{180}}}< -1.6448
+$$
+
+Despejo p:
+
+$$
+\frac{p-0.10}{0.02236}<-1.6448
+$$
+
+$$
+p<0.06322
+$$
+
+para cualquier valor de una proporción muestral p, que sea menor de 0.06322 se rechazaría Ho.
+
+**SOLUCIÓN (2)**
+
+*si se rechaza Ho cuando la proporción muestral es menor que 0.08*, ¿**Cuál es el nivel de significación**?
+
+Primera vez que nos piden calcular Alfa (es un momento histórico en tu vida)
+
+$$
+\alpha=P(E.T.I)=P(Rech.Ho | Ho. es. V)=P(rech.Ho|\pi=0.10)=P(p<0.08)...(\pi=0.10)
+$$
+
+$$
+\alpha=P(\frac{p-\pi}{\sqrt{\frac{\pi(1-\pi)}{n}}}<\frac{0.08-0.10}{\sqrt{\frac{0.1*0.9}{180}}})=P(Z<-0.8944)
+$$
+
+```{r}
+pnorm(-0.8944,0,1)
+```
+
+$\alpha=0.1855$
+
+3\) se cree que **la verdadera proporción poblacional es 0.09**. Considerando que se rechaza Ho cuando la proporción muestral es menor que 0,08 ¿cuál es **la potencia de la prueba**?
+
+SOLUCIÓN:
+
+Dato: $\pi_{verdadero}=0.9$
+
+Ahora aquí: *Se rechaza Ho cuando p\< 0.08.*
+
+Potencia de la prueba =1-P(E.T.II)=1- $\beta$
+
+$$
+\beta=P(aceptar.Ho|Ho. es. falso)=P(aceptar.Ho|\pi<0.10)
+$$
+
+$$
+\beta=P(p\ge 0.08 )...(\pi_{verdadero}=0.09)
+$$
+
+$$
+\beta=P(\frac{p-\pi}{\sqrt{\frac{\pi*(1-\pi)}{n}}}\ge \frac{0.08-0.09}{\sqrt{\frac{0.09*0.91}{180}}})=P(Z\ge -0.46)
+$$
+
+```{r}
+pnorm(-0.46, 0, 1)
+```
+
+$\beta=0.3227$
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+PROBLEMA 8:
+
+En una empresa se ha estimado que si el 25% de los trabajadores tienen su propia movilidad entonces deberán agrandar su playa de estacionamiento.
+
+a)Si un estudio realizado por la compañía de vigilancia y seguridad tomó muestra de 90 trabajadores y encontró que 32 de ellos tienen su vehículo. Indique la decisión que debe tomar la empresa. Utilice un nivel de significancia del 6%.
+
+b\) Calcule su p-valor.
+
+**Solución.**
+
+Si el 25% tiene movilidad propia ==\> debe agrandarse la playa .
+
+n=90 ==\> 32 tienen vehículo. ==\> p=32/90=0.356
+
+Alpha=0.06
+
+$$ Ho:\pi \ge 0.25 \text{  (agrando la playa)} $$
+
+$$ Ha: \pi<0.25 \text{  (no agrando la playa)} $$
+
+Estadístico de prueba:
+
+```{r}
+ n=90  # tamaño muestral (dato)
+ p<- 32/90  #(sacado de la muestra) dato
+ PIo<- 0.25    # El valor de PI, que está en Ho. dato
+ Zo<-(p - PIo )/sqrt(PIo*(1-PIo)/n) 
+ print(paste("el estadístico de prueba  es",Zo))
+```
+
+Zo= 2.3126
+
+**Región crítica:**
+
+Como en Ha se tiene \< , entonces su gráfica es sombreado en la cola izquierda.
+
+El área sombreado es ALFA=0.06, el cual representa la región de rechazo de Ho.
+
+VC= Z(0.06)=-1.555
+
+```{r}
+qnorm(0.06,0,1)
+```
+
+Como el estadístico de prueba es 2.3126 ==\> no está en la región sombreada y por ello NO RECHAZO HO: Se debe agrandar la playa.
+
+&&&&&&&&&&&&&&&&&&&&&&&&&&&&
+
+2: Calculando el pvalor.
+
+Recordar:
+
+para hipótesis con T student:
+
+-   Si **Ha: \>** ==\> $P-valor = P(T(n-1) > To)$
+-   Si **Ha: \<** ==\> $P-valor = P(T(n-1) < To)$
+-   Si **Ha:** $\ne$ ==\> $P-valor = 2P(T(n-1) > |To|)$
+
+para hipótesis con normal:
+
+-   Si **Ha: \>** ==\> $P-valor = P(Z > Zo)$
+-   Si **Ha: \<** ==\> $P-valor = P(Z < Zo)$
+-   Si **Ha:** $\ne$ ==\> $P-valor = 2P(Z > |Zo|)$
+
+&&&&&&&&&&&&&&&&&&&&&&&&&&&&
+
+&&&&&&&&&&&&&&&&&&&&&&&&&&&&
+
+Como:
+
+$$ H_{a}:\pi_\text{con vehiculo} < 0.25\\  $$
+
+Entonces:
+
+$$ Pvalor=P(Z<Z_{o})=P(Z<2.3126) $$
+
+```{r}
+pnorm(2.3126,0,1)
+```
+
+**Pvalor = 0.9896** *\> alfa*= 0.06 ==\> No se rechaza Ho.
+
+&&&&&&&&&&&&
+
+Si P-valor \< alfa ==\> rechazas Ho. (Acepto Ha)
+
+Si P-valor \> alfa ==\> no rechazo Ho (Acepto Ho)
+
+&&&&&&&&&&&&
+
+### PROCEDIMIENTO A SEGUIR EN PRUEBA DE DIFERENCIA DE PROPORCIONES:
+
+Ejemplo:
+
+`{r} # Considere el caso de una compañía que fabrica productos medicinales y que está probando dos nuevos compuestos destinados a reducir los niveles de presión sanguínea. Los compuestos se administran a dos conjuntos de animales de laboratorio.  # En el grupo A, 71 de 100 animales respondieron a la droga 1 con niveles menores de presión arterial.  # En el grupo B, 58 de 90 animales respondieron a la droga 2 con menores niveles de presión sanguínea.  # La compañía desea probar a un nivel de significancia de 0.05 si existe una diferencia en la eficacia de las dos medicinas.}`
+
+**Hipótesis:**\
+$$   H_{o}:\pi_{A }= \pi_{B}  $$ $$  H_{a}:\pi_{A} \ne \pi_{B}\\   $$
+
+**Nivel de significación:**
+
+$\alpha =0.05$
+
+**Estadístico de prueba:**
+
+$$ Z_{o}=\frac{p_{1}-p_{2}}{\sqrt{\overline{P}*(1-\overline{P})*(\frac{1}{n_{1}}+\frac{1}{n_{2}})}} $$
+
+siendo:
+
+$$ \overline{P}=\frac{n_{1}*p_{1}+n_{2}*p_{2}}{n_{1}+n_{2}} $$
+
+Esta última se llama proporción ponderada.
+
+```{r}
+n1<-100 
+n2<- 90 
+p1<- 71/100    # proporcion muestral A
+p2<- 58/90     # proporcion muestral B
+Prayita<-(n1*p1+n2*p2)/(n1+n2) # Proporción ponderada 
+Zo<-(p1-p2)/sqrt(Prayita*(1-Prayita)*(1/n1 + 1/n2)) # estadístico de prueba
+print(paste("tamaño muestral A =", n1))
+print(paste("tamaño muestral B =", n2))
+print(paste("proporción muestral A =", p1))
+print(paste("proporción muestral B =", p2))
+print(paste("Proporción ponderada =", Prayita))
+print(paste("el estadístico de prueba  es",Zo))
+```
+
+Estadístico= Zo=0.9664
+
+**Región crítica:**
+
+$$\text{Dado que es una prueba de dos colas,  la región sombreada estará en ambos lados de la gráfica y cada área es } \alpha /2$$ **Valor crítico:** es el número que está en el borde de la región sombreada y siempre se calcula con el área total que hay hacia su izquierda.
+
+```{r}
+VC1<-qnorm(0.025, 0,1)
+VC1
+VC2<-qnorm(0.975,0,1)
+VC2
+```
+
+**Decisión:**
+
+$$ \text{Como el Zo no está en la región sombreada, no se rechaza Ho: Acepto Ho. } $$
+
+**Conclusión:**
+
+Dado que se acepta HO, no hay evidencias de que haya diferencias entre ambas drogas. Prácticamente ambas drogas producen efectos similares.
+
+**PROBLEMA FIJO:**
+
+Se cree que en una sección de ecuaciones diferenciales **la nota promedio es menos de 14**. Para comprobar ello se toma una muestra de tamaño 20. Se sabe además que la desviación de las notas de toda la sección es 2 puntos. ¿que valores debe tomar ***la media muestral*** de las notas para aceptar Ho? usar 5% de significación de ser necesario.
+
+Hipótesis:
+
+***Ho: mu \>=14***
+
+***Ha: mu \<14***
+
+*n=20*
+
+*Alfa= 0.05*
+
+*Sigma= 2 (desviación de población)*
+
+¿Valores de X rayita? Para que se acepte Ho.
+
+**Hipótesis de mu con sigma conocido:** *usamos Z.*
+
+Como la alternativa es MENOR ==\>La región crítica será sombreado a la izquierda (q representa al RECHAZO DE Ho)
+
+Valor crítico: Zalfa =??
+
+```{r}
+qnorm(0.05,0,1)
+```
+
+El estadistico de prueba es:
+
+$$ Zo=\frac{\overline{X}-\mu}{\frac{\sigma}{\sqrt(n)}} $$
+
+Entonces para aceptar Ho debe tenerse que:
+
+Zo \> -1.6448
+
+$$ Zo==\frac{\overline{X}-14}{\frac{2}{\sqrt(20)}} > -1.6448 $$
+
+Y de aqui se despeja X rayita.
+
+$$ \overline{x}>13.264 $$
+
+**HASTA AQUI EN LUNES 25**
+
+**HASTA AQUI EL QUIZ 4**
+
+&&&&&&&&&&&&&&&&&&&&&
+
+**Problema 3**
+
+```{r}
+# Use "Asistentestaller.csv". Elimine todas las observaciones con NA. Luego considere como una  muestra a todos los estudiantes del cuarto ciclo y use 10% de significación, ¿puede afirmarse que la edad promedio de las mujeres que asistieron al taller es superior a 18.5 años? 
+
+```
+
+**Solución.**
+
+```{r}
+DF<-read_csv("Asistentestaller (5).csv")
+DF
+```
+
+```{r}
+DFL<-drop_na(DF)
+DFL
+```
+
+VUELVO A REVISAR EL TEXTO DEL PROBLEMA:
+
+Elimine todas las observaciones con NA.
+
+Luego considere como una muestra a todos los estudiantes del cuarto ciclo
+
+y use 10% de significación,
+
+¿puede afirmarse que *la **edad promedio** de las mujeres que asistieron al taller es superior a 18.5 años*?
+
+**FILTRO A LOS DE CUARTO CICLO:**
+
+```{r}
+Asist4<- filter(DFL, Ciclo== "4" )
+Asist4
+```
+
+ALFA= 0.10
+
+**Filtramos a las mujeres**
+
+```{r}
+F4<-filter(Asist4, Sexcor=="F")
+F4  # mujeres que fueron al taller, de los asistentes seleccionados del cicclo 4.
+```
+
+Hay 56 mujeres del cuarto ciclo:
+
+$$
+Ho: \mu \le 18.5
+$$
+
+$$
+Ha: \mu>18.5
+$$
+
+ahora tenemos dos formas de resolver el problema:
+
+**Forma 1: para presentar informes de hipótesis bien detallados**
+
+Ingreso y calculo algunos datos necesarios (teniendo un DF)
+
+```{r}
+n<-nrow(F4)
+media<-mean(F4$Edad)  # X rayita
+desviación<-sd(F4$Edad)  # S: desviación muestral
+n
+media
+desviación
+print(paste("tamaño de muestra:",n))
+print(paste("la media muestral es", media))
+print(paste("la desviación es", desviación))
+```
+
+**Hipótesis:**\
+$$
+H_{o}:\mu_\text{edad mujeres}\le 18.5
+$$ $$
+H_{a}:\mu_\text{edad mujeres} > 18.5\\
+$$
+
+**Nivel de significación:**
+
+$$
+\alpha =0.10
+$$
+
+**Estadístico de prueba:**
+
+Se usa **T student,** cuando no se conoce sigma ( $\sigma$ ) , pero si se conoce $S$.
+
+$$
+T_{o}=\frac{\overline{X}-\mu_{o}}{\frac{S}{\sqrt{n}}}
+$$
+
+Cálculo del estadístico de prueba:
+
+```{r}
+MUo<- 18.5    # El valor de mu, que está en Ho.
+To<-(media - MUo )/(desviación/sqrt(n))
+To
+print(paste("el estadístico de prueba  es",To))
+```
+
+**Región crítica:**
+
+$$\text{Dado que es una prueba de cola derecha(Ha: >),  la región sombreada estará en el lado derecho de la gráfica y su área es } \alpha =0.10$$
+
+**Valor crítico:** es el número que está en el borde de la región sombreada y siempre se calcula con el área total que hay, hacia su izquierda: T(0.90, n-1)
+
+```{r}
+alfa<-0.10
+VC<-qt(1-alfa,n-1)   # Cuando Ha: >
+print(paste("el valor crítico es", VC))
+
+```
+
+**Decisión:**
+
+$$
+\text{Como el To=2.279 está en la región  sombreada,  se rechaza Ho (tomar Ha). }
+$$
+
+**Conclusión:**
+
+$$
+\text{Hay evidencias que confirmen que la edad promedio de mujeres supera a 18.5}
+$$
+
+### Forma 2:
+
+Si se tiene un data frame con las columnas necesarias, para una prueba de medias con sima desconocido, puede usarse: ***t.test***
+
+```{r}
+t.test(F4$Edad, alternative= "greater",  mu= 18.5, conf.level = 0.90)
+```
+
+Usando t.test se obtiene el "p valor" ==\> p valor= 0.01327
+
+Si el $Pvalor <\alpha \rightarrow \text{Rechazo Ho}$
+
+Como aqui el P valor = 0.0132 \> alfa= 0.10 ==\> No rechazo Ho.
+
+&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&& &&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&& **PROBLEMA**
+
+```{r}
+# En estudios previos se ha determinado que el nivel de colesterol promedio de pacientes con problemas cardíacos es 220. Un cardiólogo piensa que en realidad el nivel es más alto y para probar su afirmación usa la muestra de colesterol en sus pacientes:
+# 217, 235, 223, 242, 225, 219, 245, 221, 238, 234, 216, 199, 217, 236, 226, 248, 202, 218, 233, 244
+# ¿Habrá suficiente evidencia estadística para apoyar la afirmación del cardiólogo? Justificar su respuesta con un α = 0.05.
+
+```
+
+Solución.
+
+$$
+Ho: \mu \le 220
+$$
+
+$$
+Ha:\mu > 220
+$$
+
+```{r}
+datos<-c(217, 235, 223, 242, 225, 219, 245, 221, 238, 234, 216, 199, 217, 236, 226, 248, 202, 218, 233, 224)
+datos
+# t.test(datos, alternative= "greater", mu= 220, conf.level=0.95) 
+```
+
+```{r}
+t.test(datos, alternative= "greater", mu= 220, conf.level=0.95) 
+```
+
+Del reporte:
+
+To es 2.015 (estadístico de prueba)
+
+Grados de libertad= n-1=19
+
+Alternativa: mayor que (greater than) Intervalo de confianza unilateral derecho: 220.8371 \< mu \< infinito.
+
+P valor= 0.02914
+
+**Criterio del Pvalor**: Para toda prueba de hipótesis se cumple que
+
+**SI EL PVALOR \< ALFA ==\> SE RECHAZA Ho**
+
+**SI EL PVALOR \> ALFA ==\> NO SE RECHAZA Ho**
+
+como Pvalor =0.02914 \< 0.05= alfa ==\> **Rechazo Ho**: Tomo Ha ==\> hay evidencias de que lo que afirma el cardiólogo es correcto, con 5% de significación.
+
+&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&
+
+Pero para un proyecto o un trabajo estadístico se deb presentar un informe mas detallado, por ello es necesario aprender la **Forma 1:**
+
+```{r}
+n<-length(datos) 
+media<-mean(datos) 
+desviación<-sd(datos) 
+n
+media 
+desviación 
+print(paste("la media muestral es", media)) 
+print(paste("la desviación es", desviación))
+```
+
+ademas
+
+```{r}
+MUo<- 220  # (el de la nula)
+To <-(media - MUo )/(desviación/sqrt(n))
+To
+print(paste("el estadístico de prueba  es",To))
+```
+
+**Región crítica:**
+
+$$\text{Es una prueba de cola derecha (Ha: >), es decir la región sombreada está en el lado derecho de la gráfica y su área es } \alpha$$ **Valor crítico:**
+
+```{r}
+alfa<-0.05 
+VC<-qt(1-alfa,n-1)  # cuando Ha: >
+print(paste("el valor crítico es", VC)) 
+```
+
+Decisión:
+
+$$ \text{Como To  si cae en la región sombreada, entonces se rechaza Ho } $$
+
+Con 5% de significación si hay evidencias que confirman lo que dice el cardiólogo.
+
+&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&
+
+**CONTINUANDO CON EL PROBLEMA:**
+
+1)*¿Para que valores de* $\overline{X}$ *se rechazará la hipótesis nula? Use el alfa anterior.*
+
+2\) Si se rechazara la hipotesis nula cuando $\overline{X}>230$ , calcule el nivel de significación.
+
+3\) Se está sospechando que el verdadero valor de la media es 225. Si se sigue considerando que se rechaza la nula cuando $\overline{X}>230$ , ¿Cuál sería el valor de $\beta$?
+
+4\) Calcule la potencia de la prueba.
+
+SOLUCIÓN:
+
+1\) Como la Ha: \> ==\> la gráfica es de T student y sombreado a la derecha:
+
+El sombreado inicia en el V.C.
+
+Se desea RECHAZAR Ho ==\> el estadístico de prueba (To) tiene que caer en la parte sombreada:
+
+$$
+To > V.C. \\
+\frac{\overline{x}-\mu o}{\frac{S}{\sqrt{n}}}>T(1-\alpha, n-1)\\
+\frac{\overline{x}-220}{\frac{13.094}{\sqrt{20}}}>1.7291\\
+\text{despejo la media muestral:}\\
+\overline{x}>225.0626
+$$
+
+*Se rechazará Ho cuando la media muestral sea mayor que 225.0626.*
+
+2\) Según el dato:
+
+$$
+Ho: \mu \le 220...(\mu _0=220)\\
+Ha: \mu > 220
+$$
+
+**Se rechaza Ho** **cuando** $\overline{x}>230$ (este dato se llama: ***Criterio de rechazo de Ho***).
+
+Se pide:
+
+$$
+\alpha: \text{Nivel de significación}\\
+\alpha= P(E.T.I)=P(Rechazo Ho| Ho. es .Verdadero)\\
+\alpha=P(\overline{x}>230 |  \mu_0=220) 
+$$
+
+Es decir: Con **mu = 220**, se debe de calcular la probabilidad: P( $\overline{x}>230$)
+
+Como no se conoce $\sigma$ , estandarizamos a t -Student:
+
+$$
+P(\frac{\overline{x}-220}{13.094/\sqrt{20}}> \frac{230 -220}{13.094/   \sqrt{20}})=P(T(19) > 3.415)
+$$
+
+```{r}
+pt(3.415, 19, lower.tail=F)
+```
+
+Alfa = 0.00145 y Gamma =0.99855 //
+
+&&&&&&&&&&&&&
+
+3\) Se está sospechando que el verdadero valor de la media es 225. Si se sigue considerando que **se rechaza la nula cuando** $\overline{X}>230$ , ¿Cuál sería el valor de $\beta$ ?
+
+4\) Calcule la potencia de la prueba.
+
+**SOLUCIÓN (3):**
+
+$$
+\mu_ \text{verdadero} =225 \\
+\mu_0=225
+$$
+
+Dato: Se rechaza Ho, cuando: $\overline{x}> 230$ ==\> Aceptaría Ho cuando: $\overline{x} \le 230$
+
+Se pide $\beta$
+
+$$
+\beta=P(E.T.II)=P(Acepto   Ho | Ho. es .Falso)\\
+\beta= P(\overline{x} \le 230 | \mu_0 = 225)\\
+\beta= P(\frac{\overline{x}-225}{13.094/\sqrt{20}} \le \frac{230-225}
+{13.094/\sqrt{20}})\\
+\beta=P(T(19)\le 1.7077
+$$
+
+```{r}
+q<-(5/13.094)*sqrt(20)
+q
+```
+
+```{r}
+pt(1.707704,19)
+```
+
+La probabilidad del error tipo II es 0.9480
+
+4\) Potencia = $1- \beta$= 1-0.9480 =0.0520
+
+&&&&&&&&&&&&&&&&&&&&&&&&&&&&&
+
+**Problema de diferencia de medias:**
+
+```{r}
+# Un ingeniero tiene dos muestras sobre las resistencias de un producto. El ingeniero manifiesta que si hay diferencias entre ambas marcas, entonces se hará cambios en el proceso. Usar 8% de significación
+```
+
+Datos del problema:
+
+```{r}
+marcaA<- c(4131, 3665, 3849, 3876, 3791, 3843)
+marcaB<- c(2997, 2632, 2957, 2714, 2788, 3046, 3231)
+marcaA
+marcaB
+```
+
+¿Se debe hacer cambio en el proceso?
+
+**SOLUCIÓN:**
+
+**Prueba de hipótesis:**
+
+$$
+Ho:\mu A=\mu B...( \text{no se hacen cambios en el proceso})
+$$
+
+$$
+Ha: \mu A\neq \mu B...(\text{se hará cambios en el proceso})
+$$
+
+Nivel de significación:
+
+$$
+\alpha=0.08
+$$
+
+Solución:
+
+Este es un problema clásico de diferencia de medias.
+
+Pero, para hacer una prueba de dos medias, se requiere saber primero, **como son las varianzas.** ¿Son iguales o son diferentes? Si se tiene dos filas de datos o 2 columnas de datos , se puede usar RStudio:
+
+HIPÓTESIS DE VARIANZAS:
+
+$$
+Ho: \sigma A=\sigma B
+$$
+
+$$
+Ha: \sigma A \neq \sigma B
+$$
+
+Usando R studio con: *`var.test`*`,` se puede saber si las varianzas son iguales o no.
+
+```{r}
+var.test(marcaA, marcaB, null.value=1, alternative = "two.sided",  conf.level = 0.92)
+```
+
+Aquí **PValor =0.51 \> alfa= 0.08** ==\> **No rechazo Ho** ==\> **acepto Ho:** "con 8% de significación se tiene que *las varianzas son iguales".*
+
+**Nota:** El estadistico de prueba de Fisher Fo= 0.53558
+
+Grado de libertad del numerador = 5
+
+Grado de libertad del denominador = 6.
+
+Ahora si se continúa con la prueba de medias, usando ***t.test:***
+
+```{r}
+t.test(marcaA,marcaB, NULL=0, var.equal = TRUE, alternative = "two.sided", conf.level = 0.92)
+```
+
+Como ahora su *Pvalor= 0.000001688\< alfa= 0.08* ==\> Rechazo Ho ==\> con 8% de significación **se tiene evidencias** de que los promedios son diferentes y por lo tanto el Ingeniero si hará cambios en el proceso.
+
+**NOTA DEL REPORTE DE T.TEST:**
+
+Estadístico de prueba= To=9.2007
+
+Grados de libertad = 11 =n1 + n2 -2
+
+Intervalo de confianza: 750.7908 \<= **mu A - mu** **B**\<= 1148.9711
+
+Adicional: Como la diferencia de medias está entre dos valores positivos, se puede concluir por la teoría de Intervalos de Confianza que : **mu A \> mu B.**
+
+$$
+\overline{XA}=3859.167
+$$
+
+$$
+\overline{XB}=2909.286
+$$
+
+&&&&&&&&&&&&&&&&&&&&&
+
+**DATOS PAREADOS:**
+
+Sirve para comparar medias con dos variables: Antes y Después. Ambos formado por una sola muestra de individuos, pero calculada en dos momentos distintos.
+
+Se llama Pareados cuando se tenga una misma muestra, pero en dos situaciones distintas, llamadas el Antes y el Después.
+
+Se resuelve usando ***t.test ( paired =TRUE)***
+
+**Ejemplo:**
+
+A continuación se muestran las notas de un grupo de alumnos en el parcial y también sus notas en el final:
+
+```{r}
+Antes<- c(7, 16, 17, 11, 15, 15, 10, 16, 19, 12)
+Despues<- c(9, 12, 15, 16, 18, 17, 10, 18, 17, 18)
+Antes
+Despues
+```
+
+Con 6% de significación puede afirmarse que las notas han mejorado en la sección?
+
+**SOLUCIÓN:**
+
+Hipótesis:
+
+Ho: **mu (antes) \>= mu (después) (no han mejorado)**
+
+Ha: **mu (antes) \< mu (después) (han mejorado)**
+
+Usamos t.test:
+
+```{r}
+t.test(Antes, Despues, 0, alternative = "less", paired= TRUE,  conf.level = 0.94)
+```
+
+Como P valor = 0.1323 \> 0.06= Alfa ==\> Acepto Ho ==\> Con 6% de significación no hay evidencias que indiquen de que las notas si han mejorado . Es decir no han mejorado. (respuesta)
+
+Estadístico de prueba= To= -2.3772.
+
+**Fin de hipotesis.**

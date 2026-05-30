@@ -1,0 +1,7 @@
+{
+  "theme": "obsidian",
+  "cssTheme": "Maple",
+  "enabledCssSnippets": [
+    "latex-size"
+  ]
+}

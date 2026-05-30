@@ -1,0 +1,120 @@
+---
+title: "prueba"
+format: html
+editor: visual
+---
+
+## Pregunta 4
+
+### Prompt
+
+> Quiero que me des esta informacion sobre la Distribucion Muestral de la Proporción en muestras pequeñas. Específicamente de estos puntos:
+>
+> a\) ¿Qué distribución sigue en este caso la proporción muestral. Indica la media y la varianza.
+>
+> b\) Dar un ejemplo de aplicación en algún caso simple. Adjunte el o los Chunk que usa para el cálculo de probabilidad.
+
+### Respuesta de la IA
+
+> Cuando trabajamos con **muestras pequeñas** y queremos analizar una proporción, entramos en un terreno donde la aproximación a la normal (que usamos en muestras grandes) deja de ser precisa.
+>
+> Aquí te detallo cómo se maneja este caso:
+>
+> ------------------------------------------------------------------------
+>
+> ## a) Distribución, Media y Varianza
+>
+> En muestras pequeñas (generalmente cuando no se cumple que $n \cdot p \geq 5$ y $n \cdot (1-p) \geq 5$), la proporción muestral $\hat{p}$ no sigue una distribución continua, sino que se rige directamente por la **Distribución Binomial**.
+>
+> ### 1. La Distribución
+>
+> Si definimos $X$ como el número de éxitos en la muestra, entonces $X \sim B(n, p)$. La proporción muestral se define como:
+>
+> \$\$\\hat{p} = \\frac{X}{n}\$\$midiendolos
+>
+> ### 2. Esperanza Matemática (Media)
+>
+> La media de la proporción muestral es un estimador insesgado de la proporción poblacional:
+>
+> \$\$E(\\hat{p}) = p\$\$
+>
+> ### 3. Varianza
+>
+> La variabilidad de la proporción en muestras pequeñas se calcula como:
+>
+> \$\$Var(\\hat{p}) = \\frac{p(1-p)}{n}\$\$
+>
+> ------------------------------------------------------------------------
+>
+> ## b) Ejemplo de Aplicación
+>
+> **Escenario:**
+>
+> Imagina que un fabricante de componentes electrónicos afirma que solo el **10%** ($p = 0.10$) de sus piezas son defectuosas. Seleccionamos una muestra aleatoria muy pequeña de **8 componentes** ($n = 8$). Queremos calcular la probabilidad de que **exactamente 2** componentes sean defectuosos (es decir, una proporción muestral $\hat{p} = 0.25$).
+>
+> ### Cálculo en R (Chunk)
+>
+> Para resolver esto, no usamos tablas de la Z (Normal), sino la función de masa de probabilidad de la binomial:
+>
+> R
+>
+> ```         
+> # Parámetros
+> n <- 8          # Tamaño de la muestra
+> p <- 0.10       # Proporción poblacional
+> x <- 2          # Éxitos observados (equivale a p_hat = 2/8 = 0.25)
+>
+> # Cálculo de la probabilidad exacta P(X = 2)
+> probabilidad <- dbinom(x, size = n, prob = p)
+>
+> # Mostrar resultado
+> print(paste("La probabilidad de obtener una proporción de 0.25 es:", round(probabilidad, 4)))
+> ```
+>
+> **Interpretación:** En este caso, la probabilidad de que nuestra proporción muestral sea exactamente $0.25$ es de aproximadamente **14.88%**. Como ves, al ser una muestra pequeña, los resultados son discretos (saltan de un valor a otro) y no forman una curva acampanada perfecta. (Google, 2026)
+>
+> **Referencia bibliográfica:** Google. (2026). *Gemini* (versión 3 Flash) \[Modelo de lenguaje extenso\]. <https://gemini.google.com/>
+
+# INTENYO
+
+```{r}
+length(num_acc)
+```
+
+```{r}
+num_acc<- c(3, 2, 0, 4, 1, 6, 3, 6, 2, 3, 6, 5, 1, 4, 5, 2, 4, 6, 7, 0)
+mean(num_acc)
+sd(num_acc)
+
+
+xbar  <- mean(num_acc)
+S     <- sd(num_acc)
+n     <- length(num_acc)
+alpha <- 0.08
+
+t_crit <- qt(1-alpha/2, df=n-1)    # T crítico con n-1 grados de libertad
+E      <- t_crit * S / sqrt(n)
+
+LI <- xbar - E
+LS <- xbar + E
+
+cat("E:", E, "\n")
+
+Z = qnorm(1 - alpha/2)
+cat("Z:", Z, "\n")
+
+EE = E/Z
+cat("EE:", EE, "\n")
+
+cat("IC T-Student:", LI, "< μ <", LS, "\n")
+```
+
+```{r}
+pi1<-22/(22+58); pi2<-24/(24+40); n1<-36; n2<-32
+
+media_dif <- pi1 - pi2
+desv_dif  <- sqrt(pi1*(1-pi1)/n1 + pi2*(1-pi2)/n2)
+
+# P(p1-p2 > 0.10)
+pnorm(0, mean=media_dif, sd=desv_dif, lower.tail=FALSE)
+```

@@ -1,0 +1,309 @@
+FILE: src/main/java/com/example/project/ProjectApplication.java
+package com.example.project;
+
+import org.springframework.boot.SpringApplication;
+import org.springframework.boot.autoconfigure.SpringBootApplication;
+
+@SpringBootApplication
+public class ProjectApplication {
+
+	public static void main(String[] args) {
+		SpringApplication.run(ProjectApplication.class, args);
+	}
+
+}
+\n---\n
+FILE: src/main/java/com/example/project/model/User.java
+package com.example.project.model;
+
+import com.example.project.enums.RoleType;
+import jakarta.persistence.Column;
+import jakarta.persistence.Entity;
+import jakarta.persistence.EnumType;
+import jakarta.persistence.Enumerated;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
+import jakarta.persistence.Table;
+import lombok.AllArgsConstructor;
+import lombok.Data;
+import lombok.NoArgsConstructor;
+
+@Entity
+@Table(name = "users")
+@Data
+@AllArgsConstructor
+@NoArgsConstructor
+public class User {
+
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Long id;
+
+    private String name;
+
+    @Column(unique = true)
+    private String email;
+
+    private String password;
+
+    @Enumerated(EnumType.STRING)
+    private RoleType role;
+}
+\n---\n
+FILE: src/main/java/com/example/project/repository/UserRepository.java
+package com.example.project.repository;
+
+import com.example.project.model.User;
+import java.util.Optional;
+import org.springframework.data.jpa.repository.JpaRepository;
+import org.springframework.stereotype.Repository;
+
+@Repository
+public interface UserRepository extends JpaRepository<User, Long> {
+    Optional<User> findByEmail(String email);
+}
+\n---\n
+FILE: src/main/java/com/example/project/dto/UserRequest.java
+package com.example.project.dto;
+
+import com.example.project.enums.RoleType;
+import jakarta.validation.constraints.Email;
+import jakarta.validation.constraints.Size;
+import lombok.Data;
+
+@Data
+public class UserRequest {
+
+    private String name;
+
+    @Email
+    private String email;
+
+    @Size(min = 8, max = 16)
+    private String password;
+
+    private RoleType role;
+}
+\n---\n
+FILE: src/main/java/com/example/project/dto/UserResponse.java
+package com.example.project.dto;
+
+import com.example.project.enums.RoleType;
+import lombok.Data;
+
+@Data
+public class UserResponse {
+
+    private Long id;
+    private String name;
+    private String email;
+    private RoleType role;
+}
+\n---\n
+FILE: src/main/java/com/example/project/dto/ErrorResponse.java
+package com.example.project.dto;
+
+import java.time.Instant;
+import lombok.AllArgsConstructor;
+import lombok.Data;
+
+@Data
+@AllArgsConstructor
+public class ErrorResponse {
+
+    String status;
+    String message;
+    Instant timestamp;
+    String path;
+}
+\n---\n
+FILE: src/main/java/com/example/project/enums/RoleType.java
+package com.example.project.enums;
+
+public enum RoleType {
+    USER,
+    ADMIN,
+}
+\n---\n
+FILE: src/main/java/com/example/project/config/ModelMapperConfig.java
+package com.example.project.config;
+
+import org.modelmapper.ModelMapper;
+import org.springframework.context.annotation.Bean;
+import org.springframework.context.annotation.Configuration;
+
+@Configuration
+public class ModelMapperConfig {
+
+    @Bean
+    public ModelMapper modelMapper() {
+        return new ModelMapper();
+    }
+}
+\n---\n
+FILE: src/main/java/com/example/project/service/UserService.java
+package com.example.project.service;
+
+import com.example.project.dto.UserRequest;
+import com.example.project.dto.UserResponse;
+import com.example.project.exception.BadRequestException;
+import com.example.project.exception.ResourceNotFoundException;
+import com.example.project.model.User;
+import com.example.project.repository.UserRepository;
+import java.util.List;
+import lombok.RequiredArgsConstructor;
+import org.modelmapper.ModelMapper;
+import org.springframework.stereotype.Service;
+
+@Service
+@RequiredArgsConstructor
+public class UserService {
+
+    private final UserRepository userRepository;
+    private final ModelMapper modelMapper;
+
+    public UserResponse create(UserRequest userRequest) {
+        if (userRepository.findByEmail(userRequest.getEmail()).isPresent()) {
+            throw new BadRequestException("Email already exists");
+        }
+
+        User user = modelMapper.map(userRequest, User.class);
+        User savedUser = userRepository.save(user);
+        return modelMapper.map(savedUser, UserResponse.class);
+    }
+
+    public UserResponse getById(Long id) {
+        User user = userRepository
+            .findById(id)
+            .orElseThrow(() -> new ResourceNotFoundException("User not found"));
+
+        return modelMapper.map(user, UserResponse.class);
+    }
+
+    public List<UserResponse> getAll() {
+        return userRepository
+            .findAll()
+            .stream()
+            .map(user -> modelMapper.map(user, UserResponse.class))
+            .toList();
+    }
+
+    public void deleteById(Long id) {
+        if ((userRepository.findById(id)).isPresent()) {
+            throw new ResourceNotFoundException("User not found");
+        }
+        userRepository.deleteById(id);
+    }
+}
+\n---\n
+FILE: src/main/java/com/example/project/controller/UserController.java
+package com.example.project.controller;
+
+import com.example.project.dto.UserRequest;
+import com.example.project.dto.UserResponse;
+import com.example.project.service.UserService;
+import jakarta.validation.Valid;
+import java.util.List;
+import lombok.RequiredArgsConstructor;
+import org.springframework.web.bind.annotation.DeleteMapping;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RestController;
+
+@RestController
+@RequestMapping("/users")
+@RequiredArgsConstructor
+public class UserController {
+
+    private final UserService userService;
+
+    @PostMapping
+    public UserResponse create(@Valid @RequestBody UserRequest userRequest) {
+        return userService.create(userRequest);
+    }
+
+    @GetMapping("/{id}")
+    public UserResponse getById(@PathVariable Long id) {
+        return userService.getById(id);
+    }
+
+    @GetMapping
+    public List<UserResponse> getAll() {
+        return userService.getAll();
+    }
+
+    @DeleteMapping("/{id}")
+    public void deleteById(@PathVariable Long id) {
+        userService.deleteById(id);
+    }
+}
+\n---\n
+FILE: src/main/java/com/example/project/exception/ResourceNotFoundException.java
+package com.example.project.exception;
+
+public class ResourceNotFoundException extends RuntimeException {
+
+    public ResourceNotFoundException(String message) {
+        super(message);
+    }
+}
+\n---\n
+FILE: src/main/java/com/example/project/exception/GlobalExceptionHandler.java
+package com.example.project.exception;
+
+import com.example.project.dto.ErrorResponse;
+import java.time.Instant;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.ExceptionHandler;
+import org.springframework.web.bind.annotation.RestControllerAdvice;
+import org.springframework.web.context.request.WebRequest;
+
+@RestControllerAdvice
+public class GlobalExceptionHandler {
+
+    @ExceptionHandler(ResourceNotFoundException.class)
+    public ResponseEntity<ErrorResponse> handleNotFound(
+        ResourceNotFoundException err,
+        WebRequest request
+    ) {
+        ErrorResponse error = new ErrorResponse(
+            HttpStatus.NOT_FOUND.name(),
+            err.getMessage(),
+            Instant.now(),
+            request.getDescription(false).replace("uri=", "")
+        );
+
+        return ResponseEntity.status(HttpStatus.NOT_FOUND).body(error);
+    }
+
+    @ExceptionHandler(BadRequestException.class)
+    public ResponseEntity<ErrorResponse> handleBadRequest(
+        BadRequestException err,
+        WebRequest request
+    ) {
+        ErrorResponse error = new ErrorResponse(
+            HttpStatus.BAD_REQUEST.name(),
+            err.getMessage(),
+            Instant.now(),
+            request.getDescription(false).replace("uri=", "")
+        );
+
+        return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(error);
+    }
+}
+\n---\n
+FILE: src/main/java/com/example/project/exception/BadRequestException.java
+package com.example.project.exception;
+
+public class BadRequestException extends RuntimeException {
+
+    public BadRequestException(String message) {
+        super(message);
+    }
+}
+\n---\n

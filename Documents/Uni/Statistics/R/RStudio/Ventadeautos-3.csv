@@ -1,0 +1,968 @@
+Modelo,Color,Año Modelo,Modalidad de Venta,Moneda,Precio,Tipo Cambio,Tipo Cliente,Genero,Estado Civil,Km recorridos
+HILUX,BLANCO,2022,Venta Directa,US $,43870.00,"3,85",JUR,Masculino,Soltero,10
+HILUX,GRIS OSCURO METALICO,2022,Crédito Vehicular MAF,US $,39800.00,"3,85",NAT,Masculino,Soltero,7
+RUSH,PLATA METALICO,2021,Venta Directa,US $,21690.00,"4,03",NAT,Masculino,Soltero,6
+ETIOS,BLANCO,2020,Venta Directa,US $,10690.00,"3,66",JUR,Femenino,Soltero,12
+RUSH,ROJO MICA METALICO,2020,Venta Directa,US $,22500.00,"3,66",NAT,Femenino,Soltero,6
+ETIOS,BLANCO,2020,Venta Directa,US $,11090.00,"3,66",NAT,Masculino,Soltero,0
+HILUX,GRIS OSCURO METALICO,2024,Crédito Vehicular MAF,US $,47160.00,"3,87",NAT,Femenino,Soltero,2
+AVANZA,GRIS OSCURO METALICO,2024,Crédito Vehicular MAF,US $,17270.00,"3,89",NAT,Femenino,Soltero,5
+YARIS CROSS,BLANCO,2024,Venta Directa,US $,23320.00,"3,87",NAT,Masculino,Soltero,6
+RUSH,PLATA METALICO,2022,Crédito Vehicular MAF,US $,21440.00,"3,87",NAT,Femenino,Soltero,10
+AVANZA,PLATA METALICO,2023,Venta Directa,US $,17570.00,"3,87",NAT,Femenino,Soltero,12
+HILUX,GRIS OSCURO METALICO,2023,Crédito Vehicular MAF,US $,47290.00,"3,87",JUR,Masculino,Soltero,11
+RUSH,ROJO MICA METALICO,2023,Crédito Vehicular MAF,US $,22540.00,"3,87",NAT,Masculino,Soltero,7
+HILUX,BLANCO,2022,Crédito Vehicular MAF,US $,48450.00,"4,02",JUR,Masculino,Soltero,6
+HILUX,BLANCO,2022,Venta Directa,US $,43850.00,"4,02",JUR,Masculino,Soltero,12
+FORTUNER,PLATA METALICO,2020,Venta Directa,US $,49490.00,"3,64",JUR,Masculino,Soltero,6
+ETIOS,BLANCO,2020,Venta Directa,US $,11590.00,"3,64",NAT,Masculino,Soltero,0
+RUSH,ROJO OSCURO MICA,2020,Venta Directa,US $,20200.00,"3,64",NAT,Femenino,Soltero,4
+AVANZA,GRIS OSCURO METALICO,2020,Venta Directa,US $,17000.00,"3,64",NAT,Masculino,Casado,5
+RAIZE,ROJO,2023,Venta Directa,US $,15890.00,"3,73",NAT,Masculino,Soltero,6
+AVANZA,BLANCO,2022,Venta Directa,US $,18620.00,"3,73",NAT,Masculino,Casado,10
+RAIZE,BLANCO,2023,Venta Directa,S/.,58374.50,"3,73",NAT,Masculino,Soltero,12
+HILUX,ROJO METALICO,2022,Leasing,US $,43850.00,"3,88",JUR,Masculino,,10
+HILUX,PLATA METALICO,2022,Venta Directa,US $,43850.00,"3,88",NAT,Masculino,Soltero,7
+RUSH,PLATA METALICO,2022,Venta Directa,US $,22290.00,"3,88",NAT,Femenino,Soltero,6
+HILUX,BLANCO,2021,Crédito Vehicular MAF,US $,39454.00,"4,14",JUR,Femenino,Soltero,12
+COROLLA,BLANCO,2016,Venta Directa,US $,13500.00,"3,58",NAT,Masculino,Soltero,6
+RUSH,ROJO OSCURO MICA,2020,Venta Directa,US $,20100.00,"3,59",JUR,Masculino,Soltero,0
+HILUX,NEGRO MICA,2019,Venta Directa,US $,35150.00,"3,59",NAT,Masculino,Casado,2
+FORTUNER,PLATA METALICO,2023,Venta Directa,US $,56940.00,"3,64",JUR,Femenino,Soltero,5
+COROLLA,PLATA METALICO,2023,Venta Directa,US $,24020.00,"3,64",JUR,Femenino,Casado,6
+AVANZA,GRIS METALICO,2014,Venta Directa,US $,13000.00,"3,52",NAT,Masculino,Casado,10
+HILUX,NEGRO MICA,2023,Venta Directa,US $,28950.00,"3,72",JUR,Masculino,Soltero,12
+RAV4,GRIS OSCURO METALICO,2021,Venta Directa,S/.,135737.60,"3,65",NAT,Masculino,Casado,11
+RUSH,BLANCO,2022,Venta Directa,US $,23240.00,"3,76",NAT,Masculino,Casado,7
+RUSH,ROJO MICA METALICO,2022,Crédito Vehicular MAF,US $,22740.00,"3,76",NAT,Masculino,Soltero,6
+AGYA,PLATA METALICO,2022,Venta Directa,US $,12800.00,"3,77",NAT,Masculino,Soltero,12
+AVANZA,GRIS OSCURO METALICO,2020,Venta Directa,US $,13000.00,"3,77",NAT,Masculino,Soltero,6
+COROLLA CROSS,GRIS OSCURO METALICO,2022,Venta Directa,US $,25090.00,"3,77",NAT,Femenino,Soltero,0
+AVANZA,GRIS OSCURO METALICO,2021,Venta Directa,US $,19870.00,"3,77",NAT,Masculino,Soltero,4
+COROLLA,PLATA METALICO,2020,Venta Directa,US $,20000.00,"3,79",NAT,Masculino,,5
+RUSH,ROJO MICA METALICO,2021,Venta Directa,US $,21390.00,"3,78",NAT,Femenino,Casado,6
+HILUX,PLATA METALICO,2024,Venta Directa,US $,46300.00,"3,83",JUR,Masculino,Soltero,10
+AVANZA,ROJO MICA METALICO,2024,Crédito Vehicular MAF,US $,17420.00,"3,83",NAT,Masculino,Soltero,12
+RAIZE,GRIS OSCURO METALICO,2024,Crédito Vehicular MAF,US $,14540.00,"3,83",NAT,Femenino,Soltero,0
+RUSH,BLANCO,2022,Crédito Vehicular MAF,US $,22090.00,"3,87",NAT,Masculino,Soltero,2
+YARIS,BLANCO,2022,Crédito Vehicular MAF,US $,17260.00,"3,89",NAT,Masculino,Soltero,5
+HILUX,GRIS OSCURO METALICO,2022,Crédito Vehicular MAF,US $,43540.00,"3,89",JUR,Masculino,Soltero,6
+HILUX,PLATA METALICO,2022,Venta Directa,US $,40400.00,"3,89",NAT,Femenino,Soltero,10
+HILUX,GRIS OSCURO METALICO,2024,Crédito Vehicular MAF,US $,41360.00,"3,73",NAT,Masculino,Soltero,12
+HILUX,BLANCO,2024,Licitación,S/.,199950.00,"3,73",JUR,Masculino,Soltero,11
+YARIS,PLATA METALICO,2022,Venta Directa,US $,15600.00,"3,73",NAT,Masculino,Soltero,7
+RUSH,PLATA METALICO,2022,Venta Directa,US $,21790.00,"3,73",NAT,Masculino,Casado,6
+RUSH,BLANCO,2024,Venta Directa,US $,22840.00,"3,73",NAT,Masculino,Soltero,12
+ETIOS,BLANCO,2022,Crédito Vehicular MAF,US $,13240.00,"3,85",NAT,Masculino,Soltero,6
+RUSH,NEGRO METALICO,2022,Venta Directa,US $,23890.00,"3,85",NAT,Masculino,Soltero,0
+RUSH,ROJO MICA METALICO,2021,Venta Directa,US $,21690.00,"4,03",NAT,Masculino,Soltero,4
+RUSH,ROJO MICA METALICO,2020,Venta Directa,S/.,73709.85,"3,62",NAT,Femenino,Casado,5
+RUSH,PLATA METALICO,2020,Venta Directa,US $,20490.00,"3,65",NAT,Femenino,Casado,6
+HILUX,PLATA METALICO,2023,Venta Directa,US $,46290.00,"3,76",JUR,Masculino,Soltero,10
+HILUX,PLATA METALICO,2023,Venta Directa,US $,46290.00,"3,76",JUR,Masculino,Soltero,12
+HIACE,BLANCO,2024,Venta Directa,US $,47270.00,"3,76",JUR,Masculino,Viudo,10
+HILUX,PLATA METALICO,2024,Crédito Vehicular MAF,US $,41360.00,"3,76",NAT,Femenino,Casado,7
+AVANZA,BLANCO,2024,Venta Directa,US $,17670.00,"3,76",NAT,Femenino,Soltero,6
+AVANZA,BLANCO,2024,Venta Directa,US $,17570.00,"3,76",NAT,Masculino,Soltero,12
+COROLLA,PLATA PERLADO,2022,Venta Directa,US $,22730.00,"3,90",NAT,Masculino,Soltero,6
+RUSH,PLATA METALICO,2022,Venta Directa,US $,22290.00,"3,90",NAT,Masculino,Casado,0
+HILUX,PLATA METALICO,2022,Venta Directa,US $,39870.00,"3,90",JUR,Masculino,Soltero,2
+AVANZA,PLATA METALICO,2022,Venta Directa,US $,18790.00,"3,90",NAT,Masculino,Casado,5
+HILUX,PLATA METALICO,2022,Crédito Vehicular MAF,US $,39940.00,"3,90",JUR,Masculino,Casado,6
+AVANZA,BLANCO,2022,Venta Directa,US $,18790.00,"3,90",NAT,Femenino,Soltero,10
+HILUX,BLANCO,2021,Venta Directa,US $,39100.00,"4,09",JUR,Masculino,Soltero,12
+ETIOS,BLANCO,2021,Crédito Vehicular MAF,US $,10850.00,"4,09",NAT,Masculino,Casado,11
+FORTUNER,GRIS OSCURO METALICO,2021,Venta Directa,US $,51500.00,"4,09",NAT,Masculino,Casado,7
+HILUX,BLANCO,2020,Crédito Vehicular MAF,US $,43300.00,"3,64",NAT,Masculino,Soltero,8
+AVANZA,GRIS OSCURO METALICO,2020,Crédito Vehicular MAF,US $,15290.00,"3,64",NAT,Masculino,Soltero,12
+ETIOS,BLANCO,2020,Crédito Vehicular MAF,US $,8990.00,"3,64",NAT,Femenino,Soltero,6
+AVANZA,PLATA METALICO,2020,Venta Directa,US $,17290.00,"3,64",NAT,Masculino,Casado,0
+YARIS,GRIS OSCURO METALICO,2020,Venta Directa,US $,14000.00,"3,64",NAT,Femenino,Soltero,4
+ETIOS,NEGRO MICA,2020,Crédito Vehicular MAF,US $,8990.00,"3,64",NAT,Femenino,Soltero,5
+AVANZA,NEGRO METALICO,2020,Venta Directa,US $,17390.00,"3,64",NAT,Masculino,Soltero,10
+HILUX,PLATA METALICO,2020,Venta Directa,US $,36200.00,"3,64",NAT,Femenino,Soltero,7
+HILUX,BLANCO,2020,Venta Directa,US $,43702.00,"3,64",JUR,Masculino,,6
+HILUX,PLATA METALICO,2024,Crédito Vehicular MAF,US $,41360.00,"3,89",NAT,Masculino,Soltero,12
+AVANZA,GRIS OSCURO METALICO,2024,Venta Directa,US $,17920.00,"3,89",NAT,Masculino,Casado,6
+RUSH,ROJO MICA METALICO,2024,Venta Directa,US $,21740.00,"3,89",NAT,Masculino,Casado,0
+HILUX,BLANCO,2024,Venta Directa,US $,41160.00,"3,89",JUR,Masculino,,15
+HILUX,BLANCO,2021,Crédito Vehicular MAF,US $,41900.00,"4,04",NAT,Masculino,,5
+HILUX,BLANCO,2021,Crédito Vehicular,US $,43000.00,"4,04",NAT,Femenino,Soltero,6
+ETIOS,BLANCO,2021,Crédito Vehicular MAF,US $,11250.00,"4,04",NAT,Masculino,Soltero,10
+ETIOS,PLATA METALICO,2018,Venta Directa,S/.,32400.00,"3,65",NAT,Masculino,Soltero,12
+ETIOS,NEGRO MICA,2020,Venta Directa,US $,11500.00,"3,64",NAT,Masculino,Soltero,11
+ETIOS,NEGRO MICA,2020,Venta Directa,US $,11590.00,"3,64",NAT,Masculino,Soltero,13
+HILUX,PLATA METALICO,2020,Venta Directa,US $,37200.00,"3,64",JUR,Femenino,Soltero,6
+HILUX,BLANCO,2024,Crédito Vehicular MAF,US $,46500.00,"3,80",NAT,Masculino,Soltero,12
+HILUX,NEGRO MICA,2023,Crédito Vehicular MAF,US $,41360.00,"3,81",JUR,Masculino,Soltero,6
+HILUX,BLANCO,2024,Crédito Vehicular MAF,US $,46500.00,"3,80",JUR,Masculino,Soltero,0
+AVANZA,ROJO MICA METALICO,2022,Crédito Vehicular MAF,US $,19190.00,"4,02",NAT,Femenino,Casado,4
+RUSH,ROJO MICA METALICO,2020,Venta Directa,US $,18200.00,"4,02",NAT,Masculino,Soltero,5
+ETIOS,PLATA METALICO,2022,Crédito Vehicular MAF,US $,12650.00,"4,02",NAT,Masculino,Soltero,6
+HILUX,GRIS OSCURO METALICO,2022,Crédito Vehicular MAF,US $,38680.00,"4,02",NAT,Masculino,Soltero,10
+AVANZA,NEGRO METALICO,2021,Venta Directa,S/.,79040.00,"4,16",NAT,Femenino,,12
+ETIOS,PLATA METALICO,2021,Venta Directa,US $,12600.00,"4,17",NAT,Femenino,Soltero,10
+ETIOS,BLANCO,2020,Venta Directa,US $,11790.00,"3,64",NAT,Masculino,Soltero,7
+AVANZA,BLANCO,2020,Venta Directa,US $,17390.00,"3,64",NAT,Masculino,Soltero,6
+HILUX,PLATA METALICO,2020,Venta Directa,US $,40500.00,"3,64",JUR,Femenino,Soltero,12
+RUSH,BLANCO,2020,Venta Directa,US $,21390.00,"3,64",NAT,Femenino,Soltero,6
+AVANZA,DORADO METALICO,2020,Venta Directa,US $,17300.00,"3,64",NAT,Femenino,Casado,0
+AVANZA,BLANCO,2020,Crédito Vehicular,US $,17300.00,"3,64",NAT,Masculino,Soltero,2
+HILUX,BLANCO,2021,Venta Directa,US $,42500.00,"4,10",JUR,Masculino,,5
+HILUX,GRIS OSCURO METALICO,2020,Venta Directa,US $,41000.00,"3,52",NAT,Masculino,,6
+RUSH,ROJO MICA METALICO,2020,Venta Directa,US $,21990.00,"3,53",NAT,Masculino,Soltero,10
+HILUX,GRIS OSCURO METALICO,2023,Venta Directa,US $,41190.00,"3,67",NAT,Masculino,Casado,12
+FRONTIER,GRIS METALICO,2020,Venta Directa,US $,26700.00,"3,63",NAT,Masculino,Soltero,11
+HIACE,BLANCO,2023,Venta Directa,US $,46750.00,"3,67",JUR,Masculino,Viudo,7
+RUSH,ROJO MICA METALICO,2022,Venta Directa,US $,23040.00,"3,67",NAT,Femenino,Soltero,6
+AVANZA,ROJO MICA METALICO,2022,Venta Directa,US $,18790.00,"3,86",NAT,Femenino,Soltero,12
+AVANZA,ROJO MICA METALICO,2022,Venta Directa,US $,18477.42,"3,86",NAT,Masculino,Casado,6
+HILUX,BLANCO,2021,Venta Directa,US $,38700.00,"3,92",NAT,Masculino,Soltero,0
+AVANZA,BLANCO,2021,Venta Directa,US $,18600.00,"3,92",NAT,Masculino,Casado,4
+RUSH,PLATA METALICO,2019,Venta Directa,US $,21190.00,"3,52",NAT,Masculino,Casado,5
+AVANZA,ROJO MICA METALICO,2022,Venta Directa,US $,17740.00,"3,72",NAT,Masculino,Casado,6
+YARIS,GRIS OSCURO METALICO,2021,Venta Directa,US $,15990.00,"3,73",NAT,Masculino,Soltero,10
+RUSH,ROJO MICA METALICO,2022,Crédito Vehicular MAF,US $,22040.00,"3,75",NAT,Femenino,Casado,12
+AVANZA,PLATA METALICO,2022,Crédito Vehicular MAF,US $,18340.00,"3,75",NAT,Femenino,Soltero,0
+HILUX,PLATA METALICO,2021,Venta Directa,US $,42500.00,"3,81",JUR,Femenino,Casado,2
+AVANZA,GRIS OSCURO METALICO,2020,Venta Directa,US $,18600.00,"3,81",JUR,Masculino,Casado,5
+RUSH,NEGRO METALICO,2025,Venta Directa,US $,23530.00,"3,75",NAT,Masculino,Casado,6
+FORTUNER,BLANCO,2024,Venta Directa,US $,41000.00,"3,75",JUR,Masculino,Soltero,10
+HILUX,BLANCO,2024,Crédito Vehicular MAF,US $,44230.00,"3,75",JUR,Masculino,,12
+HILUX,GRIS OSCURO METALICO,2024,Venta Directa,US $,45790.00,"3,75",JUR,Masculino,Soltero,11
+HILUX,PLATA METALICO,2024,Venta Directa,US $,40200.00,"3,75",JUR,Masculino,Casado,7
+HILUX,GRIS OSCURO METALICO,2024,Venta Directa,S/.,155693.80,"3,81",JUR,Masculino,Soltero,6
+YARIS CROSS,ROJO ESCARLATA METALICO,2024,Venta Directa,US $,22990.00,"3,83",NAT,Femenino,Soltero,12
+AVANZA,PLATA METALICO,2024,Venta Directa,US $,18670.00,"3,83",NAT,Masculino,Soltero,6
+ETIOS,TURQUESA MICA METALICO,2017,Venta Directa,S/.,33000.00,"3,68",NAT,Masculino,Casado,0
+RUSH,ROJO MICA METALICO,2019,Venta Directa,US $,21290.00,"3,34",NAT,Masculino,Casado,4
+HILUX,BLANCO,2023,Crédito Vehicular MAF,US $,31150.00,"3,73",NAT,Masculino,,5
+HILUX,BLANCO,2024,Venta Directa,US $,40360.00,"3,73",JUR,Masculino,Soltero,6
+AVANZA,BLANCO,2024,Crédito Vehicular MAF,US $,17870.00,"3,73",NAT,Masculino,Soltero,10
+RUSH,ROJO OSCURO MICA,2024,Venta Directa,US $,20630.00,"3,73",NAT,Masculino,Casado,12
+AVANZA,ROJO MICA METALICO,2022,Venta Directa,US $,19390.00,"3,84",NAT,Masculino,Soltero,10
+HILUX,BLANCO,2022,Venta Directa,US $,39640.00,"3,84",JUR,Masculino,Soltero,7
+HILUX,GRIS OSCURO METALICO,2022,Licitación,S/.,152000.00,"4,20",JUR,Masculino,,6
+AVANZA,GRIS OSCURO METALICO,2022,Venta Directa,US $,19390.00,"3,86",NAT,Masculino,Soltero,12
+RUSH,PLATA METALICO,2023,Venta Directa,US $,21240.00,"3,76",NAT,Masculino,Casado,6
+RUSH,NEGRO METALICO,2024,Venta Directa,US $,22640.00,"3,76",NAT,Masculino,Casado,0
+ETIOS,BLANCO,2021,Venta Directa,US $,13050.00,"4,08",NAT,Masculino,Soltero,2
+RUSH,PLATA METALICO,2022,Crédito Vehicular MAF,US $,26294.00,"4,04",NAT,Masculino,Casado,5
+AGYA,GRIS OSCURO METALICO,2022,Venta Directa,US $,12900.00,"4,02",NAT,Masculino,Casado,6
+ETIOS,NEGRO MICA,2021,Venta Directa,S/.,52260.00,"4,02",NAT,Masculino,Casado,10
+RAV4,ROJO MICA,2020,Venta Directa,US $,25500.00,"3,65",NAT,Masculino,Casado,12
+FORTUNER,NEGRO MICA,2022,Crédito Vehicular MAF,US $,37450.00,"3,83",JUR,Femenino,Soltero,11
+RUSH,BLANCO,2022,Crédito Vehicular MAF,US $,22590.00,"4,00",NAT,Masculino,Soltero,7
+HILUX,PLATA METALICO,2022,Venta Directa,US $,39870.00,"4,00",JUR,Masculino,Soltero,6
+FORTUNER,BLANCO,2021,Venta Directa,US $,51790.00,"4,16",JUR,Masculino,Casado,12
+AVANZA,BLANCO,2021,Crédito Vehicular MAF,US $,17270.00,"4,16",NAT,Masculino,Soltero,6
+ETIOS,PLATA METALICO,2022,Crédito Vehicular MAF,US $,12700.00,"3,90",NAT,Masculino,Soltero,0
+RUSH,ROJO OSCURO MICA,2020,Venta Directa,S/.,72034.20,"3,37",NAT,Masculino,Casado,4
+HILUX,BLANCO,2023,Venta Directa,US $,41360.00,"3,77",JUR,Masculino,Soltero,5
+RAIZE,NEGRO,2022,Crédito Vehicular MAF,US $,15090.00,"3,89",NAT,Femenino,Soltero,10
+HILUX,GRIS OSCURO METALICO,2022,Venta Directa,US $,39870.00,"3,89",JUR,Masculino,Casado,7
+AVANZA,DORADO METALICO,2021,Venta Directa,US $,18200.00,"3,81",NAT,Femenino,Casado,6
+RUSH,PLATA METALICO,2021,Venta Directa,US $,23290.00,"3,81",NAT,Masculino,Casado,12
+AVANZA,GRIS OSCURO METALICO,2021,Venta Directa,US $,19970.00,"3,78",NAT,Masculino,Soltero,6
+RUSH,ROJO MICA METALICO,2021,Crédito Vehicular MAF,US $,21240.00,"3,79",NAT,Masculino,Soltero,0
+HILUX,BLANCO,2024,Crédito Vehicular MAF,US $,45460.00,"3,82",NAT,Masculino,Soltero,4
+FORTUNER,BLANCO,2024,Crédito Vehicular MAF,US $,54640.00,"3,82",JUR,Masculino,Soltero,5
+RUSH,ROJO MICA METALICO,2024,Venta Directa,US $,23240.00,"3,82",NAT,Masculino,Casado,6
+RUSH,ROJO MICA METALICO,2024,Venta Directa,US $,23240.00,"3,79",NAT,Masculino,Casado,10
+HIACE,BLANCO,2024,Venta Directa,S/.,177044.60,"3,79",JUR,Femenino,Casado,10
+RUSH,ROJO MICA METALICO,2019,Crédito Vehicular MAF,US $,21290.00,"3,34",NAT,Masculino,Casado,11
+AVANZA,NEGRO METALICO,2022,Venta Directa,US $,18170.00,"3,73",NAT,Masculino,Soltero,7
+AVANZA,GRIS OSCURO METALICO,2022,Venta Directa,US $,19390.00,"3,86",NAT,Masculino,Soltero,6
+HILUX,GRIS OSCURO METALICO,2022,Venta Directa,US $,39640.00,"3,86",JUR,Femenino,Soltero,12
+ETIOS,ROJO MICA METALICO,2021,Crédito Vehicular MAF,US $,12000.00,"4,03",NAT,Femenino,Soltero,15
+HILUX,BLANCO,2021,Venta Directa,US $,43000.00,"4,03",JUR,Femenino,Soltero,0
+RUSH,BLANCO,2021,Crédito Vehicular MAF,US $,21290.00,"4,03",NAT,Masculino,Soltero,4
+HILUX,BLANCO,2021,Venta Directa,US $,38900.00,"4,03",JUR,Masculino,Casado,5
+ETIOS,ROJO MICA METALICO,2021,Crédito Vehicular MAF,US $,12000.00,"4,03",NAT,Masculino,Soltero,6
+AGYA,PLATA METALICO,2020,Crédito Vehicular MAF,US $,8790.00,"4,03",NAT,Masculino,,10
+ETIOS,GRIS OSCURO METALICO,2024,Crédito Vehicular MAF,US $,11530.00,"3,76",NAT,Masculino,Soltero,12
+AVANZA,GRIS OSCURO METALICO,2022,Venta Directa,S/.,68755.90,"3,77",NAT,Masculino,Soltero,10
+HILUX,PLATA METALICO,2024,Crédito Vehicular MAF,US $,41360.00,"3,76",NAT,Masculino,Soltero,2
+RUSH,ROJO MICA METALICO,2022,Crédito Vehicular MAF,US $,22090.00,"3,90",NAT,Masculino,Casado,6
+RUSH,ROJO MICA METALICO,2022,Venta Directa,US $,22290.00,"3,90",NAT,Masculino,Soltero,12
+HILUX,PLATA METALICO,2020,Venta Directa,US $,36200.00,"3,64",NAT,Masculino,Casado,6
+ETIOS,BLANCO,2020,Crédito Vehicular MAF,US $,9290.00,"3,64",NAT,Femenino,Soltero,0
+ETIOS,BEIGE MICA,2020,Venta Directa,US $,10790.00,"3,64",JUR,Masculino,Soltero,2
+HILUX,GRIS OSCURO METALICO,2022,Venta Directa,US $,29410.00,"4,04",JUR,Femenino,Soltero,5
+HILUX,GRIS OSCURO METALICO,2022,Venta Directa,US $,39870.00,"4,04",JUR,Masculino,Casado,6
+AVANZA,NEGRO METALICO,2021,Crédito Vehicular MAF,US $,16870.00,"4,03",NAT,Femenino,Soltero,10
+RUSH,ROJO MICA METALICO,2021,Crédito Vehicular MAF,US $,20690.00,"4,03",NAT,Masculino,Soltero,12
+RUSH,BLANCO,2020,Venta Directa,US $,20390.00,"3,65",NAT,Femenino,Casado,11
+RUSH,BLANCO,2024,Venta Directa,S/.,89722.60,"3,74",NAT,Masculino,Soltero,7
+HILUX,GRIS OSCURO METALICO,2022,Venta Directa,US $,39870.00,"3,98",NAT,Femenino,Soltero,6
+YARIS,ROJO MICA METALICO,2021,Crédito Vehicular MAF,US $,13370.00,"4,16",NAT,Masculino,Soltero,12
+HILUX,BLANCO,2021,Crédito Vehicular,US $,39100.00,"4,16",JUR,Femenino,Soltero,6
+FORTUNER,PLATA METALICO,2021,Venta Directa,US $,51990.00,"4,16",NAT,Masculino,Soltero,0
+RUSH,ROJO MICA METALICO,2021,Crédito Vehicular MAF,US $,21600.00,"4,16",NAT,Masculino,Casado,4
+HILUX,GRIS OSCURO METALICO,2021,Crédito Vehicular MAF,US $,42800.00,"4,16",JUR,Masculino,,5
+HILUX,NEGRO MICA,2023,Venta Directa,US $,39960.00,"3,73",JUR,Masculino,Casado,6
+HILUX,BLANCO,2023,Licitación,S/.,179000.00,"3,80",JUR,Masculino,,10
+HILUX,PLATA METALICO,2023,Venta Directa,US $,47700.00,"3,73",NAT,Femenino,Soltero,12
+ETIOS,ROJO MICA METALICO,2021,Venta Directa,US $,12850.00,"4,13",NAT,Masculino,Casado,0
+HILUX,PLATA METALICO,2023,Crédito Vehicular MAF,US $,40730.00,"3,67",JUR,Femenino,Soltero,2
+COROLLA CROSS,NEGRO MICA,2021,Venta Directa,S/.,95160.00,"3,66",JUR,Masculino,,5
+HILUX,BLANCO,2022,Venta Directa,US $,43850.00,"3,83",NAT,Masculino,Casado,6
+RUSH,ROJO MICA METALICO,2022,Venta Directa,US $,23890.00,"3,83",NAT,Masculino,Casado,10
+AVANZA,GRIS OSCURO METALICO,2022,Crédito Vehicular MAF,US $,18690.00,"3,83",NAT,Femenino,Soltero,12
+AVANZA,ROJO MICA METALICO,2022,Crédito Vehicular MAF,US $,18090.00,"3,83",NAT,Masculino,Soltero,4
+YARIS,BLANCO,2021,Crédito Vehicular MAF,US $,14670.00,"3,97",NAT,Femenino,Soltero,7
+ETIOS,BLANCO,2021,Venta Directa,US $,13250.00,"3,97",NAT,Femenino,Soltero,6
+HILUX,BLANCO,2022,Venta Directa,US $,43850.00,"3,74",JUR,Masculino,Soltero,12
+HILUX,BLANCO,2022,Crédito Vehicular MAF,US $,42870.00,"3,90",NAT,Masculino,Soltero,6
+ETIOS,ROJO MICA METALICO,2022,Venta Directa,US $,15250.00,"3,90",NAT,Masculino,Soltero,0
+HILUX,GRIS OSCURO METALICO,2022,Crédito Vehicular MAF,US $,42870.00,"3,90",JUR,Masculino,Soltero,4
+HILUX,GRIS OSCURO METALICO,2022,Venta Directa,US $,43850.00,"3,90",JUR,Masculino,Soltero,5
+AVANZA,BLANCO,2021,Venta Directa,US $,19870.00,"3,90",NAT,Masculino,Casado,6
+ETIOS,ROJO MICA METALICO,2021,Crédito Vehicular MAF,US $,11290.00,"3,87",NAT,Masculino,Soltero,10
+ETIOS,ROJO MICA METALICO,2021,Crédito Vehicular MAF,US $,11290.00,"3,87",NAT,Masculino,Soltero,12
+HILUX,PLATA METALICO,2022,Crédito Vehicular MAF,US $,39640.00,"3,81",NAT,Femenino,Soltero,10
+YARIS,BLANCO,2022,Crédito Vehicular MAF,US $,17630.00,"3,81",JUR,Masculino,Soltero,7
+AVANZA,GRIS OSCURO METALICO,2022,Venta Directa,US $,18290.00,"3,81",NAT,Masculino,Soltero,6
+HILUX,ROJO METALICO,2022,Crédito Vehicular,US $,39870.00,"3,79",NAT,Femenino,Soltero,12
+HILUX,PLATA METALICO,2022,Crédito Vehicular MAF,US $,42870.00,"3,79",NAT,Masculino,Soltero,6
+ETIOS,NEGRO MICA,2022,Crédito Vehicular MAF,US $,13300.00,"3,79",NAT,Masculino,Soltero,0
+HIACE,BLANCO,2025,Venta Directa,US $,48090.00,"3,82",JUR,Masculino,Viudo,2
+RAIZE,BLANCO PERLA METALIZADO,2022,Crédito Vehicular,US $,16610.00,"3,85",NAT,Masculino,Soltero,5
+RUSH,BLANCO,2022,Crédito Vehicular MAF,US $,24000.00,"3,85",NAT,Masculino,Soltero,6
+HILUX,PLATA METALICO,2022,Venta Directa,US $,45230.00,"3,85",NAT,Masculino,Casado,10
+COROLLA,GRIS CELESTIAL METALICO,2022,Crédito Vehicular MAF,US $,20230.00,"3,82",NAT,Masculino,Casado,12
+HILUX,GRIS OSCURO METALICO,2022,Crédito Vehicular MAF,US $,49430.00,"3,85",JUR,Masculino,Casado,11
+AVANZA,PLATA METALICO,2021,Venta Directa,US $,19700.00,"3,79",NAT,Masculino,Casado,7
+AVANZA,ROJO MICA METALICO,2022,Venta Directa,US $,18700.00,"3,87",NAT,Masculino,,8
+HILUX,GRIS OSCURO METALICO,2021,Venta Directa,US $,39000.00,"3,89",JUR,Femenino,Casado,12
+COROLLA,NEGRO METALICO,2021,Crédito Vehicular MAF,US $,17150.00,"3,89",NAT,Masculino,Casado,6
+AVANZA,PLATA METALICO,2019,Venta Directa,US $,18390.00,"3,34",NAT,Femenino,Soltero,0
+HIACE,BLANCO,2024,Venta Directa,US $,46500.00,"3,73",JUR,Masculino,Soltero,4
+HIACE,BLANCO,2024,Venta Directa,US $,46740.00,"3,73",JUR,Masculino,Viudo,5
+COROLLA,NEGRO METALICO,2021,Crédito Vehicular MAF,US $,16450.00,"4,04",NAT,Masculino,Soltero,10
+HILUX,BLANCO,2021,Crédito Vehicular MAF,US $,39100.00,"4,08",JUR,Masculino,Casado,7
+HILUX,BLANCO,2021,Crédito Vehicular MAF,US $,46000.00,"4,08",JUR,Masculino,Soltero,6
+YARIS,PLATA METALICO,2021,Crédito Vehicular MAF,US $,12890.00,"4,08",NAT,Masculino,Soltero,12
+FORTUNER,NEGRO MICA,2020,Venta Directa,S/.,177380.00,"3,62",JUR,Masculino,Soltero,6
+HILUX,ROJO METALICO,2020,Venta Directa,S/.,98900.00,"3,61",NAT,Femenino,Soltero,0
+HILUX,GRIS OSCURO METALICO,2020,Crédito Vehicular MAF,US $,38900.00,"3,64",NAT,Masculino,Soltero,15
+HILUX,BLANCO,2020,Venta Directa,US $,36400.00,"3,64",NAT,Masculino,Soltero,5
+AVANZA,PLATA METALICO,2020,Venta Directa,US $,19830.00,"3,63",JUR,Masculino,Soltero,6
+RUSH,ROJO MICA METALICO,2022,Venta Directa,US $,22230.00,"4,04",NAT,Masculino,Casado,10
+RUSH,BLANCO,2022,Venta Directa,US $,22610.00,"4,04",NAT,Masculino,Soltero,12
+HILUX,NEGRO MICA,2022,Crédito Vehicular MAF,US $,43270.00,"4,04",JUR,Masculino,Soltero,11
+HILUX,NEGRO MICA,2022,Venta Directa,US $,39870.00,"4,04",NAT,Masculino,Soltero,13
+FORTUNER,GRIS OSCURO METALICO,2021,Crédito Vehicular,US $,39090.00,"4,05",NAT,Femenino,Soltero,6
+AVANZA,BLANCO,2024,Venta Directa,S/.,71136.00,"3,80",NAT,Masculino,Soltero,12
+AVANZA,BLANCO,2022,Venta Directa,US $,19390.00,"3,98",NAT,Masculino,Soltero,6
+AVANZA,BLANCO,2022,Venta Directa,US $,19390.00,"3,98",JUR,Femenino,Soltero,0
+HIACE,BLANCO,2022,Crédito Vehicular MAF,US $,47900.00,"3,98",JUR,Masculino,Soltero,4
+AVANZA,ROJO MICA METALICO,2022,Venta Directa,US $,19390.00,"3,98",NAT,Masculino,Casado,5
+AVANZA,BLANCO,2022,Venta Directa,US $,18790.00,"3,98",NAT,Masculino,Casado,6
+ETIOS,ROJO MICA METALICO,2021,Venta Directa,US $,13050.00,"4,15",NAT,Femenino,Casado,10
+HILUX,GRIS OSCURO METALICO,2022,Crédito Vehicular MAF,US $,37990.00,"3,90",NAT,Masculino,Soltero,12
+HILUX,BLANCO,2023,Venta Directa,US $,41360.00,"3,63",JUR,Masculino,Soltero,10
+HILUX,BLANCO,2022,Venta Directa,US $,28950.00,"3,98",JUR,Masculino,Soltero,7
+HILUX,ROJO METALICO,2022,Crédito Vehicular,US $,39870.00,"3,98",JUR,Masculino,Soltero,6
+AVANZA,PLATA METALICO,2021,Venta Directa,US $,18600.00,"3,97",NAT,Masculino,Casado,12
+YARIS,GRIS OSCURO METALICO,2021,Crédito Vehicular MAF,US $,14290.00,"3,98",NAT,Masculino,Casado,6
+AVANZA,GRIS OSCURO METALICO,2022,Crédito Vehicular MAF,US $,18690.00,"3,83",NAT,Masculino,Soltero,0
+HILUX,BLANCO,2023,Venta Directa,US $,41060.00,"3,72",JUR,Masculino,Soltero,2
+AVANZA,PLATA METALICO,2022,Venta Directa,US $,18790.00,"3,72",NAT,Masculino,Soltero,5
+HILUX,BLANCO,2023,Crédito Vehicular MAF,US $,47290.00,"3,78",JUR,Masculino,Soltero,6
+FORTUNER,PLATA METALICO,2023,Venta Directa,US $,56440.00,"3,86",NAT,Femenino,Casado,10
+RUSH,PLATA METALICO,2022,Venta Directa,US $,24680.00,"3,86",NAT,Masculino,Casado,12
+AGYA,ROJO,2020,Crédito Vehicular MAF,US $,11230.00,"3,68",NAT,Femenino,Soltero,11
+YARIS,BLANCO,2020,Crédito Vehicular MAF,US $,13720.00,"3,68",NAT,Masculino,Soltero,7
+AGYA,BLANCO,2024,Venta Directa,US $,13790.00,"3,82",NAT,Masculino,Casado,6
+AVANZA,ROJO MICA METALICO,2022,Venta Directa,US $,18790.00,"3,90",NAT,Masculino,Casado,12
+ETIOS,NEGRO MICA,2020,Crédito Vehicular MAF,US $,11390.00,"3,68",NAT,Masculino,Soltero,6
+AVANZA,PLATA METALICO,2019,Venta Directa,US $,19910.00,"3,33",JUR,Masculino,Soltero,0
+RUSH,PLATA METALICO,2024,Venta Directa,US $,20940.00,"3,73",NAT,Masculino,Soltero,4
+RUSH,PLATA METALICO,2023,Venta Directa,S/.,83848.80,"3,72",NAT,Femenino,Soltero,5
+HILUX,PLATA METALICO,2022,Licitación,S/.,216000.00,"3,87",JUR,Masculino,,6
+HILUX,ROJO METALICO,2021,Venta Directa,US $,39100.00,"4,08",JUR,Masculino,Casado,10
+HILUX,BLANCO,2021,Venta Directa,US $,39100.00,"4,08",JUR,Masculino,Soltero,12
+HILUX,BLANCO,2021,Venta Directa,US $,46000.00,"4,08",JUR,Femenino,,0
+ETIOS,BLANCO,2020,Venta Directa,S/.,39000.00,"3,65",JUR,Masculino,Soltero,2
+RUSH,PLATA METALICO,2022,Venta Directa,US $,22290.00,"4,04",NAT,Masculino,Casado,5
+HILUX,GRIS OSCURO METALICO,2021,Crédito Vehicular,US $,39100.00,"4,04",JUR,Femenino,Soltero,6
+HILUX,GRIS OSCURO METALICO,2021,Crédito Vehicular MAF,US $,46000.00,"4,04",JUR,Masculino,Soltero,10
+HILUX,BLANCO,2021,Venta Directa,US $,43000.00,"4,04",JUR,Masculino,Soltero,12
+RUSH,BLANCO,2021,Crédito Vehicular MAF,US $,20190.00,"4,04",NAT,Femenino,Soltero,11
+YARIS,ROJO MICA METALICO,2022,Crédito Vehicular MAF,US $,14590.00,"3,95",NAT,Femenino,Casado,7
+HILUX,GRIS OSCURO METALICO,2022,Venta Directa,US $,38990.00,"3,70",JUR,Masculino,Casado,6
+HIACE,BLANCO,2022,Venta Directa,US $,45000.00,"3,90",NAT,Masculino,Viudo,12
+RUSH,PLATA METALICO,2022,Crédito Vehicular MAF,US $,22090.00,"3,90",NAT,Masculino,Casado,6
+AVANZA,ROJO MICA METALICO,2022,Venta Directa,US $,18790.00,"3,90",NAT,Masculino,Soltero,0
+AVANZA,NEGRO METALICO,2020,Venta Directa,US $,18500.00,"4,14",NAT,Femenino,Soltero,4
+AVANZA,DORADO METALICO,2021,Venta Directa,S/.,76590.00,"4,14",NAT,Masculino,Casado,5
+ETIOS,PLATA METALICO,2021,Crédito Vehicular MAF,US $,10690.00,"4,14",NAT,Masculino,Soltero,6
+RUSH,ROJO MICA METALICO,2021,Venta Directa,US $,21290.00,"4,14",NAT,Femenino,Soltero,10
+HILUX,GRIS OSCURO METALICO,2023,Venta Directa,US $,41000.00,"3,63",NAT,Masculino,Casado,12
+HILUX,GRIS OSCURO METALICO,2023,Venta Directa,US $,41000.00,"3,63",NAT,Masculino,Casado,14
+HILUX,BLANCO,2021,Venta Directa,US $,38700.00,"3,97",JUR,Masculino,Soltero,7
+ETIOS,ROJO MICA METALICO,2021,Crédito Vehicular MAF,US $,10850.00,"3,97",NAT,Masculino,Soltero,6
+ETIOS,GRIS OSCURO METALICO,2021,Venta Directa,US $,12950.00,"3,97",NAT,Masculino,Soltero,12
+RUSH,ROJO MICA METALICO,2021,Venta Directa,US $,21690.00,"3,97",NAT,Masculino,Casado,6
+HILUX,GRIS OSCURO METALICO,2022,Venta Directa,US $,43650.00,"3,76",JUR,Femenino,Soltero,0
+HILUX,BLANCO,2022,Venta Directa,US $,39870.00,"3,76",JUR,Masculino,Soltero,2
+RUSH,BLANCO,2021,Crédito Vehicular MAF,US $,20990.00,"3,87",NAT,Masculino,Soltero,5
+HILUX,PLATA METALICO,2021,Venta Directa,US $,38700.00,"3,87",JUR,Masculino,Soltero,6
+HILUX,ROJO METALICO,2019,Venta Directa,US $,26800.00,"3,43",NAT,Masculino,Soltero,10
+AVANZA,BLANCO,2022,Venta Directa,US $,18540.00,"3,79",NAT,Masculino,Soltero,12
+RAV4,GRIS OSCURO METALICO,2022,Crédito Vehicular MAF,US $,32290.00,"3,86",NAT,Masculino,Soltero,11
+RUSH,BEIGE OSCURO MICA,2021,Venta Directa,US $,21790.00,"3,85",NAT,Masculino,Casado,7
+AGYA,NEGRO,2022,Venta Directa,US $,10000.00,"3,74",NAT,Masculino,Soltero,6
+AVANZA,PLATA METALICO,2025,Crédito Vehicular MAF,US $,18970.00,"3,74",NAT,Masculino,Soltero,12
+HILUX,BLANCO,2022,Crédito Vehicular MAF,US $,42870.00,"3,78",NAT,Masculino,Soltero,6
+RAV4,ROJO MICA,2022,Venta Directa,US $,31090.00,"3,79",NAT,Masculino,Casado,0
+COROLLA,CELESTE MICA METALICO,2020,Venta Directa,S/.,68000.00,"3,82",NAT,Masculino,Soltero,4
+RUSH,PLATA METALICO,2020,Venta Directa,US $,21590.00,"3,68",NAT,Masculino,Soltero,10
+ETIOS,NEGRO MICA,2020,Crédito Vehicular MAF,US $,12790.00,"3,68",NAT,Masculino,Soltero,7
+RUSH,ROJO MICA METALICO,2020,Venta Directa,US $,21190.00,"3,67",NAT,Masculino,Casado,6
+AVANZA,AZUL OSCURO METALICO,2019,Venta Directa,US $,19640.00,"3,40",NAT,Femenino,Soltero,12
+HILUX,BLANCO,2019,Venta Directa,US $,41300.00,"3,41",JUR,Masculino,Casado,6
+HILUX,BLANCO,2019,Venta Directa,US $,41300.00,"3,41",JUR,Masculino,Casado,0
+HILUX,GRIS OSCURO METALICO,2024,Crédito Vehicular MAF,US $,41360.00,"3,77",JUR,Femenino,Casado,2
+AVANZA,PLATA METALICO,2020,Venta Directa,US $,17390.00,"3,64",NAT,Femenino,Soltero,8
+AGYA,BLANCO,2023,Crédito Vehicular MAF,US $,10780.00,"3,89",NAT,Masculino,Casado,6
+HILUX,BLANCO,2024,Crédito Vehicular MAF,US $,41360.00,"3,89",NAT,Masculino,Soltero,10
+RUSH,BLANCO,2022,Venta Directa,US $,22290.00,"4,04",NAT,Masculino,Soltero,12
+HILUX,BLANCO,2021,Venta Directa,US $,39100.00,"4,02",JUR,Masculino,Soltero,11
+HILUX,BLANCO,2021,Crédito Vehicular MAF,US $,39100.00,"4,02",JUR,Masculino,Soltero,7
+ETIOS,BLANCO,2021,Venta Directa,US $,13050.00,"4,02",NAT,Masculino,Soltero,6
+AVANZA,BLANCO,2022,Crédito Vehicular,US $,18720.00,"3,78",NAT,Masculino,Soltero,12
+HILUX,NEGRO MICA,2020,Venta Directa,US $,27600.00,"3,64",JUR,Masculino,Casado,6
+HILUX,GRIS OSCURO METALICO,2022,Leasing,US $,43850.00,"3,92",JUR,Masculino,Casado,0
+HILUX,BLANCO,2021,Venta Directa,S/.,160218.00,"4,14",JUR,Masculino,Casado,4
+HILUX,BLANCO,2021,Crédito Vehicular MAF,US $,43553.00,"4,14",NAT,Masculino,Soltero,5
+HILUX,GRIS OSCURO METALICO,2023,Crédito Vehicular MAF,US $,52530.00,"3,64",JUR,Femenino,Soltero,6
+YARIS,GRIS OSCURO METALICO,2022,Venta Directa,US $,19300.00,"3,59",NAT,Masculino,Casado,10
+HILUX,ROJO METALICO,2022,Venta Directa,US $,43850.00,"3,97",JUR,Masculino,Soltero,12
+HILUX,PLATA METALICO,2022,Leasing,US $,39870.00,"3,97",JUR,Masculino,Casado,10
+RUSH,ROJO MICA METALICO,2022,Venta Directa,US $,22290.00,"3,97",NAT,Masculino,Soltero,7
+ETIOS,PLATA METALICO,2022,Crédito Vehicular MAF,US $,13300.00,"3,97",NAT,Masculino,Soltero,6
+ETIOS,GRIS OSCURO METALICO,2022,Crédito Vehicular MAF,US $,13100.00,"3,83",NAT,Masculino,Soltero,12
+ETIOS,BLANCO,2022,Crédito Vehicular MAF,US $,13450.00,"3,83",NAT,Masculino,Soltero,2
+HILUX,BLANCO,2021,Venta Directa,US $,38700.00,"3,40",JUR,Femenino,Soltero,0
+RUSH,BEIGE OSCURO MICA,2022,Venta Directa,US $,22290.00,"3,76",NAT,Masculino,Casado,2
+HILUX,BLANCO,2022,Crédito Vehicular MAF,US $,42870.00,"3,76",JUR,Masculino,,5
+HILUX,ROJO METALICO,2022,Crédito Vehicular MAF,US $,38870.00,"3,76",NAT,Masculino,Soltero,6
+HILUX,NEGRO MICA,2022,Crédito Vehicular MAF,US $,42870.00,"3,76",NAT,Masculino,Soltero,10
+HILUX,BLANCO,2022,Crédito Vehicular MAF,US $,46850.00,"3,76",JUR,Masculino,Soltero,12
+FORTUNER,PLATA METALICO,2022,Venta Directa,US $,39950.00,"3,79",NAT,Masculino,Soltero,11
+RUSH,ROJO MICA METALICO,2023,Venta Directa,US $,24940.00,"3,79",NAT,Masculino,Soltero,7
+RUSH,ROJO MICA METALICO,2022,Venta Directa,US $,23240.00,"3,80",NAT,Masculino,Soltero,6
+AGYA,ROJO,2021,Crédito Vehicular MAF,US $,12390.00,"3,75",NAT,Masculino,Casado,12
+RUSH,BLANCO,2021,Venta Directa,S/.,87712.50,"3,75",NAT,Masculino,Casado,6
+ETIOS,BLANCO,2022,Venta Directa,US $,14300.00,"3,85",NAT,Femenino,Soltero,0
+HILUX,PLATA METALICO,2021,Crédito Vehicular,US $,39100.00,"3,85",NAT,Femenino,Soltero,4
+YARIS CROSS,NEGRO MICA,2024,Venta Directa,US $,23190.00,"3,79",NAT,Masculino,Soltero,5
+ETIOS,ROJO MICA METALICO,2020,Crédito Vehicular MAF,US $,11590.00,"3,65",NAT,Masculino,Soltero,6
+AVANZA,PLATA METALICO,2022,Crédito Vehicular MAF,US $,18590.00,"3,87",NAT,Femenino,Casado,10
+HIACE,BLANCO,2022,Licitación,S/.,209000.00,"3,89",JUR,Masculino,,12
+LAND CRUISER PRADO,NEGRO,2022,Licitación,S/.,239000.00,"3,89",JUR,Masculino,,5
+YARIS,NEGRO MICA,2021,Crédito Vehicular MAF,US $,12890.00,"4,07",NAT,Masculino,Soltero,2
+RUSH,ROJO MICA METALICO,2021,Venta Directa,US $,21690.00,"4,07",JUR,Masculino,Casado,5
+ETIOS,GRIS OSCURO METALICO,2021,Venta Directa,US $,13000.00,"4,07",NAT,Masculino,Soltero,6
+HILUX,ROJO METALICO,2024,Crédito Vehicular MAF,US $,47290.00,"3,89",JUR,Masculino,Soltero,10
+ETIOS,BLANCO,2022,Crédito Vehicular MAF,US $,13090.00,"4,04",NAT,Femenino,Soltero,12
+AVANZA,BLANCO,2022,Venta Directa,US $,18790.00,"4,04",NAT,Femenino,Viudo,11
+RUSH,BEIGE OSCURO MICA,2020,Venta Directa,US $,20590.00,"3,63",NAT,Masculino,Casado,7
+HILUX,PLATA METALICO,2020,Venta Directa,US $,40050.00,"3,63",JUR,Masculino,Soltero,6
+ETIOS,NEGRO MICA,2022,Crédito Vehicular MAF,US $,12550.00,"3,91",NAT,Masculino,Soltero,12
+RAV4,BLANCO PERLA,2020,Venta Directa,US $,28790.00,"3,62",NAT,Masculino,Soltero,6
+AVANZA,BLANCO,2022,Venta Directa,US $,18290.00,"3,63",NAT,Masculino,Casado,9
+AVANZA,BLANCO,2022,Venta Directa,US $,17910.00,"3,63",NAT,Masculino,Soltero,4
+RUSH,NEGRO METALICO,2023,Crédito Vehicular MAF,US $,27251.00,"3,63",NAT,Masculino,Casado,5
+RUSH,NEGRO METALICO,2020,Venta Directa,US $,21390.00,"3,51",NAT,Femenino,Soltero,6
+RUSH,ROJO MICA METALICO,2022,Venta Directa,US $,22290.00,"3,84",JUR,Masculino,Soltero,10
+FORTUNER,BLANCO,2021,Crédito Vehicular MAF,US $,56207.00,"4,02",JUR,Masculino,Soltero,12
+HIACE,BLANCO,2023,Venta Directa,US $,46750.00,"3,77",NAT,Masculino,Soltero,10
+FORTUNER,NEGRO MICA,2021,Crédito Vehicular MAF,US $,51990.00,"3,85",JUR,Femenino,Casado,7
+HILUX,BLANCO,2022,Venta Directa,S/.,151821.20,"3,80",NAT,Masculino,Soltero,6
+HILUX,GRIS OSCURO METALICO,2022,Venta Directa,US $,39640.00,"3,80",JUR,Masculino,Soltero,12
+HIACE,BLANCO,2020,Venta Directa,US $,39300.00,"3,75",JUR,Masculino,Soltero,6
+HILUX,PLATA METALICO,2021,Venta Directa,S/.,105056.60,"3,74",NAT,Masculino,Casado,0
+HILUX,PLATA METALICO,2022,Venta Directa,US $,45230.00,"3,86",JUR,Masculino,Soltero,2
+AVANZA,BLANCO,2021,Crédito Vehicular MAF,US $,21540.00,"3,86",NAT,Masculino,Soltero,5
+HILUX,BLANCO,2021,Crédito Vehicular MAF,US $,41500.00,"3,86",JUR,Masculino,,6
+RUSH,PLATA METALICO,2022,Venta Directa,S/.,90399.20,"3,91",NAT,Femenino,Soltero,10
+HIACE,PLATA METALICO,2019,Venta Directa,US $,42700.00,"3,32",NAT,Masculino,Casado,12
+AVANZA,PLATA METALICO,2019,Venta Directa,US $,18790.00,"3,32",NAT,Masculino,,11
+HILUX,GRIS OSCURO METALICO,2024,Venta Directa,US $,41200.00,"3,72",JUR,Masculino,,7
+AVANZA,NEGRO METALICO,2022,Venta Directa,S/.,60000.00,"3,74",NAT,Masculino,Soltero,8
+SANTA FE,AZUL OSCURO,2016,Venta Directa,S/.,70000.00,"3,72",NAT,Masculino,Soltero,12
+AVANZA,VERDE METALICO,2024,Venta Directa,US $,17106.00,"3,72",NAT,Masculino,Casado,6
+HILUX,BLANCO,2021,Venta Directa,US $,43000.00,"4,10",JUR,Masculino,Soltero,0
+YARIS,NEGRO MICA,2020,Venta Directa,US $,16820.00,"3,65",JUR,Masculino,Soltero,4
+RUSH,BLANCO,2020,Crédito Vehicular MAF,US $,22590.00,"3,65",NAT,Femenino,Soltero,5
+HILUX,BLANCO,2024,Crédito Vehicular MAF,US $,41460.00,"3,78",NAT,Masculino,Casado,10
+HILUX,PLATA METALICO,2022,Venta Directa,US $,43940.00,"3,90",NAT,Masculino,Soltero,7
+HIACE,BLANCO,2022,Venta Directa,US $,45000.00,"3,90",JUR,Masculino,Soltero,13
+AVANZA,VERDE METALICO,2022,Crédito Vehicular MAF,US $,18590.00,"3,90",NAT,Masculino,Casado,12
+HILUX,BLANCO,2021,Venta Directa,US $,38300.00,"4,06",JUR,Masculino,,6
+AVANZA,PLATA METALICO,2021,Venta Directa,US $,20370.00,"4,06",NAT,Femenino,Soltero,0
+AVANZA,BLANCO,2021,Venta Directa,US $,20370.00,"4,06",NAT,Masculino,Soltero,15
+ETIOS,BLANCO,2021,Crédito Vehicular MAF,US $,11150.00,"4,06",NAT,Femenino,Soltero,5
+AVANZA,BLANCO,2021,Venta Directa,US $,20270.00,"4,06",NAT,Femenino,Soltero,6
+AVANZA,ROJO MICA METALICO,2024,Venta Directa,US $,17570.00,"3,90",NAT,Masculino,Soltero,10
+RUSH,ROJO OSCURO MICA,2020,Venta Directa,S/.,72974.30,"3,63",NAT,Masculino,Soltero,12
+HIACE,BLANCO,2024,Venta Directa,US $,46740.00,"3,75",JUR,Masculino,Viudo,11
+AVANZA,VERDE METALICO,2023,Venta Directa,US $,18710.00,"3,76",NAT,Masculino,Soltero,13
+HILUX,BLANCO,2023,Crédito Vehicular,S/.,152059.00,"3,65",JUR,Masculino,Soltero,6
+RUSH,PLATA METALICO,2022,Venta Directa,US $,23890.00,"3,93",NAT,Femenino,Casado,12
+RUSH,PLATA METALICO,2022,Venta Directa,US $,22290.00,"3,93",NAT,Masculino,Casado,6
+AVANZA,BLANCO,2021,Venta Directa,US $,18500.00,"4,16",NAT,Femenino,Soltero,0
+RUSH,BEIGE OSCURO MICA,2020,Venta Directa,US $,20500.00,"3,51",JUR,Masculino,Soltero,4
+AGYA,PLATA METALICO,2020,Venta Directa,US $,10530.00,"3,51",JUR,Masculino,Soltero,5
+AVANZA,PLATA METALICO,2022,Venta Directa,US $,18790.00,"3,81",NAT,Femenino,Soltero,6
+AVANZA,PLATA METALICO,2022,Venta Directa,US $,18790.00,"3,81",NAT,Masculino,Soltero,10
+FORTUNER,PLATA METALICO,2021,Crédito Vehicular MAF,US $,51990.00,"4,02",NAT,Masculino,Soltero,12
+HILUX,ROJO METALICO,2021,Venta Directa,US $,28090.00,"4,02",JUR,Masculino,Soltero,10
+ETIOS,ROJO MICA METALICO,2022,Crédito Vehicular MAF,US $,12150.00,"3,79",NAT,Masculino,Soltero,7
+ETIOS,PLATA METALICO,2022,Venta Directa,US $,14750.00,"3,79",NAT,Masculino,Casado,6
+HILUX,GRIS OSCURO METALICO,2022,Crédito Vehicular MAF,US $,38870.00,"3,79",JUR,Femenino,Soltero,12
+RUSH,ROJO MICA METALICO,2021,Venta Directa,US $,21500.00,"3,79",NAT,Femenino,Soltero,6
+RUSH,BLANCO,2021,Venta Directa,US $,22140.00,"3,83",NAT,Masculino,Soltero,0
+HILUX,PLATA METALICO,2022,Venta Directa,US $,39870.00,"3,83",JUR,Masculino,Soltero,2
+HILUX,BLANCO,2022,Venta Directa,US $,29900.00,"3,85",NAT,Masculino,Soltero,5
+HILUX,BLANCO,2022,Venta Directa,S/.,172681.72,"3,85",JUR,Femenino,Soltero,6
+ETIOS,ROJO MICA METALICO,2022,Venta Directa,US $,14740.00,"3,85",NAT,Masculino,Soltero,10
+COROLLA,ROJO MICA METALICO,2019,Venta Directa,US $,20440.00,"3,32",JUR,Masculino,Soltero,12
+HIACE,BLANCO,2019,Venta Directa,US $,40940.00,"3,32",JUR,Masculino,Soltero,11
+YARIS,PLATA METALICO,2019,Venta Directa,US $,14820.00,"3,32",JUR,Masculino,Soltero,14
+HILUX,BLANCO,2024,Licitación,S/.,191500.00,"3,90",JUR,Masculino,,6
+HILUX,BLANCO,2023,Licitación,S/.,191500.00,"3,90",JUR,Masculino,,12
+RUSH,NEGRO METALICO,2022,Venta Directa,US $,22290.00,"3,86",NAT,Masculino,Soltero,6
+HILUX,GRIS OSCURO METALICO,2021,Venta Directa,US $,38900.00,"4,10",JUR,Masculino,Casado,0
+AVANZA,NEGRO METALICO,2021,Venta Directa,US $,20870.00,"4,10",NAT,Femenino,Soltero,4
+AVANZA,GRIS OSCURO METALICO,2022,Venta Directa,US $,19390.00,"3,90",NAT,Masculino,Casado,5
+RUSH,BEIGE OSCURO MICA,2020,Venta Directa,US $,22020.00,"3,64",JUR,Masculino,Soltero,6
+HILUX,ROJO METALICO,2023,Venta Directa,US $,47160.00,"3,77",JUR,Masculino,Soltero,10
+AVANZA,VERDE METALICO,2022,Venta Directa,US $,18790.00,"3,94",NAT,Femenino,Soltero,12
+RUSH,BLANCO,2021,Venta Directa,US $,21800.00,"4,16",NAT,Masculino,Casado,0
+AVANZA,GRIS OSCURO METALICO,2021,Crédito Vehicular MAF,US $,17270.00,"4,16",NAT,Masculino,Soltero,2
+HILUX,BLANCO,2021,Venta Directa,US $,42500.00,"4,16",JUR,Masculino,Soltero,5
+HIACE,BLANCO,2023,Venta Directa,US $,46740.00,"3,76",JUR,Femenino,Soltero,6
+RUSH,ROJO MICA METALICO,2022,Venta Directa,US $,22290.00,"3,91",NAT,Femenino,Soltero,10
+RUSH,PLATA METALICO,2023,Venta Directa,US $,23780.00,"3,59",NAT,Masculino,Soltero,12
+RUSH,BLANCO,2023,Venta Directa,US $,24540.00,"3,59",NAT,Masculino,,11
+AVANZA,PLATA METALICO,2022,Venta Directa,US $,18790.00,"3,93",NAT,Masculino,Soltero,7
+AVANZA,PLATA METALICO,2022,Venta Directa,US $,18790.00,"3,96",NAT,Femenino,Soltero,6
+HIACE,BLANCO,2022,Crédito Vehicular MAF,US $,47900.00,"3,96",NAT,Masculino,Soltero,12
+FORTUNER,GRIS OSCURO METALICO,2019,Venta Directa,US $,35500.00,"3,99",NAT,Masculino,Soltero,6
+RUSH,BLANCO,2023,Venta Directa,US $,23240.00,"3,69",NAT,Femenino,Soltero,0
+HIACE,BLANCO,2023,Venta Directa,US $,50250.00,"3,69",JUR,Masculino,Soltero,4
+AVANZA,NEGRO METALICO,2022,Venta Directa,US $,18790.00,"3,77",NAT,Femenino,Soltero,5
+HIACE,BLANCO,2023,Venta Directa,US $,46000.00,"3,72",JUR,Femenino,,6
+RUSH,ROJO MICA METALICO,2021,Venta Directa,US $,23490.00,"3,75",NAT,Femenino,Casado,10
+HILUX,PLATA METALICO,2024,Venta Directa,US $,40860.00,"3,82",JUR,Masculino,Soltero,12
+AVANZA,BLANCO,2022,Venta Directa,US $,18790.00,"3,86",NAT,Masculino,Soltero,10
+COROLLA,GRIS OSCURO METALICO,2021,Venta Directa,US $,20350.00,"3,81",NAT,Masculino,Soltero,7
+HILUX,BLANCO,2021,Venta Directa,US $,38850.00,"3,81",JUR,Masculino,Soltero,6
+ETIOS,BLANCO,2021,Venta Directa,US $,14000.00,"3,89",NAT,Masculino,Soltero,12
+ETIOS,BEIGE MICA,2019,Venta Directa,US $,11900.00,"3,32",NAT,Masculino,Casado,6
+ETIOS,PLATA METALICO,2022,Crédito Vehicular MAF,US $,13240.00,"3,87",NAT,Masculino,Soltero,0
+HILUX,PLATA METALICO,2021,Venta Directa,US $,43000.00,"4,09",NAT,Masculino,Soltero,2
+RUSH,NEGRO METALICO,2022,Crédito Vehicular MAF,US $,24032.00,"3,90",JUR,Femenino,Soltero,5
+AVANZA,PLATA METALICO,2020,Venta Directa,US $,17490.00,"3,63",NAT,Masculino,Soltero,6
+RUSH,ROJO MICA METALICO,2022,Venta Directa,US $,23890.00,"4,03",JUR,Masculino,Soltero,10
+RUSH,PLATA METALICO,2022,Venta Directa,US $,22290.00,"4,03",NAT,Masculino,Soltero,12
+HILUX,PLATA METALICO,2022,Venta Directa,US $,43900.00,"4,03",JUR,Masculino,Soltero,11
+AVANZA,GRIS OSCURO METALICO,2022,Venta Directa,US $,18790.00,"4,03",NAT,Masculino,Soltero,7
+HILUX,PLATA METALICO,2022,Venta Directa,US $,28950.00,"4,03",NAT,Masculino,Casado,6
+AGYA,PLATA METALICO,2022,Venta Directa,US $,12990.00,"4,03",NAT,Masculino,Soltero,12
+RUSH,ROJO MICA METALICO,2021,Venta Directa,US $,23290.00,"4,00",JUR,Masculino,Soltero,6
+RUSH,BLANCO,2021,Venta Directa,US $,21690.00,"4,00",NAT,Masculino,Soltero,0
+COROLLA,ROJO MICA METALICO,2021,Venta Directa,US $,20600.00,"4,00",NAT,Masculino,Casado,4
+HILUX,BLANCO,2022,Crédito Vehicular MAF,US $,39870.00,"3,92",NAT,Masculino,Soltero,5
+HILUX,BLANCO,2022,Venta Directa,US $,39870.00,"3,94",JUR,Masculino,Soltero,10
+ETIOS,PLATA METALICO,2021,Crédito Vehicular MAF,US $,11250.00,"4,16",NAT,Masculino,Soltero,7
+RUSH,BEIGE OSCURO MICA,2020,Venta Directa,US $,22290.00,"3,59",NAT,Femenino,Casado,6
+RUSH,BLANCO,2021,Venta Directa,US $,23490.00,"4,16",NAT,Femenino,Soltero,12
+RUSH,PLATA METALICO,2020,Venta Directa,S/.,76135.00,"3,18",NAT,Femenino,Soltero,6
+AVANZA,PLATA METALICO,2020,Venta Directa,S/.,68590.00,"3,61",NAT,Femenino,Viudo,0
+AVANZA,DORADO METALICO,2020,Venta Directa,S/.,68590.00,"3,61",NAT,Femenino,Viudo,4
+AVANZA,GRIS OSCURO METALICO,2022,Venta Directa,US $,18700.00,"3,63",NAT,Masculino,Casado,5
+AVANZA,GRIS OSCURO METALICO,2022,Venta Directa,US $,18790.00,"3,93",NAT,Masculino,Casado,6
+ETIOS,GRIS OSCURO METALICO,2022,Venta Directa,US $,14245.00,"3,93",NAT,Femenino,Soltero,10
+ETIOS,PLATA METALICO,2021,Venta Directa,US $,13090.00,"4,01",NAT,Masculino,Soltero,10
+ETIOS,PLATA METALICO,2021,Venta Directa,US $,12400.00,"4,01",NAT,Masculino,Soltero,11
+AVANZA,GRIS OSCURO METALICO,2020,Venta Directa,US $,18400.00,"4,01",NAT,Masculino,Casado,7
+ETIOS,ROJO MICA METALICO,2021,Venta Directa,US $,13190.00,"3,80",NAT,Femenino,Soltero,6
+RUSH,BLANCO,2022,Venta Directa,S/.,86412.00,"3,79",NAT,Masculino,Casado,12
+HILUX,PLATA METALICO,2023,Venta Directa,US $,41360.00,"3,77",JUR,Masculino,Soltero,15
+HILUX,BLANCO,2022,Venta Directa,US $,39870.00,"3,76",NAT,Masculino,Soltero,0
+HILUX,NEGRO MICA,2022,Venta Directa,US $,39600.00,"3,76",JUR,Masculino,Soltero,4
+RUSH,PLATA METALICO,2021,Venta Directa,US $,21690.00,"3,75",NAT,Masculino,Soltero,5
+ETIOS,ROJO MICA METALICO,2021,Crédito Vehicular MAF,US $,10890.00,"3,75",NAT,Masculino,Soltero,6
+ETIOS,ROJO MICA METALICO,2021,Venta Directa,US $,12600.00,"3,75",NAT,Masculino,Casado,10
+HILUX,BLANCO,2024,Crédito Vehicular MAF,US $,44290.00,"3,73",JUR,Masculino,Soltero,12
+HILUX,GRIS OSCURO METALICO,2022,Venta Directa,US $,39540.00,"3,81",JUR,Masculino,Soltero,10
+RUSH,NEGRO METALICO,2022,Venta Directa,US $,23240.00,"3,81",NAT,Masculino,Casado,2
+ETIOS,PLATA METALICO,2020,Venta Directa,S/.,39700.00,"3,82",NAT,Masculino,Casado,6
+HILUX,BLANCO,2022,Venta Directa,US $,39490.00,"3,88",JUR,Masculino,Soltero,12
+HILUX,BLANCO,2022,Venta Directa,US $,39490.00,"3,88",JUR,Masculino,Soltero,6
+AVANZA,ROJO MICA METALICO,2022,Venta Directa,US $,18790.00,"3,88",NAT,Femenino,Soltero,0
+AVANZA,PLATA METALICO,2021,Crédito Vehicular MAF,US $,20770.00,"3,89",NAT,Masculino,Casado,2
+AVANZA,NEGRO METALICO,2019,Venta Directa,US $,18400.00,"3,32",NAT,Masculino,Casado,5
+RUSH,BLANCO,2024,Venta Directa,US $,21240.00,"3,75",NAT,Masculino,Soltero,6
+HILUX,GRIS OSCURO METALICO,2022,Licitación,S/.,216000.00,"3,90",JUR,Masculino,,10
+COROLLA CROSS,NEGRO MICA,2021,Venta Directa,US $,26390.00,"4,09",JUR,Femenino,Soltero,12
+RAV4,PLATA METALICO,2021,Crédito Vehicular MAF,US $,29490.00,"4,09",NAT,Masculino,Soltero,11
+RUSH,PLATA METALICO,2021,Crédito Vehicular MAF,US $,21290.00,"4,09",NAT,Masculino,Soltero,7
+HILUX,PLATA METALICO,2021,Venta Directa,US $,39000.00,"4,09",JUR,Masculino,Soltero,6
+AVANZA,PLATA METALICO,2020,Venta Directa,S/.,62952.00,"3,62",NAT,Masculino,Casado,12
+HILUX,GRIS OSCURO METALICO,2024,Crédito Vehicular MAF,US $,41360.00,"3,74",NAT,Masculino,Soltero,6
+HILUX,PLATA METALICO,2022,Venta Directa,US $,39870.00,"3,92",JUR,Femenino,Soltero,0
+RUSH,BEIGE OSCURO MICA,2021,Venta Directa,US $,21500.00,"4,16",NAT,Masculino,Casado,4
+HILUX,PLATA METALICO,2021,Venta Directa,US $,28090.00,"4,16",NAT,Masculino,Soltero,5
+RUSH,ROJO MICA METALICO,2022,Venta Directa,US $,22290.00,"3,91",NAT,Masculino,Casado,6
+RUSH,ROJO MICA METALICO,2022,Venta Directa,US $,22290.00,"3,91",NAT,Masculino,Soltero,10
+AVANZA,NEGRO METALICO,2020,Venta Directa,US $,18500.00,"4,16",JUR,Masculino,Soltero,12
+HILUX,GRIS OSCURO METALICO,2023,Crédito Vehicular MAF,US $,45830.00,"3,59",NAT,Masculino,Soltero,0
+HILUX,GRIS OSCURO METALICO,2022,Venta Directa,US $,39870.00,"3,92",NAT,Masculino,Casado,2
+AVANZA,PLATA METALICO,2022,Venta Directa,US $,19390.00,"3,93",JUR,Masculino,Casado,5
+HILUX,PLATA METALICO,2022,Venta Directa,US $,39870.00,"3,92",JUR,Masculino,Soltero,6
+RUSH,ROJO MICA METALICO,2022,Crédito Vehicular,US $,23890.00,"3,92",JUR,Masculino,Soltero,10
+FORTUNER,PLATA METALICO,2021,Crédito Vehicular MAF,US $,51490.00,"4,02",NAT,Masculino,Soltero,12
+RUSH,BLANCO,2021,Venta Directa,US $,21690.00,"4,02",NAT,Masculino,Soltero,4
+RUSH,PLATA METALICO,2021,Venta Directa,US $,21790.00,"4,02",JUR,Masculino,Soltero,7
+HILUX,PLATA METALICO,2021,Venta Directa,US $,42500.00,"4,02",NAT,Masculino,Soltero,6
+RUSH,NEGRO METALICO,2021,Venta Directa,US $,21700.00,"4,02",NAT,Masculino,Casado,12
+ETIOS,ROJO SOLIDO,2020,Venta Directa,US $,13090.00,"3,51",NAT,Masculino,Casado,6
+RUSH,ROJO OSCURO MICA,2022,Venta Directa,US $,17000.00,"3,69",NAT,Femenino,Soltero,0
+HILUX,ROJO METALICO,2022,Venta Directa,US $,39870.00,"3,79",JUR,Masculino,Casado,4
+AVANZA,BLANCO,2021,Venta Directa,US $,18700.00,"3,80",NAT,Masculino,Casado,5
+HILUX,BLANCO,2022,Venta Directa,US $,39870.00,"3,76",JUR,Femenino,Soltero,6
+ETIOS,BLANCO,2021,Crédito Vehicular MAF,US $,12800.00,"3,76",NAT,Masculino,Soltero,10
+HILUX,PLATA METALICO,2021,Venta Directa,US $,42250.00,"3,72",JUR,Masculino,,12
+AVANZA,GRIS OSCURO METALICO,2021,Crédito Vehicular MAF,US $,18700.00,"3,66",NAT,Masculino,Soltero,10
+HILUX,GRIS OSCURO METALICO,2021,Venta Directa,US $,42250.00,"3,72",JUR,Masculino,,7
+AVANZA,ROJO MICA METALICO,2025,Crédito Vehicular MAF,US $,19320.00,"3,73",NAT,Masculino,Soltero,6
+AVANZA,ROJO MICA METALICO,2025,Venta Directa,S/.,70196.40,"3,74",NAT,Femenino,Soltero,12
+AVANZA,BLANCO,2024,Venta Directa,US $,17770.00,"3,83",NAT,Femenino,Soltero,6
+ETIOS,ROJO MICA METALICO,2022,Crédito Vehicular MAF,US $,13300.00,"3,88",NAT,Masculino,Soltero,0
+HILUX,BLANCO,2022,Venta Directa,US $,45230.00,"3,88",JUR,Femenino,Soltero,2
+COROLLA CROSS,PLATA PERLADO,2021,Crédito Vehicular MAF,US $,24500.00,"3,92",NAT,Masculino,Soltero,5
+ETIOS,NEGRO MICA,2020,Crédito Vehicular MAF,US $,11390.00,"3,64",NAT,Masculino,Soltero,6
+ETIOS,GRIS OSCURO METALICO,2020,Venta Directa,US $,13190.00,"3,64",NAT,Femenino,Soltero,10
+HILUX,BLANCO,2019,Venta Directa,US $,40000.00,"3,32",JUR,Masculino,Casado,12
+AVANZA,PLATA METALICO,2022,Venta Directa,US $,18790.00,"3,87",NAT,Masculino,Soltero,11
+AVANZA,PLATA METALICO,2022,Venta Directa,US $,19390.00,"3,84",NAT,Masculino,Casado,7
+RUSH,ROJO MICA METALICO,2022,Venta Directa,US $,22290.00,"3,84",NAT,Masculino,Casado,8
+AVANZA,NEGRO METALICO,2021,Crédito Vehicular MAF,US $,18070.00,"4,07",NAT,Masculino,Casado,12
+COROLLA,ROJO MICA METALICO,2021,Venta Directa,US $,18900.00,"4,07",NAT,Masculino,Soltero,6
+HILUX,GRIS OSCURO METALICO,2021,Venta Directa,S/.,160310.00,"4,10",NAT,Masculino,Soltero,0
+ETIOS,NEGRO MICA,2021,Crédito Vehicular MAF,US $,11150.00,"4,07",NAT,Masculino,Soltero,4
+ETIOS,GRIS OSCURO METALICO,2021,Crédito Vehicular MAF,US $,11150.00,"4,07",NAT,Masculino,Soltero,5
+FORTUNER,GRIS OSCURO METALICO,2020,Venta Directa,US $,53650.00,"3,62",NAT,Masculino,Casado,10
+AVANZA,BLANCO,2024,Venta Directa,US $,17570.00,"3,89",NAT,Masculino,Casado,7
+HILUX,GRIS OSCURO METALICO,2020,Venta Directa,US $,40500.00,"3,63",JUR,Femenino,Casado,6
+AVANZA,BLANCO,2024,Venta Directa,US $,18370.00,"3,74",NAT,Masculino,Soltero,12
+HILUX,BLANCO,2022,Venta Directa,US $,39870.60,"3,93",JUR,Masculino,Soltero,6
+HILUX,BLANCO,2020,Venta Directa,US $,36990.00,"3,58",JUR,Femenino,Soltero,0
+HILUX,ROJO METALICO,2020,Venta Directa,US $,36900.00,"3,58",JUR,Femenino,Casado,15
+HILUX,ROJO METALICO,2020,Venta Directa,US $,36900.00,"3,58",JUR,Femenino,Casado,5
+RUSH,PLATA METALICO,2022,Venta Directa,US $,22290.00,"3,90",NAT,Masculino,Soltero,6
+ETIOS,PLATA METALICO,2021,Venta Directa,US $,12690.00,"4,16",NAT,Femenino,Soltero,10
+HILUX,BLANCO,2021,Venta Directa,US $,42500.00,"4,16",JUR,Femenino,Soltero,12
+AVANZA,GRIS OSCURO METALICO,2021,Venta Directa,US $,18600.00,"4,16",NAT,Femenino,Soltero,11
+RUSH,NEGRO METALICO,2022,Venta Directa,US $,22290.00,"3,93",NAT,Femenino,Soltero,13
+AVANZA,NEGRO METALICO,2022,Venta Directa,US $,17790.00,"3,73",NAT,Masculino,Casado,6
+AVANZA,AZUL OSCURO METALICO,2020,Venta Directa,US $,18700.00,"3,79",NAT,Masculino,Soltero,12
+AVANZA,GRIS OSCURO METALICO,2021,Venta Directa,S/.,74909.90,"3,77",NAT,Masculino,Soltero,6
+HIACE,BLANCO,2021,Venta Directa,US $,37900.00,"3,74",JUR,Masculino,,0
+HILUX,BLANCO,2021,Venta Directa,US $,42500.00,"3,73",JUR,Masculino,Soltero,4
+COROLLA CROSS,NEGRO MICA,2021,Crédito Vehicular MAF,US $,30400.00,"3,85",NAT,Masculino,Soltero,5
+HILUX,PLATA METALICO,2022,Venta Directa,US $,39940.00,"3,88",NAT,Masculino,Casado,6
+FORTUNER,GRIS OSCURO METALICO,2020,Crédito Vehicular MAF,US $,49890.00,"3,64",JUR,Masculino,,10
+RUSH,ROJO MICA METALICO,2024,Crédito Vehicular MAF,US $,19940.00,"3,79",NAT,Femenino,Soltero,12
+HIACE,BLANCO,2022,Venta Directa,US $,45000.00,"3,88",NAT,Masculino,Casado,10
+RUSH,PLATA METALICO,2022,Venta Directa,US $,22290.00,"3,91",NAT,Masculino,Casado,7
+AVANZA,PLATA METALICO,2021,Venta Directa,S/.,82702.20,"4,06",NAT,Masculino,Casado,6
+RUSH,ROJO MICA METALICO,2021,Venta Directa,S/.,87844.50,"4,05",NAT,Masculino,Soltero,12
+AVANZA,GRIS OSCURO METALICO,2020,Crédito Vehicular MAF,US $,16790.00,"3,63",NAT,Masculino,Soltero,6
+ETIOS,BLANCO,2020,Venta Directa,S/.,40420.00,"3,68",NAT,Masculino,Soltero,0
+ETIOS,NEGRO MICA,2020,Venta Directa,S/.,40900.00,"3,69",NAT,Masculino,Soltero,2
+AVANZA,NEGRO METALICO,2020,Venta Directa,US $,17300.00,"3,65",NAT,Masculino,Soltero,5
+HIACE,BLANCO,2024,Venta Directa,US $,46740.00,"3,88",JUR,Masculino,Viudo,6
+HILUX,PLATA METALICO,2022,Venta Directa,US $,28950.00,"4,02",JUR,Masculino,Soltero,10
+HILUX,PLATA METALICO,2022,Venta Directa,US $,43850.00,"4,02",NAT,Masculino,Soltero,12
+RUSH,BLANCO,2021,Venta Directa,US $,20690.00,"3,98",JUR,Masculino,Soltero,11
+AVANZA,PLATA METALICO,2021,Venta Directa,US $,19070.00,"4,15",NAT,Masculino,Casado,7
+HILUX,BLANCO,2021,Crédito Vehicular MAF,US $,39100.00,"4,15",JUR,Masculino,Soltero,6
+HILUX,PLATA METALICO,2020,Venta Directa,US $,40000.00,"3,57",JUR,Masculino,Soltero,12
+RUSH,PLATA METALICO,2022,Venta Directa,US $,23200.00,"3,77",NAT,Masculino,Soltero,6
+AVANZA,BLANCO,2022,Venta Directa,US $,18790.00,"3,89",NAT,Masculino,Soltero,0
+RUSH,ROJO MICA METALICO,2022,Venta Directa,US $,22290.00,"3,89",NAT,Masculino,Soltero,4
+HILUX,PLATA METALICO,2022,Venta Directa,US $,43850.00,"3,89",NAT,Femenino,Soltero,5
+ETIOS,GRIS OSCURO METALICO,2022,Crédito Vehicular MAF,US $,13000.00,"3,89",NAT,Masculino,Soltero,6
+AVANZA,PLATA METALICO,2021,Crédito Vehicular MAF,US $,16390.00,"4,14",NAT,Masculino,Soltero,10
+AVANZA,GRIS OSCURO METALICO,2021,Crédito Vehicular MAF,US $,16590.00,"4,14",NAT,Masculino,Soltero,12
+AVANZA,PLATA METALICO,2022,Crédito Vehicular MAF,US $,19120.00,"3,61",NAT,Masculino,Soltero,0
+VERSA,AZUL OSCURO,2016,Venta Directa,US $,9500.00,"3,48",NAT,Femenino,Soltero,2
+HILUX,BLANCO,2023,Venta Directa,US $,47290.00,"3,70",NAT,Masculino,Casado,5
+HILUX,PLATA METALICO,2021,Crédito Vehicular,US $,28090.00,"3,77",JUR,Masculino,Soltero,6
+RAIZE,PLATA METALICO,2022,Venta Directa,US $,16590.00,"3,79",NAT,Femenino,,10
+AVANZA,PLATA METALICO,2021,Crédito Vehicular MAF,US $,19870.00,"3,78",NAT,Femenino,Soltero,12
+HILUX,PLATA METALICO,2022,Crédito Vehicular MAF,US $,42870.00,"3,78",NAT,Masculino,Soltero,11
+RUSH,ROJO MICA METALICO,2022,Venta Directa,US $,22290.00,"3,78",NAT,Femenino,Soltero,7
+HILUX,GRIS OSCURO METALICO,2022,Venta Directa,US $,28950.00,"3,78",JUR,Masculino,Casado,6
+AVANZA,BEIGE OSCURO MICA,2021,Venta Directa,US $,19870.00,"3,81",NAT,Masculino,Soltero,12
+RUSH,NEGRO METALICO,2021,Venta Directa,US $,23890.00,"3,81",NAT,Masculino,Casado,6
+RUSH,BEIGE OSCURO MICA,2021,Crédito Vehicular MAF,US $,22290.00,"3,73",NAT,Masculino,Soltero,0
+AVANZA,PLATA METALICO,2022,Venta Directa,US $,18740.00,"3,89",NAT,Masculino,Soltero,4
+FORTUNER,GRIS OSCURO METALICO,2021,Crédito Vehicular MAF,US $,51990.00,"3,78",JUR,Masculino,Soltero,5
+FORTUNER,GRIS OSCURO METALICO,2021,Venta Directa,US $,52490.00,"3,78",NAT,Masculino,Soltero,6
+HILUX,PLATA METALICO,2021,Venta Directa,US $,42800.00,"3,90",JUR,Femenino,Soltero,10
+HILUX,BLANCO,2021,Venta Directa,US $,43000.00,"3,78",JUR,Masculino,Soltero,12
+ETIOS,PLATA METALICO,2021,Crédito Vehicular MAF,US $,12400.00,"3,75",NAT,Masculino,Soltero,10
+RUSH,ROJO MICA METALICO,2024,Venta Directa,S/.,80500.80,"3,72",NAT,Masculino,Soltero,7
+RUSH,PLATA METALICO,2024,Venta Directa,US $,21940.00,"3,77",NAT,Masculino,Soltero,6
+HILUX,GRIS OSCURO METALICO,2024,Crédito Vehicular MAF,US $,45460.00,"3,77",NAT,Masculino,Soltero,12
+RUSH,ROJO MICA METALICO,2022,Venta Directa,US $,21290.00,"3,86",NAT,Femenino,Soltero,6
+HILUX,PLATA METALICO,2021,Venta Directa,US $,38800.00,"3,91",JUR,Masculino,Soltero,0
+ETIOS,BLANCO,2021,Venta Directa,US $,13700.00,"3,91",JUR,Masculino,Soltero,2
+RUSH,ROJO MICA METALICO,2020,Venta Directa,S/.,78588.00,"3,64",NAT,Masculino,Soltero,5
+AVANZA,PLATA METALICO,2021,Crédito Vehicular MAF,US $,18070.00,"4,09",NAT,Masculino,Soltero,6
+AVANZA,ROJO MICA METALICO,2024,Venta Directa,US $,17570.00,"3,81",NAT,Masculino,Casado,10
+RUSH,BLANCO,2022,Venta Directa,US $,22290.00,"3,90",NAT,Masculino,Soltero,12
+AVANZA,NEGRO METALICO,2020,Venta Directa,US $,12610.00,"4,04",NAT,Masculino,Soltero,11
+HILUX,GRIS OSCURO METALICO,2020,Venta Directa,US $,25760.00,"3,69",JUR,Masculino,Soltero,10
+RUSH,NEGRO METALICO,2022,Venta Directa,US $,22290.00,"4,03",NAT,Masculino,Soltero,7
+RUSH,PLATA METALICO,2020,Venta Directa,US $,20200.00,"3,63",NAT,Masculino,Soltero,6
+RUSH,BLANCO,2020,Venta Directa,US $,20390.00,"3,63",NAT,Masculino,Casado,12
+ETIOS,PLATA METALICO,2020,Venta Directa,US $,11590.00,"3,63",NAT,Masculino,Casado,6
+AVANZA,BLANCO,2022,Venta Directa,S/.,73281.00,"3,94",NAT,Masculino,Soltero,0
+HILUX,PLATA METALICO,2022,Venta Directa,US $,41700.00,"3,93",JUR,Masculino,Soltero,2
+AVANZA,BLANCO,2022,Venta Directa,US $,19390.00,"3,93",NAT,Masculino,Casado,5
+HILUX,BLANCO,2019,Venta Directa,US $,42200.00,"3,58",JUR,Masculino,Soltero,6
+RUSH,BLANCO,2022,Venta Directa,US $,22290.00,"3,92",NAT,Masculino,Soltero,10
+RUSH,NEGRO METALICO,2022,Venta Directa,US $,23890.00,"3,89",NAT,Masculino,Casado,12
+HILUX,GRIS OSCURO METALICO,2022,Venta Directa,US $,38370.00,"3,89",NAT,Masculino,Soltero,11
+AVANZA,BLANCO,2021,Venta Directa,US $,18600.00,"4,13",JUR,Femenino,Soltero,7
+AVANZA,NEGRO METALICO,2019,Venta Directa,US $,17990.00,"3,61",NAT,Masculino,Casado,6
+ETIOS,GRIS OSCURO METALICO,2021,Crédito Vehicular MAF,US $,10550.00,"3,96",NAT,Femenino,Soltero,12
+RAIZE,ROJO,2022,Venta Directa,US $,15290.00,"3,76",NAT,Masculino,Soltero,6
+ETIOS,NEGRO MICA,2022,Crédito Vehicular MAF,US $,12800.00,"3,76",NAT,Masculino,Soltero,0
+AVANZA,PLATA METALICO,2021,Venta Directa,US $,18570.00,"3,97",NAT,Masculino,Soltero,4
+AVANZA,GRIS OSCURO METALICO,2021,Venta Directa,US $,18570.00,"3,97",NAT,Masculino,Soltero,5
+HILUX,BLANCO,2021,Crédito Vehicular MAF,US $,41700.00,"3,97",NAT,Masculino,Soltero,6
+HILUX,PLATA METALICO,2021,Crédito Vehicular MAF,US $,41300.00,"3,97",NAT,Femenino,Soltero,10
+HILUX,BLANCO,2021,Venta Directa,US $,42500.00,"3,97",NAT,Masculino,Soltero,12
+RAV4,PLATA METALICO,2020,Venta Directa,US $,27900.00,"3,48",NAT,Masculino,Casado,10
+HILUX,PLATA METALICO,2022,Venta Directa,US $,43850.00,"3,83",JUR,Masculino,Soltero,7
+AVANZA,GRIS OSCURO METALICO,2021,Venta Directa,S/.,71808.00,"3,74",NAT,Masculino,Soltero,6
+HILUX,PLATA METALICO,2021,Venta Directa,US $,42500.00,"3,63",NAT,Masculino,Soltero,12
+ETIOS,GRIS OSCURO METALICO,2022,Crédito Vehicular MAF,US $,13300.00,"3,82",NAT,Masculino,Casado,6
+YARIS CROSS,BLANCO,2024,Crédito Vehicular MAF,US $,22990.00,"3,75",NAT,Masculino,Soltero,0
+HILUX,GRIS OSCURO METALICO,2021,Venta Directa,US $,39100.00,"3,93",JUR,Femenino,Soltero,2
+AVANZA,DORADO METALICO,2021,Venta Directa,S/.,82019.10,"3,93",NAT,Masculino,Soltero,5
+COROLLA,GRIS CELESTIAL METALICO,2021,Venta Directa,US $,20610.00,"4,10",NAT,Femenino,Soltero,6
+HILUX,GRIS OSCURO METALICO,2021,Venta Directa,US $,43000.00,"4,10",NAT,Femenino,Soltero,10
+HILUX,ROJO METALICO,2021,Venta Directa,US $,43000.00,"4,10",JUR,Masculino,Soltero,12
+AVANZA,BLANCO,2022,Venta Directa,S/.,74784.20,"3,98",NAT,Masculino,Casado,11
+AVANZA,BLANCO,2022,Venta Directa,US $,18790.00,"3,90",NAT,Masculino,Casado,7
+RUSH,PLATA METALICO,2021,Venta Directa,US $,21690.40,"4,04",NAT,Masculino,Soltero,6
+ETIOS,BLANCO,2020,Venta Directa,US $,10990.00,"3,69",NAT,Masculino,Casado,12
+AVANZA,PLATA METALICO,2020,Venta Directa,US $,17000.00,"3,69",JUR,Masculino,Casado,6
+AVANZA,BLANCO,2020,Venta Directa,US $,17390.00,"3,69",NAT,Masculino,Soltero,0
+AVANZA,PLATA METALICO,2023,Venta Directa,US $,18120.00,"3,72",NAT,Masculino,Casado,4
+RUSH,BLANCO,2023,Venta Directa,US $,22390.00,"3,74",NAT,Masculino,Casado,5
+AVANZA,BLANCO,2022,Venta Directa,US $,18790.00,"3,94",NAT,Masculino,Soltero,6
+HILUX,BLANCO,2022,Venta Directa,US $,39870.00,"3,94",JUR,Masculino,Soltero,10
+AVANZA,ROJO MICA METALICO,2022,Crédito Vehicular MAF,US $,18590.00,"3,94",NAT,Masculino,Soltero,12
+AVANZA,PLATA METALICO,2020,Venta Directa,US $,17500.00,"3,60",NAT,Masculino,Soltero,0
+HILUX,GRIS OSCURO METALICO,2023,Crédito Vehicular MAF,US $,41360.00,"3,74",JUR,Masculino,Casado,2
+HILUX,PLATA METALICO,2022,Venta Directa,US $,43850.00,"3,97",NAT,Masculino,Casado,3
+AVANZA,PLATA METALICO,2022,Venta Directa,US $,18790.00,"3,96",NAT,Masculino,Soltero,6
+FORTUNER,NEGRO MICA,2022,Venta Directa,US $,53490.00,"3,96",NAT,Femenino,Soltero,10
+AVANZA,PLATA METALICO,2021,Venta Directa,US $,18670.00,"3,99",NAT,Masculino,Soltero,12
+AVANZA,PLATA METALICO,2022,Venta Directa,US $,19390.00,"3,78",JUR,Masculino,Soltero,11
+AVANZA,BLANCO,2022,Venta Directa,US $,18790.00,"3,78",NAT,Masculino,,7
+AVANZA,BLANCO,2022,Crédito Vehicular MAF,US $,18090.00,"3,78",NAT,Masculino,Soltero,6
+HILUX,GRIS OSCURO METALICO,2022,Venta Directa,S/.,152303.40,"3,82",JUR,Masculino,Soltero,12
+HILUX,GRIS OSCURO METALICO,2022,Venta Directa,US $,39770.00,"3,84",NAT,Masculino,Soltero,6
+ETIOS,NEGRO MICA,2022,Venta Directa,US $,14750.00,"3,84",NAT,Femenino,Casado,0
+ETIOS,PLATA METALICO,2022,Crédito Vehicular MAF,US $,12800.00,"3,84",NAT,Masculino,Soltero,4
+AVANZA,PLATA METALICO,2021,Crédito Vehicular MAF,US $,18700.00,"3,63",NAT,Femenino,Soltero,5
+AVANZA,BLANCO,2020,Venta Directa,US $,18700.00,"3,63",NAT,Masculino,Casado,6
+RUSH,BLANCO,2025,Venta Directa,US $,22790.00,"3,72",JUR,Masculino,Soltero,10
+AVANZA,GRIS OSCURO METALICO,2025,Crédito Vehicular MAF,US $,20619.00,"3,72",NAT,Masculino,Soltero,12
+HILUX,BLANCO,2024,Crédito Vehicular MAF,US $,40860.00,"3,72",JUR,Femenino,Soltero,10
+AVANZA,GRIS OSCURO METALICO,2021,Venta Directa,US $,19870.00,"3,78",NAT,Masculino,Casado,7
+FORTUNER,BLANCO,2021,Venta Directa,US $,39950.00,"3,78",NAT,Masculino,Soltero,6
+RUSH,PLATA METALICO,2020,Venta Directa,US $,21890.00,"3,74",NAT,Masculino,Casado,12
+HIACE,BLANCO,2022,Venta Directa,US $,46750.00,"3,90",JUR,Masculino,Soltero,6
+HILUX,BLANCO,2022,Crédito Vehicular MAF,US $,39800.00,"3,85",JUR,Masculino,Soltero,0
+RUSH,ROJO OSCURO MICA,2022,Venta Directa,US $,22990.00,"3,88",NAT,Masculino,,2
+HILUX,BLANCO,2021,Venta Directa,US $,39100.00,"3,97",JUR,Masculino,Casado,5
+RUSH,ROJO MICA METALICO,2020,Venta Directa,S/.,72600.00,"3,63",NAT,Masculino,Casado,6
+AVANZA,ROJO MICA METALICO,2022,Venta Directa,US $,18790.00,"3,93",NAT,Masculino,Casado,3
+ETIOS,PLATA METALICO,2023,Venta Directa,US $,15300.00,"3,62",NAT,Masculino,Soltero,12
+AVANZA,PLATA METALICO,2022,Crédito Vehicular,US $,18790.00,"3,97",NAT,Masculino,Soltero,11
+HILUX,BLANCO,2021,Venta Directa,US $,42500.00,"4,01",JUR,Masculino,Casado,7
+HILUX,BLANCO,2021,Crédito Vehicular MAF,US $,39660.00,"4,01",NAT,Masculino,Soltero,8
+AGYA,PLATA METALICO,2021,Crédito Vehicular MAF,US $,10990.00,"4,01",NAT,Femenino,Soltero,12
+AVANZA,GRIS OSCURO METALICO,2021,Venta Directa,S/.,74400.00,"4,01",NAT,Masculino,Casado,6
+HILUX,BLANCO,2021,Venta Directa,US $,42500.00,"4,01",JUR,Femenino,Soltero,0
+COROLLA CROSS,PLATA PERLADO,2021,Crédito Vehicular MAF,US $,27740.00,"4,01",NAT,Masculino,Soltero,4
+AVANZA,PLATA METALICO,2022,Venta Directa,US $,18740.00,"3,69",NAT,Masculino,,5
+RUSH,BLANCO,2019,Venta Directa,S/.,72000.00,"3,46",NAT,Masculino,Casado,10
+RAV4,GRIS OSCURO METALICO,2021,Venta Directa,US $,29700.00,"3,63",NAT,Masculino,Soltero,7
+AVANZA,PLATA METALICO,2021,Venta Directa,US $,18800.00,"3,63",NAT,Masculino,Soltero,6
+HIACE,BLANCO,2025,Venta Directa,US $,47790.00,"3,73",JUR,Femenino,Soltero,12
+HILUX,GRIS OSCURO METALICO,2024,Crédito Vehicular MAF,US $,44560.00,"3,73",NAT,Masculino,Soltero,6
+HIACE,PLATA METALICO,2023,Venta Directa,US $,46750.00,"3,82",NAT,Femenino,Soltero,0
+AVANZA,PLATA METALICO,2021,Crédito Vehicular MAF,US $,21450.00,"3,78",JUR,Masculino,Soltero,15
+AGYA,ROJO,2021,Venta Directa,S/.,45264.00,"3,68",NAT,Masculino,Casado,5
+RAIZE,GRIS OSCURO METALICO,2023,Venta Directa,US $,16890.00,"3,91",JUR,Masculino,Soltero,6
+AVANZA,ROJO MICA METALICO,2022,Venta Directa,US $,18790.00,"3,89",JUR,Masculino,Soltero,10
+RUSH,BEIGE OSCURO MICA,2022,Venta Directa,US $,23240.00,"3,89",NAT,Masculino,Casado,6
+HILUX,PLATA METALICO,2024,Venta Directa,US $,40860.00,"3,73",JUR,Masculino,Soltero,11
+RUSH,BLANCO,2021,Crédito Vehicular MAF,US $,21690.00,"3,93",NAT,Masculino,Casado,13
+RUSH,ROJO MICA METALICO,2021,Venta Directa,US $,21890.00,"3,93",NAT,Masculino,Soltero,6
+HILUX,GRIS OSCURO METALICO,2021,Crédito Vehicular MAF,US $,46000.00,"3,93",JUR,Masculino,Casado,12
+HILUX,PLATA METALICO,2024,Crédito Vehicular MAF,US $,41360.00,"3,81",NAT,Masculino,Soltero,6
+HILUX,BLANCO,2024,Crédito Vehicular MAF,US $,41360.00,"3,81",NAT,Masculino,Soltero,0
+HILUX,ROJO METALICO,2022,Venta Directa,US $,30160.00,"3,88",JUR,Masculino,Casado,4
+AVANZA,GRIS OSCURO METALICO,2021,Venta Directa,US $,20870.00,"4,11",NAT,Masculino,Casado,5
+HILUX,PLATA METALICO,2020,Venta Directa,US $,36400.00,"3,63",JUR,Femenino,Soltero,6
+HILUX,NEGRO MICA,2020,Venta Directa,US $,41200.00,"3,63",JUR,Masculino,Soltero,10
+HILUX,ROJO METALICO,2022,Licitación,S/.,216000.00,"3,90",JUR,Masculino,,12
+COROLLA,ROJO MICA METALICO,2020,Venta Directa,US $,18750.00,"3,69",NAT,Femenino,Soltero,10
+ETIOS,ROJO MICA METALICO,2021,Crédito Vehicular MAF,US $,11450.00,"4,03",NAT,Masculino,Soltero,7
+AVANZA,BLANCO,2020,Venta Directa,US $,17000.00,"3,64",NAT,Masculino,Casado,6
+RUSH,PLATA METALICO,2020,Venta Directa,US $,20000.00,"3,64",NAT,Masculino,Casado,12
+AVANZA,ROJO MICA METALICO,2022,Venta Directa,US $,18790.00,"3,92",NAT,Masculino,Casado,6
+HILUX,NEGRO MICA,2022,Venta Directa,US $,43850.00,"3,92",JUR,Masculino,Casado,0
+HILUX,BLANCO,2021,Venta Directa,US $,38700.00,"4,15",JUR,Femenino,Soltero,2
+ETIOS,ROJO MICA METALICO,2021,Crédito Vehicular MAF,US $,11450.00,"4,15",NAT,Masculino,Casado,5
+HILUX,BLANCO,2021,Venta Directa,US $,42750.00,"4,15",JUR,Masculino,,6
+HILUX,BLANCO,2021,Venta Directa,US $,42750.00,"4,15",JUR,Masculino,,10
+HIACE,BLANCO,2021,Venta Directa,US $,43450.00,"4,15",JUR,Masculino,,12
+RUSH,PLATA METALICO,2021,Venta Directa,US $,20500.00,"4,15",NAT,Femenino,Soltero,11
+HILUX,ROJO METALICO,2021,Venta Directa,US $,42500.00,"4,13",NAT,Femenino,Soltero,7
+AVANZA,PLATA METALICO,2021,Venta Directa,US $,18670.00,"4,13",NAT,Masculino,Casado,6
+HILUX,GRIS OSCURO METALICO,2021,Venta Directa,US $,38700.00,"4,13",JUR,Femenino,Casado,11
+AVANZA,NEGRO METALICO,2019,Venta Directa,US $,17990.00,"3,61",NAT,Masculino,Casado,6
+RUSH,PLATA METALICO,2022,Venta Directa,US $,23240.00,"3,57",NAT,Masculino,Soltero,0
+HILUX,GRIS OSCURO METALICO,2022,Venta Directa,US $,39620.00,"3,81",JUR,Femenino,Casado,4
+HILUX,ROJO METALICO,2021,Venta Directa,US $,28090.00,"3,63",NAT,Masculino,,5
+ETIOS,BLANCO,2024,Venta Directa,US $,13960.00,"3,72",NAT,Masculino,Casado,6
+COROLLA,PLATA METALICO,2019,Venta Directa,US $,20800.00,"3,55",JUR,Masculino,Soltero,10
+ETIOS,ROJO SOLIDO,2019,Crédito Vehicular MAF,US $,13900.00,"3,38",JUR,Masculino,Soltero,12
+HILUX,PLATA METALICO,2021,Venta Directa,US $,43000.00,"3,95",JUR,Masculino,Soltero,0
+HILUX,GRIS OSCURO METALICO,2022,Licitación,S/.,193000.00,"4,20",JUR,Masculino,Soltero,2
+RUSH,PLATA METALICO,2021,Venta Directa,S/.,88061.40,"4,06",NAT,Femenino,Soltero,5
+RAV4,ROJO MICA,2021,Venta Directa,US $,29490.00,"4,06",NAT,Masculino,Soltero,6
+HILUX,PLATA METALICO,2022,Venta Directa,US $,28950.00,"3,91",NAT,Femenino,Casado,10
+HILUX,BLANCO,2022,Venta Directa,US $,28950.00,"3,91",NAT,Masculino,Casado,12
+AVANZA,PLATA VIOLACEO,2022,Venta Directa,US $,18790.00,"3,91",NAT,Femenino,Soltero,11
+AVANZA,ROJO MICA METALICO,2022,Venta Directa,US $,18790.00,"3,91",NAT,Femenino,Soltero,7
+ETIOS,PLATA METALICO,2019,Crédito Vehicular MAF,US $,10600.00,"4,15",NAT,Masculino,Soltero,6
+RUSH,ROJO MICA METALICO,2021,Venta Directa,US $,21690.00,"4,15",NAT,Masculino,Soltero,12
+RUSH,NEGRO METALICO,2021,Crédito Vehicular MAF,US $,20690.00,"4,15",NAT,Femenino,Soltero,6
+RAV4,ROJO MICA,2022,Venta Directa,US $,31090.00,"3,90",NAT,Femenino,Soltero,0
+RAV4,ROJO MICA,2020,Venta Directa,US $,28790.00,"3,60",NAT,Masculino,Casado,4
+HILUX,GRIS OSCURO METALICO,2020,Venta Directa,US $,41500.00,"3,60",NAT,Femenino,Soltero,5
+RUSH,BLANCO,2020,Venta Directa,S/.,75502.20,"3,58",NAT,Masculino,Soltero,6
+HILUX,GRIS OSCURO METALICO,2023,Venta Directa,S/.,150792.00,"3,66",JUR,Masculino,Soltero,10
+HILUX,NEGRO MICA,2022,Venta Directa,US $,39870.00,"3,81",JUR,Masculino,Casado,12
+SPORTAGE,PLATA,2015,Venta Directa,US $,17890.00,"3,78",NAT,Femenino,Soltero,15
+ETIOS,ROJO MICA METALICO,2021,Venta Directa,US $,9600.00,"3,81",NAT,Masculino,Soltero,7
+AVANZA,GRIS OSCURO METALICO,2020,Crédito Vehicular MAF,US $,17270.00,"3,66",NAT,Masculino,Soltero,6
+YARIS,BLANCO,2022,Crédito Vehicular,US $,16900.00,"3,72",NAT,Masculino,Casado,12
+HILUX,GRIS OSCURO METALICO,2019,Venta Directa,US $,35600.00,"3,55",JUR,Masculino,Soltero,6
+HILUX,BLANCO,2022,Venta Directa,US $,45440.00,"3,88",NAT,Femenino,Soltero,0
+HILUX,PLATA METALICO,2024,Venta Directa,US $,40660.00,"3,72",JUR,Femenino,Casado,2
+AVANZA,ROJO MICA METALICO,2022,Venta Directa,US $,18790.00,"3,82",NAT,Masculino,Soltero,5
+RUSH,PLATA METALICO,2022,Venta Directa,US $,23240.00,"3,82",NAT,Femenino,Soltero,6
+AVANZA,PLATA METALICO,2021,Venta Directa,US $,20770.00,"3,95",NAT,Femenino,Soltero,10
+FORTUNER,PLATA METALICO,2024,Licitación,S/.,265900.00,"3,80",JUR,Masculino,,12
+FORTUNER,GRIS OSCURO METALICO,2024,Licitación,S/.,265900.00,"3,80",JUR,Masculino,,11
+FORTUNER,NEGRO MICA,2024,Licitación,S/.,265900.00,"3,80",JUR,Masculino,,7
+AVANZA,BLANCO,2022,Venta Directa,S/.,73093.10,"3,95",NAT,Masculino,Soltero,6
+ETIOS,ROJO SOLIDO,2020,Venta Directa,S/.,38902.00,"3,67",NAT,Masculino,Soltero,12
+RAV4,ROJO MICA,2019,Venta Directa,S/.,106178.50,"3,65",NAT,Femenino,Casado,6
+NEW ELANTRA,ROJO,2019,Venta Directa,US $,13500.00,"4,12",NAT,Masculino,Soltero,0
+RUSH,NEGRO METALICO,2021,Crédito Vehicular MAF,US $,20690.00,"4,12",NAT,Masculino,Soltero,4
+HILUX,BLANCO,2023,Venta Directa,US $,41060.00,"3,74",JUR,Masculino,Soltero,5
+AVANZA,GRIS OSCURO METALICO,2022,Crédito Vehicular MAF,US $,20686.00,"3,74",NAT,Masculino,Casado,10
+RUSH,PLATA METALICO,2022,Venta Directa,US $,22290.00,"3,93",JUR,Masculino,Soltero,7
+RUSH,ROJO MICA METALICO,2022,Venta Directa,US $,23890.00,"3,93",NAT,Masculino,Casado,6
+RUSH,NEGRO METALICO,2022,Venta Directa,US $,22290.00,"3,93",NAT,Masculino,Soltero,12
+RUSH,BEIGE OSCURO MICA,2020,Venta Directa,US $,21090.00,"3,60",NAT,Masculino,Soltero,15
+AVANZA,GRIS OSCURO METALICO,2022,Venta Directa,US $,18790.00,"4,01",NAT,Femenino,Soltero,0
+RAIZE,TURQUESA,2022,Venta Directa,US $,16290.00,"4,01",NAT,Masculino,Casado,4
+HILUX,PLATA METALICO,2023,Venta Directa,US $,47140.00,"3,69",JUR,Masculino,Soltero,5
+RAIZE,PLATA METALICO,2022,Venta Directa,US $,15290.00,"3,84",NAT,Masculino,Casado,6
+HILUX,ROJO METALICO,2022,Venta Directa,US $,28950.00,"3,84",NAT,Femenino,Casado,10
+FORTUNER,PLATA METALICO,2022,Venta Directa,US $,53490.00,"3,84",NAT,Masculino,Soltero,10
+AVANZA,PLATA METALICO,2022,Venta Directa,US $,18290.00,"3,78",NAT,Femenino,Casado,11
+ETIOS,BLANCO,2021,Venta Directa,US $,14750.00,"3,76",NAT,Masculino,Soltero,7
+HILUX,BLANCO,2022,Venta Directa,US $,39670.00,"3,76",NAT,Masculino,Soltero,6
+HILUX,BLANCO,2022,Venta Directa,US $,39670.00,"3,76",NAT,Masculino,Soltero,12
+YARIS,GRIS OSCURO METALICO,2022,Crédito Vehicular MAF,US $,13940.00,"3,73",NAT,Masculino,Soltero,15
+AVANZA,GRIS OSCURO METALICO,2021,Venta Directa,US $,19870.00,"3,76",NAT,Masculino,Casado,0
+AVANZA,NEGRO METALICO,2019,Venta Directa,US $,18690.00,"3,51",NAT,Femenino,Soltero,4
+RUSH,ROJO MICA METALICO,2024,Venta Directa,US $,21640.00,"3,89",NAT,Masculino,,5
+HILUX,GRIS OSCURO METALICO,2024,Venta Directa,US $,41360.00,"3,89",JUR,Masculino,Casado,6
+HILUX,NEGRO MICA,2021,Venta Directa,S/.,155618.00,"3,98",JUR,Masculino,Soltero,10
+AGYA,ANARANJADO METALICO,2021,Venta Directa,US $,11615.10,"3,97",JUR,Masculino,Soltero,12
+RUSH,ROJO MICA METALICO,2020,Venta Directa,US $,21590.00,"3,65",NAT,Masculino,Soltero,10
+YARIS CROSS,PLATA METALICO,2024,Venta Directa,US $,23190.00,"3,79",NAT,Masculino,Soltero,2
+HILUX,BLANCO,2022,Licitación,S/.,196000.00,"3,91",JUR,Masculino,Soltero,6
+YARIS,GRIS OSCURO METALICO,2021,Venta Directa,US $,16400.00,"4,06",NAT,Femenino,Soltero,12
+AVANZA,ROJO MICA METALICO,2022,Venta Directa,S/.,73940.00,"3,94",NAT,Masculino,Soltero,6
+HIACE,BLANCO,2022,Venta Directa,US $,45000.00,"4,02",NAT,Femenino,Soltero,0
+AVANZA,NEGRO METALICO,2022,Crédito Vehicular,S/.,70942.20,"3,75",NAT,Masculino,Casado,2
+YARIS,ROJO MICA METALICO,2014,Venta Directa,US $,7000.00,"3,63",NAT,Masculino,Casado,5
+AVANZA,BLANCO,2020,Venta Directa,US $,17690.00,"3,63",NAT,Masculino,Soltero,6
+RUSH,ROJO MICA METALICO,2021,Venta Directa,US $,21690.00,"4,13",NAT,Masculino,Casado,10
+HILUX,BLANCO,2021,Venta Directa,US $,38700.00,"4,13",JUR,Masculino,Soltero,12
+HILUX,BLANCO,2022,Venta Directa,US $,43850.00,"3,97",NAT,Masculino,Soltero,11
+RUSH,PLATA METALICO,2022,Venta Directa,US $,22290.00,"3,97",NAT,Masculino,Soltero,7
+RUSH,ROJO OSCURO MICA,2020,Venta Directa,US $,21000.00,"3,51",NAT,Masculino,Casado,6
+AVANZA,PLATA METALICO,2022,Venta Directa,US $,18790.00,"3,81",NAT,Masculino,Soltero,12
+AVANZA,GRIS OSCURO METALICO,2022,Venta Directa,US $,18790.00,"3,81",NAT,Masculino,Soltero,0
+HILUX,ROJO METALICO,2021,Venta Directa,US $,38700.00,"3,95",JUR,Masculino,,0
+RUSH,PLATA METALICO,2019,Venta Directa,S/.,72235.70,"3,46",NAT,Masculino,Casado,4
+AVANZA,ROJO MICA METALICO,2022,Venta Directa,US $,17790.00,"3,68",NAT,Masculino,Soltero,5
+RUSH,NEGRO METALICO,2022,Venta Directa,US $,22090.00,"3,84",NAT,Femenino,Casado,6
+RUSH,NEGRO METALICO,2022,Venta Directa,US $,23890.00,"3,84",NAT,Masculino,Casado,10
+RUSH,NEGRO METALICO,2022,Venta Directa,US $,22290.00,"3,84",NAT,Masculino,Casado,12
+RUSH,NEGRO METALICO,2022,Venta Directa,US $,22290.00,"3,84",NAT,Masculino,Soltero,0
+RUSH,ROJO MICA METALICO,2024,Crédito Vehicular MAF,US $,23623.00,"3,75",NAT,Femenino,Soltero,2
+RAV4,BLANCO,2025,Venta Directa,US $,36420.00,"3,75",NAT,Masculino,Casado,5
+AVANZA,ROJO MICA METALICO,2025,Crédito Vehicular MAF,US $,18970.00,"3,75",NAT,Femenino,Casado,6
+RUSH,ROJO MICA METALICO,2024,Venta Directa,S/.,84591.18,"3,72",NAT,Masculino,Casado,10
+RUSH,BLANCO,2022,Venta Directa,US $,22290.00,"3,76",NAT,Masculino,Soltero,12
+RUSH,PLATA METALICO,2022,Venta Directa,US $,22290.00,"3,76",JUR,Masculino,Casado,4
+RUSH,ROJO MICA METALICO,2021,Venta Directa,US $,22290.00,"3,78",NAT,Masculino,Soltero,7
+RUSH,BLANCO,2020,Venta Directa,US $,21740.00,"3,72",NAT,Masculino,Casado,6
+HILUX,GRIS OSCURO METALICO,2022,Venta Directa,US $,39640.00,"3,87",NAT,Femenino,Soltero,12
+HILUX,BLANCO,2021,Crédito Vehicular,US $,38800.00,"3,84",NAT,Masculino,Soltero,6
+ETIOS,PLATA METALICO,2021,Crédito Vehicular MAF,US $,12600.00,"3,99",NAT,Masculino,Soltero,0
+HILUX,PLATA METALICO,2020,Venta Directa,US $,40700.00,"3,65",NAT,Masculino,Soltero,4
+HILUX,PLATA METALICO,2020,Venta Directa,US $,40800.00,"3,65",JUR,Femenino,Soltero,5
+AVANZA,GRIS OSCURO METALICO,2020,Venta Directa,US $,12910.00,"4,13",NAT,Masculino,Viudo,6
+HILUX,GRIS OSCURO METALICO,2021,Venta Directa,US $,43000.00,"4,13",NAT,Masculino,Soltero,10
+RUSH,PLATA METALICO,2021,Venta Directa,US $,23490.00,"4,13",NAT,Femenino,Soltero,12
+ETIOS,BLANCO,2022,Crédito Vehicular MAF,US $,13090.00,"4,00",NAT,Masculino,Soltero,10
+AVANZA,PLATA METALICO,2020,Venta Directa,US $,17000.00,"3,62",NAT,Masculino,Soltero,7
+AVANZA,GRIS OSCURO METALICO,2022,Venta Directa,US $,19070.00,"3,73",NAT,Masculino,Soltero,6
+ETIOS,PLATA METALICO,2020,Venta Directa,S/.,44750.00,"3,58",NAT,Femenino,Soltero,12
+AVANZA,PLATA METALICO,2022,Venta Directa,US $,18790.00,"3,80",NAT,Masculino,Soltero,6
+HILUX,BLANCO,2022,Venta Directa,US $,39870.00,"3,80",JUR,Masculino,Soltero,0
+AVANZA,PLATA METALICO,2022,Venta Directa,US $,18790.00,"3,80",NAT,Femenino,Soltero,2
+HILUX,BLANCO,2021,Venta Directa,US $,42250.00,"3,90",NAT,Masculino,Casado,5
+HILUX,GRIS OSCURO METALICO,2021,Venta Directa,US $,28090.00,"3,90",NAT,Masculino,Casado,6
+HILUX,GRIS OSCURO METALICO,2021,Venta Directa,US $,42500.00,"3,90",JUR,Femenino,Casado,10
+HILUX,BLANCO,2021,Venta Directa,US $,38450.00,"3,90",JUR,Masculino,Soltero,12
+HILUX,BLANCO,2021,Venta Directa,US $,38450.00,"3,90",JUR,Masculino,Soltero,11
+RUSH,NEGRO METALICO,2022,Venta Directa,US $,23240.00,"3,82",NAT,Masculino,Casado,7
+AVANZA,PLATA METALICO,2022,Venta Directa,US $,18790.00,"3,82",NAT,Masculino,Soltero,8
+HIACE,BLANCO,2020,Venta Directa,US $,39790.00,"3,73",NAT,Masculino,Casado,12
+RAIZE,ROJO,2022,Venta Directa,US $,16290.00,"3,84",NAT,Masculino,Casado,6
+RUSH,ROJO MICA METALICO,2022,Venta Directa,S/.,85060.42,"3,82",NAT,Femenino,Casado,0
+COROLLA,BLANCO PERLA,2020,Venta Directa,US $,20500.00,"3,63",NAT,Masculino,Soltero,4
+AVANZA,GRIS OSCURO METALICO,2020,Venta Directa,US $,17000.00,"3,62",NAT,Femenino,Soltero,5
+HILUX,BLANCO,2020,Venta Directa,US $,27450.00,"3,59",JUR,Masculino,Casado,10
+RUSH,BLANCO,2020,Venta Directa,S/.,73918.00,"3,59",NAT,Masculino,Casado,7
+RUSH,BLANCO,2021,Venta Directa,US $,23290.00,"4,14",NAT,Masculino,Casado,6
+HILUX,BLANCO,2021,Crédito Vehicular MAF,US $,39660.00,"4,00",NAT,Masculino,Soltero,12
+AVANZA,PLATA METALICO,2019,Venta Directa,US $,18800.00,"3,54",NAT,Masculino,Casado,6
+HILUX,GRIS OSCURO METALICO,2019,Venta Directa,S/.,129596.00,"3,58",JUR,Masculino,Soltero,0
+HILUX,GRIS OSCURO METALICO,2023,Venta Directa,US $,47290.00,"3,69",NAT,Masculino,Soltero,15
+HILUX,BLANCO,2021,Venta Directa,US $,42450.00,"3,98",JUR,Masculino,Soltero,5
+RUSH,ROJO OSCURO MICA,2019,Venta Directa,US $,20890.00,"3,43",NAT,Masculino,Casado,6
+HILUX,BLANCO,2022,Venta Directa,US $,43850.00,"3,76",JUR,Masculino,Soltero,10
+HILUX,BLANCO,2022,Venta Directa,US $,43850.00,"3,76",NAT,Femenino,Soltero,12
+RUSH,ROJO MICA METALICO,2021,Venta Directa,US $,21790.00,"3,65",NAT,Masculino,Casado,11
+HILUX,GRIS OSCURO METALICO,2021,Venta Directa,US $,43000.00,"3,79",JUR,Femenino,Soltero,13
+HILUX,BLANCO,2022,Venta Directa,US $,39870.00,"3,79",NAT,Masculino,Soltero,6
+HILUX,GRIS OSCURO METALICO,2024,Venta Directa,S/.,160476.80,"3,88",NAT,Masculino,Soltero,12
+HILUX,PLATA METALICO,2022,Venta Directa,US $,39640.00,"3,90",JUR,Femenino,Soltero,6
+HILUX,GRIS OSCURO METALICO,2022,Venta Directa,US $,39640.00,"3,90",JUR,Femenino,Soltero,0
+RUSH,ROJO MICA METALICO,2021,Venta Directa,US $,23490.00,"3,92",NAT,Masculino,Casado,4
+ETIOS,NEGRO MICA,2020,Venta Directa,S/.,48500.00,"3,65",NAT,Masculino,Soltero,5
+RUSH,PLATA METALICO,2021,Venta Directa,US $,21690.00,"4,07",NAT,Masculino,Soltero,6
+HILUX,BLANCO,2021,Crédito Vehicular MAF,US $,39100.00,"4,07",JUR,Femenino,Soltero,10
+AVANZA,PLATA METALICO,2019,Venta Directa,US $,16990.00,"3,59",NAT,Masculino,Casado,12
+AVANZA,GRIS OSCURO METALICO,2021,Venta Directa,US $,18700.00,"3,95",JUR,Masculino,Soltero,10
+RUSH,PLATA METALICO,2022,Venta Directa,US $,22290.00,"3,95",NAT,Masculino,Soltero,7
+AVANZA,PLATA METALICO,2022,Venta Directa,US $,18790.00,"3,95",NAT,Masculino,Soltero,6
+HILUX,BLANCO,2021,Crédito Vehicular MAF,US $,45500.00,"3,99",JUR,Masculino,Soltero,12
+AGYA,ANARANJADO METALICO,2020,Venta Directa,US $,11350.00,"3,55",JUR,Masculino,Soltero,6
+HILUX,BLANCO,2021,Venta Directa,US $,38700.00,"3,98",JUR,Femenino,Soltero,0
+ETIOS,ROJO MICA METALICO,2023,Venta Directa,US $,15220.00,"3,75",NAT,Masculino,Soltero,2
+RUSH,ROJO MICA METALICO,2021,Venta Directa,US $,21690.00,"3,81",NAT,Masculino,Casado,5
+HILUX,BLANCO,2022,Venta Directa,US $,39400.00,"3,84",NAT,Masculino,Soltero,6
+HILUX,BLANCO,2022,Venta Directa,US $,43850.00,"3,78",NAT,Masculino,Soltero,10
+HILUX,NEGRO MICA,2022,Venta Directa,US $,43850.00,"3,78",JUR,Masculino,Soltero,12
+RUSH,BEIGE OSCURO MICA,2019,Venta Directa,US $,21390.00,"3,39",NAT,Masculino,Casado,11
+HILUX,BLANCO,2022,Venta Directa,US $,42550.00,"3,93",JUR,Masculino,Soltero,7
+HILUX,BLANCO,2021,Venta Directa,US $,38600.00,"4,15",JUR,Femenino,Soltero,6
+RAV4,PLATA METALICO,2020,Venta Directa,US $,26000.00,"3,63",NAT,Masculino,Casado,12
+RAIZE,NEGRO,2021,Venta Directa,US $,15090.00,"3,94",NAT,Masculino,Soltero,6
+FORTUNER,BLANCO,2022,Venta Directa,US $,53490.00,"3,94",JUR,Masculino,Soltero,0
+RUSH,BLANCO,2021,Venta Directa,S/.,97249.00,"4,14",NAT,Masculino,Soltero,4
+HILUX,BLANCO,2022,Venta Directa,US $,25000.00,"3,72",JUR,Masculino,Soltero,5
+RUSH,BLANCO,2020,Venta Directa,US $,21050.00,"3,58",NAT,Masculino,Casado,6
+RUSH,NEGRO METALICO,2021,Venta Directa,US $,21690.00,"3,99",JUR,Masculino,Divorciado,10
+HILUX,BLANCO,2021,Venta Directa,US $,38700.00,"3,98",JUR,Masculino,Soltero,12
+HILUX,BLANCO,2021,Venta Directa,US $,38700.00,"3,98",JUR,Masculino,Casado,0
+ETIOS,GRIS OSCURO METALICO,2021,Crédito Vehicular MAF,US $,10990.00,"3,98",NAT,Masculino,Soltero,2
+HILUX,BLANCO,2021,Venta Directa,US $,42500.00,"3,68",JUR,Masculino,Soltero,5
+HILUX,BLANCO,2021,Venta Directa,US $,42500.00,"3,68",JUR,Masculino,Soltero,6
+HILUX,NEGRO MICA,2021,Venta Directa,US $,38700.00,"3,68",NAT,Femenino,Soltero,10
+AVANZA,GRIS OSCURO METALICO,2020,Venta Directa,US $,19200.00,"3,68",NAT,Masculino,Casado,12
+AVANZA,ROJO MICA METALICO,2022,Venta Directa,US $,18790.00,"3,88",NAT,Masculino,Casado,11
+RUSH,ROJO MICA METALICO,2022,Venta Directa,US $,22290.00,"3,84",NAT,Masculino,Casado,7
+HILUX,PLATA METALICO,2020,Venta Directa,US $,41200.00,"3,65",NAT,Masculino,Soltero,6
+YARIS,PLATA METALICO,2020,Venta Directa,US $,15790.00,"3,65",NAT,Masculino,Soltero,12
+HILUX,PLATA METALICO,2020,Venta Directa,US $,41200.00,"3,65",NAT,Masculino,Soltero,6
+HILUX,ROJO METALICO,2024,Licitación,S/.,199000.00,"3,79",JUR,Femenino,,0
+HILUX,BLANCO,2021,Venta Directa,US $,39100.00,"4,12",JUR,Masculino,Soltero,4
+RUSH,BLANCO,2021,Venta Directa,US $,21690.00,"4,06",NAT,Masculino,Soltero,5
+HILUX,ROJO METALICO,2020,Venta Directa,US $,36400.00,"3,63",JUR,Masculino,Soltero,6
+HILUX,BLANCO,2020,Venta Directa,US $,41000.00,"3,63",JUR,Masculino,Soltero,10
+AVANZA,AZUL OSCURO METALICO,2020,Venta Directa,S/.,62849.20,"3,64",JUR,Masculino,Soltero,12
+ETIOS,GRIS OSCURO METALICO,2021,Venta Directa,US $,12690.00,"4,14",NAT,Masculino,Soltero,14
+ETIOS,BLANCO,2021,Crédito Vehicular MAF,US $,10300.00,"4,14",NAT,Femenino,Soltero,7
+ETIOS,GRIS OSCURO METALICO,2021,Crédito Vehicular MAF,US $,10990.00,"4,14",NAT,Masculino,Soltero,6
+RUSH,PLATA METALICO,2021,Venta Directa,US $,23290.00,"4,14",NAT,Masculino,Casado,12
+AVANZA,PLATA METALICO,2021,Venta Directa,US $,18670.00,"4,13",NAT,Femenino,Soltero,6
+RUSH,BLANCO,2020,Venta Directa,US $,21000.00,"3,55",NAT,Masculino,Soltero,0
+YARIS,BLANCO,2022,Crédito Vehicular MAF,US $,15200.00,"3,91",NAT,Masculino,Soltero,2
+RUSH,ROJO MICA METALICO,2021,Crédito Vehicular MAF,US $,22490.00,"3,97",NAT,Masculino,Casado,5
+RUSH,BLANCO,2021,Crédito Vehicular MAF,US $,21890.00,"3,81",NAT,Masculino,Soltero,6
+RUSH,PLATA METALICO,2020,Venta Directa,US $,21790.00,"3,68",NAT,Masculino,Casado,10
+ETIOS,PLATA METALICO,2019,Venta Directa,US $,11990.00,"3,44",NAT,Masculino,Casado,12
+RUSH,BLANCO,2022,Venta Directa,S/.,95603.20,"3,88",NAT,Masculino,Soltero,11
+AVANZA,GRIS OSCURO METALICO,2022,Venta Directa,US $,18590.00,"3,88",JUR,Masculino,Soltero,7
+AVANZA,PLATA METALICO,2022,Venta Directa,S/.,72758.40,"3,88",NAT,Masculino,Viudo,6
+RAV4,ROJO MICA,2019,Venta Directa,US $,26789.80,"3,37",JUR,Masculino,Soltero,12
+HILUX,BLANCO,2021,Venta Directa,US $,39100.00,"4,02",JUR,Femenino,Casado,6
+HILUX,PLATA METALICO,2021,Crédito Vehicular MAF,US $,39100.00,"4,02",JUR,Masculino,Soltero,0
+YARIS,PLATA METALICO,2020,Venta Directa,S/.,57681.42,"3,65",NAT,Masculino,Casado,4
+HILUX,GRIS OSCURO METALICO,2022,Licitación,S/.,188900.00,"4,01",JUR,Femenino,,10
+AVANZA,GRIS OSCURO METALICO,2020,Venta Directa,S/.,61480.00,"3,62",NAT,Masculino,Soltero,7
+ETIOS,PLATA METALICO,2023,Venta Directa,US $,15060.00,"3,74",NAT,Femenino,Soltero,6
+AVANZA,PLATA METALICO,2022,Venta Directa,US $,18790.00,"3,88",NAT,Masculino,Soltero,12
+DUTRO,BLANCO,2019,Venta Directa,US $,27500.00,"3,37",JUR,Femenino,Soltero,6
+HILUX,PLATA METALICO,2020,Venta Directa,US $,41200.00,"3,66",JUR,Masculino,Casado,0
+HILUX,BLANCO,2021,Venta Directa,US $,38600.00,"4,12",JUR,Femenino,Soltero,2
+HILUX,BLANCO,2018,Venta Directa,US $,32000.00,"3,67",NAT,Masculino,Casado,8
+RUSH,PLATA METALICO,2022,Venta Directa,US $,22740.00,"3,77",NAT,Masculino,,6
+HIACE,PLATA METALICO,2019,Venta Directa,US $,40340.00,"3,46",JUR,Masculino,Soltero,10
+HILUX,BLANCO,2022,Venta Directa,S/.,151615.80,"3,82",JUR,Masculino,Casado,12
+HILUX,BLANCO,2022,Venta Directa,US $,39340.00,"3,83",JUR,Masculino,Soltero,11
+HILUX,BLANCO,2020,Venta Directa,US $,27600.00,"3,59",JUR,Masculino,Soltero,7
+AVANZA,PLATA METALICO,2025,Crédito Vehicular MAF,US $,20210.00,"3,73",NAT,Masculino,Soltero,6
+RUSH,ROJO MICA METALICO,2023,Venta Directa,US $,24440.00,"3,72",NAT,Femenino,Soltero,12
+RAV4,ROJO MICA,2021,Venta Directa,US $,24000.00,"3,89",NAT,Masculino,Casado,6

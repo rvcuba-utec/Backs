@@ -1,0 +1,7 @@
+"0","E_media_muestral<-mean(medias_muestrales)"
+"0","cat(""E(media muestral)="", E_media_muestral, ""= Media poblacional"")"
+"1","E(media muestral)="
+"1"," "
+"1","2066.667"
+"1"," "
+"1","= Media poblacional"

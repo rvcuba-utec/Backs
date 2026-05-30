@@ -1,0 +1,6 @@
+"0",""
+"0","# Líneas críticas"
+"0","abline(v = c(-T_crit, T_crit),"
+"0","       col = ""red"","
+"0","       lwd = 2,"
+"0","       lty = 2)"

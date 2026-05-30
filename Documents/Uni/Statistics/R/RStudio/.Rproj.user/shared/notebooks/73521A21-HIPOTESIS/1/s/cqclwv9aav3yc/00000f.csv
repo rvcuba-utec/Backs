@@ -1,0 +1,7 @@
+"0","alfa<-0.05 "
+"0","VC<-qnorm(alfa,0,1)  # cuando Ha: <"
+"0","print(paste(""el valor crítico es"", VC))"
+"1","[1]"
+"1"," ""el valor crítico es -1.64485362695147"""
+"1","
+"

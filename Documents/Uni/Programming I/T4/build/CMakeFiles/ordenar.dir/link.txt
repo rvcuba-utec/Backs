@@ -1,0 +1,1 @@
+/usr/bin/c++ -O3 -march=native -mtune=native -funroll-loops -ffast-math -flto -O3 -DNDEBUG -Wl,--dependency-file=CMakeFiles/ordenar.dir/link.d CMakeFiles/ordenar.dir/main.cpp.o -o ordenar  /usr/lib/libgomp.so /usr/lib/libpthread.a

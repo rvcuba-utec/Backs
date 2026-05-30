@@ -1,0 +1,2 @@
+"0","datos_soles <- subset(df, Moneda == ""S/."")"
+"0","datos_soles"

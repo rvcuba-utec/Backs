@@ -1,0 +1,1337 @@
+FILE: src/main/java/com/example/project/ProjectApplication.java
+package com.example.project;
+
+import org.springframework.boot.SpringApplication;
+import org.springframework.boot.autoconfigure.SpringBootApplication;
+import org.springframework.scheduling.annotation.EnableAsync;
+
+@SpringBootApplication
+@EnableAsync
+public class ProjectApplication {
+
+    public static void main(String[] args) {
+        SpringApplication.run(ProjectApplication.class, args);
+    }
+}
+\n---\n
+FILE: src/main/java/com/example/project/model/Sale.java
+package com.example.project.model;
+
+import jakarta.persistence.*;
+import java.math.BigDecimal;
+import java.time.LocalDateTime;
+import lombok.AllArgsConstructor;
+import lombok.Data;
+import lombok.NoArgsConstructor;
+
+@Entity
+@Table(name = "sale")
+@Data
+@NoArgsConstructor
+@AllArgsConstructor
+public class Sale {
+
+    @Id
+    @GeneratedValue(strategy = GenerationType.UUID)
+    private String id;
+
+    private String sku;
+    private Integer units;
+    private BigDecimal price;
+    private String branch;
+    private LocalDateTime soldAt;
+
+    private String createdBy; // username del vendedor
+}
+\n---\n
+FILE: src/main/java/com/example/project/model/User.java
+package com.example.project.model;
+
+import com.example.project.enums.Role;
+import jakarta.persistence.*;
+import java.util.Collection;
+import java.util.List;
+import lombok.AllArgsConstructor;
+import lombok.Data;
+import lombok.NoArgsConstructor;
+import org.springframework.security.core.GrantedAuthority;
+import org.springframework.security.core.authority.SimpleGrantedAuthority;
+import org.springframework.security.core.userdetails.UserDetails;
+
+@Entity
+@Table(name = "users")
+@Data
+@NoArgsConstructor
+@AllArgsConstructor
+public class User implements UserDetails {
+
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Long id;
+
+    @Column(nullable = false, unique = true)
+    private String username;
+
+    @Column(nullable = false, unique = true)
+    private String email;
+
+    @Column(nullable = false)
+    private String password;
+
+    @Enumerated(EnumType.STRING)
+    @Column(nullable = false)
+    private Role role;
+
+    @Column(nullable = true)
+    private String branch; // solo para BRANCH
+
+    @Override
+    public Collection<? extends GrantedAuthority> getAuthorities() {
+        return List.of(new SimpleGrantedAuthority("ROLE_" + this.role.name()));
+    }
+
+    @Override
+    public boolean isAccountNonExpired() {
+        return true;
+    }
+
+    @Override
+    public boolean isAccountNonLocked() {
+        return true;
+    }
+
+    @Override
+    public boolean isCredentialsNonExpired() {
+        return true;
+    }
+
+    @Override
+    public boolean isEnabled() {
+        return true;
+    }
+}
+\n---\n
+FILE: src/main/java/com/example/project/repository/SaleRepository.java
+package com.example.project.repository;
+
+import com.example.project.model.Sale;
+import java.time.LocalDateTime;
+import java.util.List;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
+import org.springframework.data.jpa.repository.JpaRepository;
+import org.springframework.stereotype.Repository;
+
+@Repository
+public interface SaleRepository extends JpaRepository<Sale, String> {
+    // Para listados paginados con filtros combinados
+    Page<Sale> findByBranchAndSoldAtBetween(
+        String branch,
+        LocalDateTime start,
+        LocalDateTime end,
+        Pageable pageable
+    );
+    Page<Sale> findBySoldAtBetween(
+        LocalDateTime start,
+        LocalDateTime end,
+        Pageable pageable
+    );
+    Page<Sale> findByBranch(String branch, Pageable pageable);
+
+    // Para el servicio de agregación (sin paginación)
+    List<Sale> findByBranchAndSoldAtBetween(
+        String branch,
+        LocalDateTime start,
+        LocalDateTime end
+    );
+    List<Sale> findBySoldAtBetween(LocalDateTime start, LocalDateTime end);
+    List<Sale> findByBranch(String branch);
+}
+\n---\n
+FILE: src/main/java/com/example/project/repository/UserRepository.java
+package com.example.project.repository;
+
+import com.example.project.model.User;
+import java.util.Optional;
+import org.springframework.data.jpa.repository.JpaRepository;
+import org.springframework.stereotype.Repository;
+
+@Repository
+public interface UserRepository extends JpaRepository<User, Long> {
+    Optional<User> findByUsername(String username);
+    boolean existsByUsername(String username);
+    boolean existsByEmail(String email);
+}
+\n---\n
+FILE: src/main/java/com/example/project/service/SaleService.java
+package com.example.project.service;
+
+import com.example.project.dto.SummaryRequest;
+import com.example.project.dto.SummaryResponse;
+import com.example.project.events.ReportRequestedEvent;
+import com.example.project.model.Sale;
+import com.example.project.model.User;
+import com.example.project.repository.SaleRepository;
+import java.time.LocalDate;
+import java.time.LocalDateTime;
+import java.util.UUID;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.context.ApplicationEventPublisher;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageRequest;
+import org.springframework.data.domain.Pageable;
+import org.springframework.http.HttpStatus;
+import org.springframework.stereotype.Service;
+import org.springframework.web.server.ResponseStatusException;
+
+@Service
+public class SaleService {
+
+    @Autowired
+    private SaleRepository saleRepository;
+
+    @Autowired
+    private ApplicationEventPublisher eventPublisher;
+
+    public Sale createSale(Sale sale, User currentUser) {
+        // Usuario BRANCH solo puede crear para su sucursal
+        if (currentUser.getRole().name().equals("BRANCH")) {
+            if (!currentUser.getBranch().equals(sale.getBranch())) {
+                throw new ResponseStatusException(
+                    HttpStatus.FORBIDDEN,
+                    "No puedes crear ventas para otra sucursal"
+                );
+            }
+        }
+        sale.setCreatedBy(currentUser.getUsername());
+        return saleRepository.save(sale);
+    }
+
+    public Sale getSaleById(String id, User currentUser) {
+        Sale sale = saleRepository
+            .findById(id)
+            .orElseThrow(() ->
+                new ResponseStatusException(
+                    HttpStatus.NOT_FOUND,
+                    "Venta no encontrada"
+                )
+            );
+
+        // Verificar permiso de sucursal
+        if (
+            currentUser.getRole().name().equals("BRANCH") &&
+            !currentUser.getBranch().equals(sale.getBranch())
+        ) {
+            throw new ResponseStatusException(
+                HttpStatus.FORBIDDEN,
+                "No tienes acceso a esta venta"
+            );
+        }
+        return sale;
+    }
+
+    public Page<Sale> getAllSales(
+        LocalDateTime from,
+        LocalDateTime to,
+        String branch,
+        int page,
+        int size,
+        User currentUser
+    ) {
+        Pageable pageable = PageRequest.of(page, size);
+
+        // Usuario BRANCH automáticamente filtra por su sucursal
+        if (currentUser.getRole().name().equals("BRANCH")) {
+            branch = currentUser.getBranch();
+        }
+
+        if (branch != null && from != null && to != null) {
+            return saleRepository.findByBranchAndSoldAtBetween(
+                branch,
+                from,
+                to,
+                pageable
+            );
+        } else if (branch != null && from == null && to == null) {
+            return saleRepository.findByBranch(branch, pageable);
+        } else if (branch == null && from != null && to != null) {
+            return saleRepository.findBySoldAtBetween(from, to, pageable);
+        } else {
+            return saleRepository.findAll(pageable);
+        }
+    }
+
+    public Sale updateSale(String id, Sale updated, User currentUser) {
+        Sale existing = getSaleById(id, currentUser); // ya valida sucursal y existencia
+        // BRANCH no puede cambiar a otra sucursal
+        if (
+            currentUser.getRole().name().equals("BRANCH") &&
+            !currentUser.getBranch().equals(updated.getBranch())
+        ) {
+            throw new ResponseStatusException(
+                HttpStatus.FORBIDDEN,
+                "No puedes modificar la sucursal a una diferente"
+            );
+        }
+        // Actualizar campos editables
+        existing.setSku(updated.getSku());
+        existing.setUnits(updated.getUnits());
+        existing.setPrice(updated.getPrice());
+        existing.setBranch(updated.getBranch());
+        existing.setSoldAt(updated.getSoldAt());
+        return saleRepository.save(existing);
+    }
+
+    public void deleteSale(String id) {
+        if (!saleRepository.existsById(id)) {
+            throw new ResponseStatusException(
+                HttpStatus.NOT_FOUND,
+                "Venta no encontrada"
+            );
+        }
+        saleRepository.deleteById(id);
+    }
+
+    // Lanzar solicitud asíncrona de resumen
+    public SummaryResponse requestWeeklySummary(
+        SummaryRequest request,
+        User currentUser
+    ) {
+        // Validar sucursal para BRANCH
+        if (currentUser.getRole().name().equals("BRANCH")) {
+            if (
+                request.getBranch() == null ||
+                !request.getBranch().equals(currentUser.getBranch())
+            ) {
+                throw new ResponseStatusException(
+                    HttpStatus.FORBIDDEN,
+                    "Solo puedes generar resúmenes de tu propia sucursal"
+                );
+            }
+        }
+
+        String requestId =
+            "req_" + UUID.randomUUID().toString().substring(0, 8);
+
+        // Publicar evento para procesar en background
+        eventPublisher.publishEvent(
+            new ReportRequestedEvent(
+                requestId,
+                request.getFrom(),
+                request.getTo(),
+                request.getBranch(),
+                request.getEmailTo()
+            )
+        );
+
+        return new SummaryResponse(
+            requestId,
+            "PROCESSING",
+            "Su solicitud de reporte está siendo procesada. Recibirá el resumen en " +
+                request.getEmailTo() +
+                " en unos momentos.",
+            "30-60 segundos",
+            LocalDateTime.now()
+        );
+    }
+}
+\n---\n
+FILE: src/main/java/com/example/project/service/AuthService.java
+package com.example.project.service;
+
+import com.example.project.dto.AuthResponse;
+import com.example.project.dto.RegisterRequest;
+import com.example.project.model.User;
+import com.example.project.repository.UserRepository;
+import com.example.project.security.JwtUtil;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.HttpStatus;
+import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
+import org.springframework.stereotype.Service;
+import org.springframework.web.server.ResponseStatusException;
+
+@Service
+public class AuthService {
+
+    @Autowired
+    private UserRepository userRepository;
+
+    @Autowired
+    private BCryptPasswordEncoder passwordEncoder;
+
+    @Autowired
+    private JwtUtil jwtUtil;
+
+    public User register(RegisterRequest request) {
+        if (userRepository.existsByUsername(request.getUsername())) {
+            throw new ResponseStatusException(
+                HttpStatus.CONFLICT,
+                "El usuario ya existe"
+            );
+        }
+        if (userRepository.existsByEmail(request.getEmail())) {
+            throw new ResponseStatusException(
+                HttpStatus.CONFLICT,
+                "El email ya está registrado"
+            );
+        }
+        // Validar branch obligatorio para BRANCH
+        if (
+            request.getRole().name().equals("BRANCH") &&
+            (request.getBranch() == null || request.getBranch().isBlank())
+        ) {
+            throw new ResponseStatusException(
+                HttpStatus.BAD_REQUEST,
+                "El campo 'branch' es obligatorio para el rol BRANCH"
+            );
+        }
+        if (request.getRole().name().equals("CENTRAL")) {
+            request.setBranch(null); // asegurar nulo
+        }
+
+        User user = new User();
+        user.setUsername(request.getUsername());
+        user.setEmail(request.getEmail());
+        user.setRole(request.getRole());
+        user.setBranch(request.getBranch());
+        user.setPassword(passwordEncoder.encode(request.getPassword()));
+
+        return userRepository.save(user);
+    }
+
+    public AuthResponse login(String username, String password) {
+        User user = userRepository
+            .findByUsername(username)
+            .orElseThrow(() ->
+                new ResponseStatusException(
+                    HttpStatus.UNAUTHORIZED,
+                    "Usuario no encontrado"
+                )
+            );
+
+        if (!passwordEncoder.matches(password, user.getPassword())) {
+            throw new ResponseStatusException(
+                HttpStatus.UNAUTHORIZED,
+                "Contraseña incorrecta"
+            );
+        }
+
+        String token = jwtUtil.generateToken(user.getUsername());
+        return new AuthResponse(
+            token,
+            jwtUtil.getExpirationInSeconds(),
+            user.getRole().name(),
+            user.getBranch()
+        );
+    }
+}
+\n---\n
+FILE: src/main/java/com/example/project/service/UserService.java
+package com.example.project.service;
+
+import com.example.project.repository.UserRepository;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.security.core.userdetails.UserDetails;
+import org.springframework.security.core.userdetails.UserDetailsService;
+import org.springframework.security.core.userdetails.UsernameNotFoundException;
+import org.springframework.stereotype.Service;
+
+@Service
+public class UserService implements UserDetailsService {
+
+    @Autowired
+    private UserRepository userRepository;
+
+    @Override
+    public UserDetails loadUserByUsername(String username)
+        throws UsernameNotFoundException {
+        return userRepository
+            .findByUsername(username)
+            .orElseThrow(() ->
+                new UsernameNotFoundException(
+                    "Usuario no encontrado: " + username
+                )
+            );
+    }
+}
+\n---\n
+FILE: src/main/java/com/example/project/service/SalesAggregationService.java
+package com.example.project.service;
+
+import com.example.project.model.Sale;
+import com.example.project.repository.SaleRepository;
+import java.math.BigDecimal;
+import java.time.LocalDateTime;
+import java.util.*;
+import java.util.stream.Collectors;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Service;
+
+@Service
+public class SalesAggregationService {
+
+    @Autowired
+    private SaleRepository saleRepository;
+
+    /**
+     * Calcula los agregados de ventas dado un rango de fechas y opcionalmente una sucursal.
+     * Retorna un mapa con: totalUnits, totalRevenue, topSku, topBranch
+     */
+    public Map<String, Object> calculateAggregates(
+        LocalDateTime from,
+        LocalDateTime to,
+        String branch
+    ) {
+        List<Sale> sales;
+
+        if (branch != null && !branch.isEmpty()) {
+            sales = saleRepository.findByBranchAndSoldAtBetween(
+                branch,
+                from,
+                to
+            );
+        } else {
+            sales = saleRepository.findBySoldAtBetween(from, to);
+        }
+
+        if (sales.isEmpty()) {
+            return Map.of(
+                "totalUnits",
+                0,
+                "totalRevenue",
+                BigDecimal.ZERO,
+                "topSku",
+                "N/A",
+                "topBranch",
+                "N/A"
+            );
+        }
+
+        int totalUnits = sales.stream().mapToInt(Sale::getUnits).sum();
+        BigDecimal totalRevenue = sales
+            .stream()
+            .map(s -> s.getPrice().multiply(BigDecimal.valueOf(s.getUnits())))
+            .reduce(BigDecimal.ZERO, BigDecimal::add);
+
+        // SKU más vendido por unidades (si hay empate, el primero alfabéticamente)
+        Map<String, Integer> skuMap = new HashMap<>();
+        for (Sale s : sales) {
+            skuMap.merge(s.getSku(), s.getUnits(), Integer::sum);
+        }
+        String topSku = skuMap
+            .entrySet()
+            .stream()
+            .max(Comparator.comparingInt(Map.Entry<String, Integer>::getValue))
+            .map(Map.Entry::getKey)
+            .orElse("N/A");
+
+        // Sucursal con más unidades vendidas
+        Map<String, Integer> branchMap = new HashMap<>();
+        for (Sale s : sales) {
+            branchMap.merge(s.getBranch(), s.getUnits(), Integer::sum);
+        }
+        String topBranch = branchMap
+            .entrySet()
+            .stream()
+            .max(Comparator.comparingInt(Map.Entry<String, Integer>::getValue))
+            .map(Map.Entry::getKey)
+            .orElse("N/A");
+
+        Map<String, Object> aggregates = new HashMap<>();
+        aggregates.put("totalUnits", totalUnits);
+        aggregates.put("totalRevenue", totalRevenue);
+        aggregates.put("topSku", topSku);
+        aggregates.put("topBranch", topBranch);
+        return aggregates;
+    }
+}
+\n---\n
+FILE: src/main/java/com/example/project/service/EmailService.java
+package com.example.project.service;
+
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.mail.SimpleMailMessage;
+import org.springframework.mail.javamail.JavaMailSender;
+import org.springframework.stereotype.Service;
+
+@Service
+public class EmailService {
+
+    @Autowired
+    private JavaMailSender mailSender;
+
+    public void sendEmail(String to, String subject, String body) {
+        SimpleMailMessage message = new SimpleMailMessage();
+        message.setTo(to);
+        message.setSubject(subject);
+        message.setText(body);
+        mailSender.send(message);
+    }
+}
+\n---\n
+FILE: src/main/java/com/example/project/service/GitHubModelsService.java
+package com.example.project.service;
+
+import java.util.List;
+import java.util.Map;
+import org.springframework.beans.factory.annotation.Value;
+import org.springframework.http.HttpEntity;
+import org.springframework.http.HttpHeaders;
+import org.springframework.http.MediaType;
+import org.springframework.http.ResponseEntity;
+import org.springframework.stereotype.Service;
+import org.springframework.web.client.RestTemplate;
+
+@Service
+public class GitHubModelsService {
+
+    private final RestTemplate restTemplate;
+    private final String apiUrl;
+    private final String apiToken;
+    private final String modelId;
+
+    public GitHubModelsService(
+        @Value("${github.models.url}") String apiUrl,
+        @Value("${github.models.token}") String apiToken,
+        @Value("${github.models.model}") String modelId
+    ) {
+        this.restTemplate = new RestTemplate();
+        this.apiUrl = apiUrl;
+        this.apiToken = apiToken;
+        this.modelId = modelId;
+    }
+
+    /**
+     * Envía los agregados al modelo y devuelve un resumen en lenguaje natural (máx 120 palabras).
+     */
+    public String generateSummary(Map<String, Object> aggregates) {
+        // Construir el prompt con los datos
+        String prompt = String.format(
+            "Eres un analista de ventas de Oreo. " +
+                "Genera un resumen breve y claro (máximo 120 palabras) en español para incluir en el cuerpo de un email. " +
+                "NO pongas saludo ni firma ni despedida, SOLO el texto del resumen. " +
+                "Incluye estas métricas: Total unidades vendidas: %d, Ingresos totales: $%.2f, " +
+                "SKU más vendido: %s, Sucursal líder: %s. " +
+                "No inventes información adicional.",
+            aggregates.get("totalUnits"),
+            aggregates.get("totalRevenue"),
+            aggregates.get("topSku"),
+            aggregates.get("topBranch")
+        );
+
+        // Preparar headers
+        HttpHeaders headers = new HttpHeaders();
+        headers.setContentType(MediaType.APPLICATION_JSON);
+        headers.setBearerAuth(apiToken);
+
+        // Preparar body según el formato de la API de GitHub Models
+        Map<String, Object> requestBody = Map.of(
+            "model",
+            modelId,
+            "messages",
+            List.of(
+                Map.of(
+                    "role",
+                    "system",
+                    "content",
+                    "Eres un asistente útil que escribe resúmenes para correos."
+                ),
+                Map.of("role", "user", "content", prompt)
+            ),
+            "max_tokens",
+            200,
+            "temperature",
+            0.7
+        );
+
+        HttpEntity<Map<String, Object>> entity = new HttpEntity<>(
+            requestBody,
+            headers
+        );
+
+        // Llamar a la API
+        ResponseEntity<Map> response = restTemplate.postForEntity(
+            apiUrl,
+            entity,
+            Map.class
+        );
+
+        // Extraer el texto generado de la respuesta
+        Map<String, Object> body = response.getBody();
+        if (body != null && body.containsKey("choices")) {
+            List<Map<String, Object>> choices = (List<
+                Map<String, Object>
+            >) body.get("choices");
+            if (!choices.isEmpty()) {
+                Map<String, Object> message = (Map<String, Object>) choices
+                    .get(0)
+                    .get("message");
+                if (message != null) {
+                    return (String) message.get("content");
+                }
+            }
+        }
+
+        // Fallback si la respuesta no tiene el formato esperado
+        return "No se pudo generar el resumen automático. Disculpe las molestias.";
+    }
+}
+\n---\n
+FILE: src/main/java/com/example/project/controller/SaleController.java
+package com.example.project.controller;
+
+import com.example.project.dto.SummaryRequest;
+import com.example.project.dto.SummaryResponse;
+import com.example.project.model.Sale;
+import com.example.project.model.User;
+import com.example.project.service.SaleService;
+import java.time.LocalDate;
+import java.time.LocalDateTime;
+import java.time.LocalTime;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.data.domain.Page;
+import org.springframework.format.annotation.DateTimeFormat;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
+import org.springframework.security.access.prepost.PreAuthorize;
+import org.springframework.security.core.Authentication;
+import org.springframework.web.bind.annotation.*;
+import org.springframework.web.server.ResponseStatusException;
+
+@RestController
+@RequestMapping("/sales")
+public class SaleController {
+
+    @Autowired
+    private SaleService saleService;
+
+    @PostMapping
+    public ResponseEntity<?> create(
+        @RequestBody Sale sale,
+        Authentication auth
+    ) {
+        try {
+            User currentUser = (User) auth.getPrincipal();
+            Sale created = saleService.createSale(sale, currentUser);
+            return ResponseEntity.status(HttpStatus.CREATED).body(created);
+        } catch (ResponseStatusException ex) {
+            return ResponseEntity.status(ex.getStatusCode()).body(
+                ex.getReason()
+            );
+        }
+    }
+
+    @GetMapping("/{id}")
+    public ResponseEntity<?> getById(
+        @PathVariable String id,
+        Authentication auth
+    ) {
+        User currentUser = (User) auth.getPrincipal();
+        Sale sale = saleService.getSaleById(id, currentUser);
+        return ResponseEntity.ok(sale);
+    }
+
+    @GetMapping
+    public ResponseEntity<Page<Sale>> getAll(
+        @RequestParam(required = false) @DateTimeFormat(
+            iso = DateTimeFormat.ISO.DATE
+        ) LocalDate from,
+        @RequestParam(required = false) @DateTimeFormat(
+            iso = DateTimeFormat.ISO.DATE
+        ) LocalDate to,
+        @RequestParam(required = false) String branch,
+        @RequestParam(defaultValue = "0") int page,
+        @RequestParam(defaultValue = "10") int size,
+        Authentication auth
+    ) {
+        User currentUser = (User) auth.getPrincipal();
+        // Convertir LocalDate a LocalDateTime para el repositorio
+        LocalDateTime start = (from != null) ? from.atStartOfDay() : null;
+        LocalDateTime end = (to != null) ? to.atTime(LocalTime.MAX) : null;
+        Page<Sale> sales = saleService.getAllSales(
+            start,
+            end,
+            branch,
+            page,
+            size,
+            currentUser
+        );
+        return ResponseEntity.ok(sales);
+    }
+
+    @PutMapping("/{id}")
+    public ResponseEntity<?> update(
+        @PathVariable String id,
+        @RequestBody Sale sale,
+        Authentication auth
+    ) {
+        User currentUser = (User) auth.getPrincipal();
+        Sale updated = saleService.updateSale(id, sale, currentUser);
+        return ResponseEntity.ok(updated);
+    }
+
+    @DeleteMapping("/{id}")
+    @PreAuthorize("hasRole('CENTRAL')")
+    public ResponseEntity<?> delete(@PathVariable String id) {
+        saleService.deleteSale(id);
+        return ResponseEntity.noContent().build();
+    }
+
+    @PostMapping("/summary/weekly")
+    public ResponseEntity<?> requestSummary(
+        @RequestBody SummaryRequest request,
+        Authentication auth
+    ) {
+        User currentUser = (User) auth.getPrincipal();
+        // Si la fecha no se proporciona, usar la última semana
+        if (request.getFrom() == null || request.getTo() == null) {
+            request.setTo(LocalDate.now());
+            request.setFrom(LocalDate.now().minusWeeks(1));
+        }
+        SummaryResponse response = saleService.requestWeeklySummary(
+            request,
+            currentUser
+        );
+        return ResponseEntity.accepted().body(response);
+    }
+}
+\n---\n
+FILE: src/main/java/com/example/project/controller/AuthController.java
+package com.example.project.controller;
+
+import com.example.project.dto.AuthResponse;
+import com.example.project.dto.LoginRequest;
+import com.example.project.dto.RegisterRequest;
+import com.example.project.model.User;
+import com.example.project.service.AuthService;
+import jakarta.validation.Valid;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.*;
+import org.springframework.web.server.ResponseStatusException;
+
+@RestController
+@RequestMapping("/auth")
+public class AuthController {
+
+    @Autowired
+    private AuthService authService;
+
+    @PostMapping("/register")
+    public ResponseEntity<?> register(
+        @Valid @RequestBody RegisterRequest request
+    ) {
+        try {
+            User newUser = authService.register(request);
+            return ResponseEntity.status(HttpStatus.CREATED).body(newUser);
+        } catch (ResponseStatusException ex) {
+            return ResponseEntity.status(ex.getStatusCode()).body(
+                ex.getReason()
+            );
+        }
+    }
+
+    @PostMapping("/login")
+    public ResponseEntity<?> login(@Valid @RequestBody LoginRequest request) {
+        try {
+            AuthResponse auth = authService.login(
+                request.getUsername(),
+                request.getPassword()
+            );
+            return ResponseEntity.ok(auth);
+        } catch (ResponseStatusException ex) {
+            return ResponseEntity.status(ex.getStatusCode()).body(
+                ex.getReason()
+            );
+        }
+    }
+}
+\n---\n
+FILE: src/main/java/com/example/project/controller/TestController.java
+package com.example.project.controller;
+
+import org.springframework.security.access.prepost.PreAuthorize;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RestController;
+
+@RestController
+@RequestMapping("/api")
+public class TestController {
+
+    @GetMapping("/publico")
+    public String publico() {
+        return "Este mensaje es público";
+    }
+
+    @GetMapping("/protegido")
+    public String protegido() {
+        return "Si ves esto, tu TOKEN funciona correctamente.";
+    }
+
+    @GetMapping("/admin")
+    @PreAuthorize("hasRole('CENTRAL')")
+    public String soloCentral() {
+        return "Bienvenido, Central.";
+    }
+
+    @GetMapping("/branch")
+    @PreAuthorize("hasRole('BRANCH')")
+    public String soloBranch() {
+        return "Bienvenido, usuario de sucursal.";
+    }
+}
+\n---\n
+FILE: src/main/java/com/example/project/controller/UserController.java
+package com.example.project.controller;
+
+import com.example.project.model.User;
+import com.example.project.repository.UserRepository;
+import java.util.List;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.ResponseEntity;
+import org.springframework.security.access.prepost.PreAuthorize;
+import org.springframework.web.bind.annotation.*;
+
+@RestController
+@RequestMapping("/users")
+@PreAuthorize("hasRole('CENTRAL')")
+public class UserController {
+
+    @Autowired
+    private UserRepository userRepository;
+
+    @GetMapping
+    public List<User> getAllUsers() {
+        return userRepository.findAll();
+    }
+
+    @GetMapping("/{id}")
+    public ResponseEntity<User> getUser(@PathVariable Long id) {
+        return userRepository
+            .findById(id)
+            .map(ResponseEntity::ok)
+            .orElse(ResponseEntity.notFound().build());
+    }
+
+    @DeleteMapping("/{id}")
+    public ResponseEntity<Void> deleteUser(@PathVariable Long id) {
+        if (userRepository.existsById(id)) {
+            userRepository.deleteById(id);
+            return ResponseEntity.noContent().build();
+        }
+        return ResponseEntity.notFound().build();
+    }
+}
+\n---\n
+FILE: src/main/java/com/example/project/enums/Role.java
+package com.example.project.enums;
+
+public enum Role {
+    CENTRAL,
+    BRANCH,
+}
+\n---\n
+FILE: src/main/java/com/example/project/dto/RegisterRequest.java
+package com.example.project.dto;
+
+import com.example.project.enums.Role;
+import jakarta.validation.constraints.*;
+import lombok.Data;
+
+@Data
+public class RegisterRequest {
+
+    @NotBlank(message = "El username no puede estar vacío")
+    @Pattern(regexp = "^[a-zA-Z0-9._]{3,30}$", message = "Username inválido")
+    private String username;
+
+    @NotBlank(message = "El password no puede estar vacío")
+    @Size(min = 8, message = "El password debe tener al menos 8 caracteres")
+    private String password;
+
+    @Email(message = "Formato de email inválido")
+    private String email;
+
+    @NotNull(message = "El rol es obligatorio (CENTRAL o BRANCH)")
+    private Role role;
+
+    private String branch; // null para CENTRAL, obligatorio para BRANCH (validar en servicio)
+}
+\n---\n
+FILE: src/main/java/com/example/project/dto/LoginRequest.java
+package com.example.project.dto;
+
+import jakarta.validation.constraints.NotBlank;
+import lombok.Data;
+
+@Data
+public class LoginRequest {
+
+    @NotBlank(message = "El nombre de usuario es requerido")
+    private String username;
+
+    @NotBlank(message = "La contraseña es requerida")
+    private String password;
+}
+\n---\n
+FILE: src/main/java/com/example/project/dto/AuthResponse.java
+package com.example.project.dto;
+
+import lombok.AllArgsConstructor;
+import lombok.Data;
+
+@Data
+@AllArgsConstructor
+public class AuthResponse {
+
+    private String token;
+    private int expiresIn; // en segundos
+    private String role;
+    private String branch;
+}
+\n---\n
+FILE: src/main/java/com/example/project/dto/SummaryRequest.java
+package com.example.project.dto;
+
+import jakarta.validation.constraints.Email;
+import jakarta.validation.constraints.NotBlank;
+import java.time.LocalDate;
+import lombok.Data;
+
+@Data
+public class SummaryRequest {
+
+    private LocalDate from; // opcional, si no se envía se toma última semana
+    private LocalDate to;
+
+    private String branch; // para CENTRAL puede ser null (todas), para BRANCH se fuerza su sucursal
+
+    @Email(message = "Email inválido")
+    @NotBlank(message = "El email del destinatario es obligatorio")
+    private String emailTo;
+}
+\n---\n
+FILE: src/main/java/com/example/project/dto/SummaryResponse.java
+package com.example.project.dto;
+
+import java.time.LocalDateTime;
+import lombok.AllArgsConstructor;
+import lombok.Data;
+
+@Data
+@AllArgsConstructor
+public class SummaryResponse {
+
+    private String requestId;
+    private String status;
+    private String message;
+    private String estimatedTime;
+    private LocalDateTime requestedAt;
+}
+\n---\n
+FILE: src/main/java/com/example/project/config/SecurityConfig.java
+package com.example.project.config;
+
+import com.example.project.security.JwtRequestFilter;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.context.annotation.Bean;
+import org.springframework.context.annotation.Configuration;
+import org.springframework.scheduling.annotation.EnableAsync;
+import org.springframework.security.config.annotation.method.configuration.EnableMethodSecurity;
+import org.springframework.security.config.annotation.web.builders.HttpSecurity;
+import org.springframework.security.config.annotation.web.configuration.EnableWebSecurity;
+import org.springframework.security.config.http.SessionCreationPolicy;
+import org.springframework.security.core.userdetails.UserDetailsService;
+import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
+import org.springframework.security.web.SecurityFilterChain;
+import org.springframework.security.web.authentication.UsernamePasswordAuthenticationFilter;
+
+@Configuration
+@EnableWebSecurity
+@EnableMethodSecurity
+@EnableAsync // <--- IMPORTANTE para procesamiento asíncrono
+public class SecurityConfig {
+
+    @Autowired
+    private JwtRequestFilter jwtRequestFilter;
+
+    @Bean
+    public BCryptPasswordEncoder passwordEncoder() {
+        return new BCryptPasswordEncoder();
+    }
+
+    @Bean
+    public SecurityFilterChain filterChain(HttpSecurity http) throws Exception {
+        http
+            .csrf(csrf -> csrf.disable())
+            .authorizeHttpRequests(auth ->
+                auth
+                    .requestMatchers("/auth/**")
+                    .permitAll()
+                    .requestMatchers("/h2-console/**")
+                    .permitAll() // para depuración
+                    .anyRequest()
+                    .authenticated()
+            )
+            .headers(headers -> headers.frameOptions(frame -> frame.disable())) // H2 console
+            .sessionManagement(session ->
+                session.sessionCreationPolicy(SessionCreationPolicy.STATELESS)
+            );
+
+        http.addFilterBefore(
+            jwtRequestFilter,
+            UsernamePasswordAuthenticationFilter.class
+        );
+        return http.build();
+    }
+
+    @Bean
+    public UserDetailsService userDetailsService(
+        com.example.project.repository.UserRepository userRepository
+    ) {
+        return username ->
+            userRepository
+                .findByUsername(username)
+                .orElseThrow(() ->
+                    new org.springframework.security.core.userdetails.UsernameNotFoundException(
+                        "Usuario no encontrado: " + username
+                    )
+                );
+    }
+}
+\n---\n
+FILE: src/main/java/com/example/project/security/JwtUtil.java
+package com.example.project.security;
+
+import io.jsonwebtoken.Jwts;
+import io.jsonwebtoken.SignatureAlgorithm;
+import io.jsonwebtoken.security.Keys;
+import java.nio.charset.StandardCharsets;
+import java.security.Key;
+import java.util.Date;
+import org.springframework.beans.factory.annotation.Value;
+import org.springframework.stereotype.Component;
+
+@Component
+public class JwtUtil {
+
+    private final Key key;
+    private final long expirationMs;
+
+    public JwtUtil(
+        @Value("${jwt.secret}") String secret,
+        @Value("${jwt.expiration}") long expirationMs
+    ) {
+        // Usamos los bytes directos de la cadena (no Base64)
+        this.key = Keys.hmacShaKeyFor(secret.getBytes(StandardCharsets.UTF_8));
+        this.expirationMs = expirationMs;
+    }
+
+    public String generateToken(String username) {
+        long now = System.currentTimeMillis();
+        return Jwts.builder()
+            .setSubject(username)
+            .setIssuedAt(new Date(now))
+            .setExpiration(new Date(now + expirationMs))
+            .signWith(key)
+            .compact();
+    }
+
+    public String extractUsername(String token) {
+        return Jwts.parserBuilder()
+            .setSigningKey(key)
+            .build()
+            .parseClaimsJws(token)
+            .getBody()
+            .getSubject();
+    }
+
+    public boolean validateToken(String token, String username) {
+        final String extractedUsername = extractUsername(token);
+        return (extractedUsername.equals(username) && !isTokenExpired(token));
+    }
+
+    private boolean isTokenExpired(String token) {
+        return Jwts.parserBuilder()
+            .setSigningKey(key)
+            .build()
+            .parseClaimsJws(token)
+            .getBody()
+            .getExpiration()
+            .before(new Date());
+    }
+
+    public int getExpirationInSeconds() {
+        return (int) (expirationMs / 1000);
+    }
+}
+\n---\n
+FILE: src/main/java/com/example/project/security/JwtRequestFilter.java
+package com.example.project.security;
+
+import jakarta.servlet.FilterChain;
+import jakarta.servlet.ServletException;
+import jakarta.servlet.http.HttpServletRequest;
+import jakarta.servlet.http.HttpServletResponse;
+import java.io.IOException;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.context.annotation.Lazy;
+import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
+import org.springframework.security.core.context.SecurityContextHolder;
+import org.springframework.security.core.userdetails.UserDetails;
+import org.springframework.security.core.userdetails.UserDetailsService;
+import org.springframework.security.web.authentication.WebAuthenticationDetailsSource;
+import org.springframework.stereotype.Component;
+import org.springframework.web.filter.OncePerRequestFilter;
+
+@Component
+public class JwtRequestFilter extends OncePerRequestFilter {
+
+    @Autowired
+    @Lazy
+    private UserDetailsService userDetailsService;
+
+    @Autowired
+    private JwtUtil jwtUtil;
+
+    @Override
+    protected void doFilterInternal(
+        HttpServletRequest request,
+        HttpServletResponse response,
+        FilterChain chain
+    ) throws ServletException, IOException {
+        final String authorizationHeader = request.getHeader("Authorization");
+
+        String username = null;
+        String jwt = null;
+
+        // El token siempre debe venir como "Bearer <token>"
+        if (
+            authorizationHeader != null &&
+            authorizationHeader.startsWith("Bearer ")
+        ) {
+            jwt = authorizationHeader.substring(7);
+            username = jwtUtil.extractUsername(jwt); // Debes añadir este método a tu JwtUtil
+        }
+
+        if (
+            username != null &&
+            SecurityContextHolder.getContext().getAuthentication() == null
+        ) {
+            UserDetails userDetails =
+                this.userDetailsService.loadUserByUsername(username);
+
+            if (jwtUtil.validateToken(jwt, userDetails.getUsername())) {
+                UsernamePasswordAuthenticationToken authentication =
+                    new UsernamePasswordAuthenticationToken(
+                        userDetails,
+                        null,
+                        userDetails.getAuthorities()
+                    );
+                authentication.setDetails(
+                    new WebAuthenticationDetailsSource().buildDetails(request)
+                );
+                SecurityContextHolder.getContext().setAuthentication(
+                    authentication
+                );
+            }
+        }
+        chain.doFilter(request, response);
+    }
+}
+\n---\n
+FILE: src/main/java/com/example/project/events/ReportRequestedEvent.java
+package com.example.project.events;
+
+import java.time.LocalDate;
+import lombok.AllArgsConstructor;
+import lombok.Data;
+
+@Data
+@AllArgsConstructor
+public class ReportRequestedEvent {
+
+    private String requestId;
+    private LocalDate from;
+    private LocalDate to;
+    private String branch; // null = todas las sucursales
+    private String emailTo;
+}
+\n---\n
+FILE: src/main/java/com/example/project/events/ReportRequestedEventListener.java
+package com.example.project.events;
+
+import com.example.project.service.EmailService;
+import com.example.project.service.GitHubModelsService;
+import com.example.project.service.SalesAggregationService;
+import java.time.LocalDateTime;
+import java.time.LocalTime;
+import java.util.Map;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.context.event.EventListener;
+import org.springframework.scheduling.annotation.Async;
+import org.springframework.stereotype.Component;
+
+@Component
+public class ReportRequestedEventListener {
+
+    @Autowired
+    private SalesAggregationService aggregationService;
+
+    @Autowired
+    private GitHubModelsService gitHubModelsService;
+
+    @Autowired
+    private EmailService emailService;
+
+    @Async
+    @EventListener
+    public void handleReportRequested(ReportRequestedEvent event) {
+        // 1. Calcular agregados
+        LocalDateTime from = event.getFrom().atStartOfDay();
+        LocalDateTime to = event.getTo().atTime(LocalTime.MAX);
+        Map<String, Object> agg = aggregationService.calculateAggregates(
+            from,
+            to,
+            event.getBranch()
+        );
+
+        // 2. Obtener resumen del LLM
+        String summaryText;
+        try {
+            summaryText = gitHubModelsService.generateSummary(agg);
+        } catch (Exception e) {
+            // Si falla el LLM, usamos un texto de respaldo
+            summaryText = "Resumen no disponible en este momento.\n\n";
+        }
+
+        // 3. Construir correo con el resumen + datos completos
+        String subject = String.format(
+            "Reporte Semanal Oreo - %s a %s",
+            event.getFrom(),
+            event.getTo()
+        );
+
+        String body =
+            summaryText +
+            "\n\n---\nDatos completos:\n" +
+            "- Total unidades: " +
+            agg.get("totalUnits") +
+            "\n" +
+            "- Ingresos totales: $" +
+            agg.get("totalRevenue") +
+            "\n" +
+            "- SKU más vendido: " +
+            agg.get("topSku") +
+            "\n" +
+            "- Sucursal líder: " +
+            agg.get("topBranch") +
+            "\n";
+
+        // 4. Enviar correo
+        emailService.sendEmail(event.getEmailTo(), subject, body);
+    }
+}
+\n---\n

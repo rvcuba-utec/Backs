@@ -1,0 +1,296 @@
+{
+  "main": {
+    "id": "7672af6fce7b5a3d",
+    "type": "split",
+    "children": [
+      {
+        "id": "c0b9abd6021bea0a",
+        "type": "tabs",
+        "children": [
+          {
+            "id": "722fa7f343e3861e",
+            "type": "leaf",
+            "state": {
+              "type": "markdown",
+              "state": {
+                "file": "Programming III/Generic Programming/Overloading Templates.md",
+                "mode": "source",
+                "source": false
+              },
+              "icon": "lucide-file",
+              "title": "Overloading Templates"
+            }
+          },
+          {
+            "id": "b735f1956fe27bc5",
+            "type": "leaf",
+            "state": {
+              "type": "markdown",
+              "state": {
+                "file": "Sample Distribution.md",
+                "mode": "source",
+                "source": false
+              },
+              "icon": "lucide-file",
+              "title": "Sample Distribution"
+            }
+          },
+          {
+            "id": "f9a211aa9ece4232",
+            "type": "leaf",
+            "state": {
+              "type": "markdown",
+              "state": {
+                "file": "Untitled 1.md",
+                "mode": "source",
+                "source": false
+              },
+              "icon": "lucide-file",
+              "title": "Untitled 1"
+            }
+          }
+        ],
+        "currentTab": 2
+      }
+    ],
+    "direction": "vertical"
+  },
+  "left": {
+    "id": "5c8e095039f375d4",
+    "type": "split",
+    "children": [
+      {
+        "id": "70afec6a2b9d2223",
+        "type": "tabs",
+        "dimension": 70.42105263157895,
+        "children": [
+          {
+            "id": "e2a609e8348812bf",
+            "type": "leaf",
+            "state": {
+              "type": "file-explorer",
+              "state": {
+                "sortOrder": "alphabetical",
+                "autoReveal": false
+              },
+              "icon": "lucide-folder-closed",
+              "title": "Files"
+            }
+          },
+          {
+            "id": "6a461be9e8a961e7",
+            "type": "leaf",
+            "state": {
+              "type": "search",
+              "state": {
+                "query": "",
+                "matchingCase": false,
+                "explainSearch": false,
+                "collapseAll": false,
+                "extraContext": false,
+                "sortOrder": "alphabetical"
+              },
+              "icon": "lucide-search",
+              "title": "Search"
+            }
+          },
+          {
+            "id": "0a1337571b71a1af",
+            "type": "leaf",
+            "state": {
+              "type": "bookmarks",
+              "state": {},
+              "icon": "lucide-bookmark",
+              "title": "Bookmarks"
+            }
+          },
+          {
+            "id": "30f68c4ef0b03e13",
+            "type": "leaf",
+            "state": {
+              "type": "typst-tools",
+              "state": {},
+              "icon": "typst-stroke",
+              "title": "Typst Tools"
+            }
+          }
+        ]
+      },
+      {
+        "id": "4fd519154317c447",
+        "type": "tabs",
+        "dimension": 29.578947368421055,
+        "children": [
+          {
+            "id": "e8a182264148f3eb",
+            "type": "leaf",
+            "pinned": true,
+            "state": {
+              "type": "graph",
+              "state": {},
+              "pinned": true,
+              "icon": "lucide-git-fork",
+              "title": "Graph view"
+            }
+          }
+        ]
+      }
+    ],
+    "direction": "horizontal",
+    "width": 300
+  },
+  "right": {
+    "id": "39bca61069b20670",
+    "type": "split",
+    "children": [
+      {
+        "id": "d102f3dc442ec307",
+        "type": "tabs",
+        "children": [
+          {
+            "id": "ada986b6c953bf5a",
+            "type": "leaf",
+            "state": {
+              "type": "backlink",
+              "state": {
+                "file": "Welcome.md",
+                "collapseAll": false,
+                "extraContext": false,
+                "sortOrder": "alphabetical",
+                "showSearch": false,
+                "searchQuery": "",
+                "backlinkCollapsed": false,
+                "unlinkedCollapsed": true
+              },
+              "icon": "links-coming-in",
+              "title": "Backlinks for Welcome"
+            }
+          },
+          {
+            "id": "7f4596b22f065c08",
+            "type": "leaf",
+            "state": {
+              "type": "outgoing-link",
+              "state": {
+                "file": "Welcome.md",
+                "linksCollapsed": false,
+                "unlinkedCollapsed": true
+              },
+              "icon": "links-going-out",
+              "title": "Outgoing links from Welcome"
+            }
+          },
+          {
+            "id": "f9bc02f0519048d1",
+            "type": "leaf",
+            "state": {
+              "type": "tag",
+              "state": {
+                "sortOrder": "frequency",
+                "useHierarchy": true,
+                "showSearch": false,
+                "searchQuery": ""
+              },
+              "icon": "lucide-tags",
+              "title": "Tags"
+            }
+          },
+          {
+            "id": "e16ead11fa5e8a7c",
+            "type": "leaf",
+            "state": {
+              "type": "all-properties",
+              "state": {
+                "sortOrder": "frequency",
+                "showSearch": false,
+                "searchQuery": ""
+              },
+              "icon": "lucide-archive",
+              "title": "All properties"
+            }
+          },
+          {
+            "id": "bdbaa3bb1e5f54d5",
+            "type": "leaf",
+            "state": {
+              "type": "outline",
+              "state": {
+                "file": "Welcome.md",
+                "followCursor": false,
+                "showSearch": false,
+                "searchQuery": ""
+              },
+              "icon": "lucide-list",
+              "title": "Outline of Welcome"
+            }
+          }
+        ]
+      }
+    ],
+    "direction": "horizontal",
+    "width": 300,
+    "collapsed": true
+  },
+  "left-ribbon": {
+    "hiddenItems": {
+      "switcher:Open quick switcher": false,
+      "graph:Open graph view": false,
+      "canvas:Create new canvas": false,
+      "daily-notes:Open today's daily note": false,
+      "templates:Insert template": false,
+      "command-palette:Open command palette": false,
+      "bases:Create new base": false,
+      "obsidian-excalidraw-plugin:New drawing": false
+    }
+  },
+  "active": "f9a211aa9ece4232",
+  "lastOpenFiles": [
+    "Sample Distribution.md",
+    "Untitled 1.md",
+    "Untitled.md",
+    "Statistics/Continuous Distributions/Distribuciones para Muestras Pequeñas - F de Fisher.md",
+    "Statistics/Continuous Distributions/Distribuciones para Muestras Pequeñas - La Chi-Cuadrado.md",
+    "Programming III/Generic Programming/Overloading Templates.md",
+    "Programming III/Generic Programming/Friend Functions (Templates).md",
+    "Programming III/Generic Programming/Extras.md",
+    "Programming III/Generic Programming/Concepts.md",
+    "Programming III/Project.md",
+    "Platform-Based Development/RMSC/Repository.md",
+    "Platform-Based Development/RMSC/Model.md",
+    "Platform-Based Development/Create Project/Common syntax for Springboot.md",
+    "Platform-Based Development/Untitled 1.md",
+    "Platform-Based Development/Untitled.md",
+    "Books/Dune.md",
+    "Databases I/ER Diagram.md",
+    "Databases I/Previous/Relational Algebra.md",
+    "Databases I/Previous",
+    "Databases I/Previous/ER Diagram.md",
+    "Platform-Based Development/Docker.md",
+    "Platform-Based Development/RMSC",
+    "Databases I/Previous/Relational Algebra Operators/Set Operators.md",
+    "Platform-Based Development/Create Project",
+    "Databases I/Previous/Relational Algebra Operators/Joins.md",
+    "Programming III/Variadic-Callback-Fold/Algorithm.md",
+    "Programming III/Variadic-Callback-Fold/Callback Function.md",
+    "Programming III/Variadic-Callback-Fold/Fold Expressions.md",
+    "Programming III/Variadic-Callback-Fold/Variadic Templates.md",
+    "Programming III/Variadic-Callback-Fold",
+    "Platform-Based Development/Events",
+    "Databases I/Previous/Relational Calculus",
+    "Platform-Based Development/Testing",
+    "Databases I/Previous/Relational Algebra Operators",
+    "Pasted image 20260411123428.png",
+    "Statistics/Concepts",
+    "Statistics/Continuous Distributions",
+    "Pasted image 20260411125418.png",
+    "Pasted image 20260411123745.png",
+    "Pasted image 20260411123727.png",
+    "Pasted image 20260411123803.png",
+    "Untitled.canvas",
+    "Pasted image 20260401214813.png",
+    "Extras/Pasted image 20260330173116.png",
+    "Extras/Pasted image 20260323172538.png",
+    "Pasted image 20260323170934.png",
+    "Extras/Pasted image 20260323172047.png"
+  ]
+}

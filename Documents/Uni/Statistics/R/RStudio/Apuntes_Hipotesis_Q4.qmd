@@ -1,0 +1,633 @@
+---
+title: "Prueba de Hipótesis I — Apuntes Quiz 4"
+subtitle: "Estadística y Probabilidades 2 · UTEC"
+format:
+  html:
+    toc: true
+    toc-depth: 3
+    toc-title: "Contenido"
+    number-sections: true
+    theme: cosmo
+    highlight-style: github
+editor: visual
+---
+
+```{r setup, include=FALSE}
+library(tidyverse)
+```
+
+------------------------------------------------------------------------
+
+# Conceptos Base
+
+## ¿Qué es una hipótesis estadística?
+
+Una hipótesis estadística es una **proposición referida a la población** (no a la muestra) que luego se verifica como verdadera o falsa.
+
+| Proposición     | ¿Es hipótesis estadística? |
+|-----------------|----------------------------|
+| $\bar{X} > 2$   | ❌ Habla de la muestra     |
+| $\mu > 2$       | ✅ Habla de la población   |
+| $S \leq 4$      | ❌ Desviación muestral     |
+| $\sigma \leq 4$ | ✅ Desviación poblacional  |
+
+## Hipótesis nula y alternativa
+
+Siempre se plantean **dos proposiciones contrarias**:
+
+-   $H_0$ (Hipótesis nula): supuesto tentativo del parámetro. Siempre lleva $\leq$, $\geq$ o $=$.
+-   $H_a$ (Hipótesis alternativa): lo contrario de $H_0$. Siempre lleva $<$, $>$ o $\neq$.
+
+> **Regla de oro:** primero se escribe $H_0$, luego $H_a$.
+
+### Tipos de prueba según $H_a$
+
+| $H_a$ tiene... | Tipo de prueba       | Cola sombreada |
+|----------------|----------------------|----------------|
+| $>$            | Unilateral derecha   | Cola derecha   |
+| $<$            | Unilateral izquierda | Cola izquierda |
+| $\neq$         | Bilateral            | Ambas colas    |
+
+### Ejemplos de planteamiento
+
+**"El porcentaje de analfabetismo es a lo más 5%"** $$H_0: \pi \leq 0.05 \qquad H_a: \pi > 0.05$$
+
+**"La nota promedio será menos de 13"** $$H_0: \mu \geq 13 \qquad H_a: \mu < 13$$
+
+**"La máquina no produce exactamente 1 kilo"** $$H_0: \mu = 1 \qquad H_a: \mu \neq 1$$
+
+------------------------------------------------------------------------
+
+# Errores en la Decisión
+
+Al decidir entre $H_0$ y $H_a$ se pueden cometer dos errores:
+
+|                    | $H_0$ es verdadera   | $H_0$ es falsa       |
+|--------------------|----------------------|----------------------|
+| **Rechazar** $H_0$ | ❌ **Error Tipo I**  | ✅ Decisión correcta |
+| **Aceptar** $H_0$  | ✅ Decisión correcta | ❌ **Error Tipo II** |
+
+## Definiciones clave
+
+$$\alpha = P(\text{Error Tipo I}) = P(\text{Rechazar } H_0 \mid H_0 \text{ es verdadera})$$
+
+$$\beta = P(\text{Error Tipo II}) = P(\text{Aceptar } H_0 \mid H_0 \text{ es falsa})$$
+
+$$\text{Potencia} = 1 - \beta = P(\text{Rechazar } H_0 \mid H_0 \text{ es falsa})$$
+
+$$\text{Nivel de confianza} = 1 - \alpha$$
+
+### Relaciones importantes
+
+-   $\alpha$ y $\beta$ **no** suman 1.
+-   $\alpha$ y la potencia **sí** suman 1.
+-   Cuando $\alpha$ sube, $\beta$ baja (son opuestos).
+-   Con muestras más grandes, **ambos** se reducen.
+
+### Cómo identificar cada error en un enunciado
+
+> **Truco:** Error Tipo I = "Rechazar $H_0$ estando $H_0$ verdadera" → afirmar $H_a$ cuando la realidad es $H_0$. Error Tipo II = "Aceptar $H_0$ estando $H_0$ falsa" → afirmar $H_0$ cuando la realidad es $H_a$.
+
+------------------------------------------------------------------------
+
+# Procedimiento General de Prueba de Hipótesis
+
+Todo problema sigue **4 pasos**:
+
+1.  **Plantear hipótesis** ($H_0$ y $H_a$)
+2.  **Calcular el estadístico de prueba** (fórmula según el caso)
+3.  **Determinar la región crítica** (valor crítico según $H_a$ y $\alpha$)
+4.  **Decisión y conclusión**
+
+### Regla de decisión (aplica siempre)
+
+**Con valor crítico:**
+
+| $H_a$  | Rechazar $H_0$ si...                          |
+|--------|-----------------------------------------------|
+| $>$    | Estadístico $>$ VC                            |
+| $<$    | Estadístico $<$ VC                            |
+| $\neq$ | Estadístico $>$ VCd **o** Estadístico $<$ VCi |
+
+**Con P-valor (aplica en todos los casos):**
+
+$$\text{P-valor} < \alpha \Rightarrow \text{Rechazar } H_0$$ $$\text{P-valor} > \alpha \Rightarrow \text{No rechazar } H_0$$
+
+------------------------------------------------------------------------
+
+# Caso 1 — Prueba para una Media ($\sigma$ desconocida) → T-Student
+
+**¿Cuándo usarlo?** Cuando el problema da la **desviación muestral** $S$ (no la poblacional $\sigma$).
+
+## Fórmulas
+
+$$T_0 = \frac{\bar{x} - \mu_0}{S/\sqrt{n}}$$
+
+| $H_a$ | Valor crítico | P-valor |
+|------------------------|------------------------|------------------------|
+| $\mu > \mu_0$ | $\text{qt}(1-\alpha,\ n-1)$ | $P(T(n-1) > T_0)$ |
+| $\mu < \mu_0$ | $\text{qt}(\alpha,\ n-1)$ | $P(T(n-1) < T_0)$ |
+| $\mu \neq \mu_0$ | $\pm\text{qt}(1-\alpha/2,\ n-1)$ | $2 \cdot P(T(n-1) > \|T_0\|)$ |
+
+## Código R
+
+```{r caso1-codigo, eval=FALSE}
+# ── Datos ──────────────────────────────────────────
+n     <- 20        # tamaño muestral
+media <- 227.3     # media muestral (x̄)
+desv  <- 13.09     # desviación muestral (S)
+muo   <- 220       # valor de mu en H0
+alfa  <- 0.05
+
+# ── Estadístico de prueba ──────────────────────────
+To <- (media - muo) / (desv / sqrt(n))
+print(paste("Estadístico de prueba T0 =", round(To, 4)))
+
+# ── Valor crítico (según Ha) ───────────────────────
+VC_der  <- qt(1 - alfa,   n - 1)   # Ha: >
+VC_izq  <- qt(alfa,       n - 1)   # Ha: <
+VC_bild <- qt(1 - alfa/2, n - 1)   # Ha: ≠  (±este valor)
+
+# ── P-valor (según Ha) ────────────────────────────
+pval_der <- pt(To, n - 1, lower.tail = FALSE)  # Ha: >
+pval_izq <- pt(To, n - 1)                      # Ha: <
+pval_bil <- 2 * pt(abs(To), n - 1, lower.tail = FALSE)  # Ha: ≠
+
+# ── Forma rápida con t.test (si tienes el vector) ──
+# t.test(datos, mu = muo, alternative = "greater",   conf.level = 1 - alfa)
+# t.test(datos, mu = muo, alternative = "less",      conf.level = 1 - alfa)
+# t.test(datos, mu = muo, alternative = "two.sided", conf.level = 1 - alfa)
+```
+
+## Ejemplo resuelto
+
+> Planta azucarera: bolsas de 1 kg. Muestra $n=36$, $\bar{x}=0.98$ kg, $S=0.08$ kg. Con $\alpha=0.05$, ¿la máquina falla?
+
+```{r caso1-ejemplo}
+n <- 36; media <- 0.98; desv <- 0.08; muo <- 1; alfa <- 0.05
+
+# H0: mu = 1  (no falla)
+# Ha: mu ≠ 1  (sí falla) → bilateral
+
+To <- (media - muo) / (desv / sqrt(n))
+VCd <- qt(1 - alfa/2, n - 1)
+VCi <- -VCd
+
+cat("T0 =", round(To, 4), "\n")
+cat("VC =", round(VCd, 4), "(±)\n")
+cat("Decisión: T0 cae en región sombreada?", abs(To) > VCd, "\n")
+cat("→ No se rechaza H0: la máquina no falla.\n")
+```
+
+------------------------------------------------------------------------
+
+# Caso 2 — Prueba para una Media ($\sigma$ conocida) → Z Normal
+
+**¿Cuándo usarlo?** Cuando el problema da la **desviación poblacional** $\sigma$ (de estudios previos o histórica).
+
+## Fórmulas
+
+$$Z_0 = \frac{\bar{x} - \mu_0}{\sigma/\sqrt{n}}$$
+
+| $H_a$            | Valor crítico                 | P-valor                  |
+|------------------------|------------------------|------------------------|
+| $\mu > \mu_0$    | $\text{qnorm}(1-\alpha)$      | $P(Z > Z_0)$             |
+| $\mu < \mu_0$    | $\text{qnorm}(\alpha)$        | $P(Z < Z_0)$             |
+| $\mu \neq \mu_0$ | $\pm\text{qnorm}(1-\alpha/2)$ | $2 \cdot P(Z > \|Z_0\|)$ |
+
+## Código R
+
+```{r}
+70.4/64
+```
+
+```{r caso2-codigo, eval=FALSE}
+# ── Datos ──────────────────────────────────────────
+n     <- 64     # tamaño muestral
+media <- 70.4/64    # media muestral (x̄)
+sigma <- 0.25      # desviación POBLACIONAL (σ) ← clave
+muo   <- 1    # valor de mu en H0
+alfa  <- 0.04
+
+# ── Estadístico de prueba ──────────────────────────
+Zo <- (media - muo) / (sigma / sqrt(n))
+print(paste("Estadístico de prueba Z0 =", round(Zo, 4)))
+
+# ── Valor crítico (según Ha) ───────────────────────
+VC_der  <- qnorm(1 - alfa)    # Ha: >
+VC_izq  <- qnorm(alfa)        # Ha: <
+VC_bild <- qnorm(1 - alfa/2)  # Ha: ≠  (±este valor)
+
+# ── P-valor (según Ha) ────────────────────────────
+pval_der <- pnorm(Zo, lower.tail = FALSE)           # Ha: >
+pval_izq <- pnorm(Zo)                               # Ha: <
+pval_bil <- 2 * pnorm(abs(Zo), lower.tail = FALSE)  # Ha: ≠
+
+pval_der
+```
+
+## Ejemplo resuelto
+
+> Botellas de 500 ml. $n=36$, $\bar{x}=497$ ml, $\sigma=9$ ml (histórica). Con $\alpha=0.05$, ¿están llenando menos?
+
+```{r caso2-ejemplo}
+n <- 36; media <- 497; sigma <- 9; muo <- 500; alfa <- 0.05
+
+# H0: mu >= 500  (no llenan menos)
+# Ha: mu < 500   (sí llenan menos) → cola izquierda
+
+Zo <- (media - muo) / (sigma / sqrt(n))
+VC <- qnorm(alfa)
+
+cat("Z0 =", round(Zo, 4), "\n")
+cat("VC =", round(VC, 4), "\n")
+cat("Decisión: Z0 < VC?", Zo < VC, "\n")
+cat("→ Se rechaza H0: hay evidencias de que llenan menos de 500 ml.\n")
+```
+
+------------------------------------------------------------------------
+
+# Caso 3 — Prueba para una Proporción → Z Normal
+
+**¿Cuándo usarlo?** Cuando el problema habla de **porcentajes o proporciones** de una sola población.
+
+## Fórmulas
+
+$$Z_0 = \frac{p - \pi_0}{\sqrt{\dfrac{\pi_0(1-\pi_0)}{n}}}$$
+
+Donde:
+
+-   $p$ = proporción **muestral** (calculada de la muestra)
+-   $\pi_0$ = proporción **poblacional** declarada en $H_0$
+
+| $H_a$            | Valor crítico                 | P-valor                  |
+|------------------------|------------------------|------------------------|
+| $\pi > \pi_0$    | $\text{qnorm}(1-\alpha)$      | $P(Z > Z_0)$             |
+| $\pi < \pi_0$    | $\text{qnorm}(\alpha)$        | $P(Z < Z_0)$             |
+| $\pi \neq \pi_0$ | $\pm\text{qnorm}(1-\alpha/2)$ | $2 \cdot P(Z > \|Z_0\|)$ |
+
+> **Nota:** R no tiene función directa para esto. Siempre se calcula manualmente.
+
+## Código R
+
+```{r caso3-codigo, eval=FALSE}
+# ── Datos ──────────────────────────────────────────
+n   <- 80         # tamaño muestral
+x   <- 22          # cantidad con la característica
+PIo <- 0.25        # proporción en H0 (π₀)
+alfa <- 0.05
+
+# ── Proporción muestral ────────────────────────────
+p <- x / n
+cat("Proporción muestral p =", round(p, 4), "\n")
+
+# ── Estadístico de prueba ──────────────────────────
+Zo <- (p - PIo) / sqrt(PIo * (1 - PIo) / n)
+cat("Z0 =", round(Zo, 4), "\n")
+
+# ── Valor crítico (según Ha) ───────────────────────
+VC_der  <- qnorm(1 - alfa)    # Ha: >
+VC_izq  <- qnorm(alfa)        # Ha: <
+VC_bild <- qnorm(1 - alfa/2)  # Ha: ≠
+
+# ── P-valor (según Ha) ────────────────────────────
+pval_der <- pnorm(Zo, lower.tail = FALSE)           # Ha: >
+pval_izq <- pnorm(Zo)                               # Ha: <
+pval_bil <- 2 * pnorm(abs(Zo), lower.tail = FALSE)  # Ha: ≠
+
+VC_der
+pval_der
+```
+
+## Ejemplo resuelto
+
+> Supermercado: proveedor afirma menos del 10% son defectuosos. Muestra: $n=180$, 13 defectuosos. Con $\alpha=0.05$, ¿mantener al proveedor?
+
+```{r caso3-ejemplo}
+n <- 180; x <- 13; PIo <- 0.10; alfa <- 0.05
+
+# H0: π >= 0.10  (cambio de proveedor)
+# Ha: π < 0.10   (mantengo al proveedor) → cola izquierda
+
+p  <- x / n
+Zo <- (p - PIo) / sqrt(PIo * (1 - PIo) / n)
+VC <- qnorm(alfa)
+
+cat("p muestral =", round(p, 4), "\n")
+cat("Z0 =", round(Zo, 4), "\n")
+cat("VC =", round(VC, 4), "\n")
+cat("Decisión: Z0 < VC?", Zo < VC, "\n")
+cat("→ No se rechaza H0: debe cambiarse de proveedor.\n")
+```
+
+------------------------------------------------------------------------
+
+# Caso 4 — Prueba para Diferencia de Proporciones → Z Normal
+
+**¿Cuándo usarlo?** Cuando se **comparan proporciones de dos poblaciones distintas**.
+
+## Fórmulas
+
+Primero calcular la **proporción ponderada** $\bar{P}$:
+
+$$\bar{P} = \frac{n_1 p_1 + n_2 p_2}{n_1 + n_2} = \frac{x_1 + x_2}{n_1 + n_2}$$
+
+Luego el estadístico:
+
+$$Z_0 = \frac{p_1 - p_2}{\sqrt{\bar{P}(1-\bar{P})\left(\dfrac{1}{n_1}+\dfrac{1}{n_2}\right)}}$$
+
+Las hipótesis más comunes:
+
+$$H_0: \pi_A = \pi_B \qquad H_a: \pi_A \neq \pi_B \quad \text{(bilateral)}$$ $$H_0: \pi_A \leq \pi_B \qquad H_a: \pi_A > \pi_B \quad \text{(cola derecha)}$$
+
+Los valores críticos y P-valor se calculan **igual que en el Caso 3** (usando Z normal).
+
+## Código R
+
+```{r caso4-codigo, eval=FALSE}
+# ── Datos ──────────────────────────────────────────
+n1 <- 100;  n2 <- 90
+x1 <- 71;   x2 <- 58     # cantidad con la característica en cada grupo
+alfa <- 0.05
+
+# ── Proporciones muestrales ────────────────────────
+p1 <- x1 / n1
+p2 <- x2 / n2
+
+# ── Proporción ponderada ───────────────────────────
+Pbar <- (x1 + x2) / (n1 + n2)    # equivale a (n1*p1 + n2*p2)/(n1+n2)
+
+# ── Estadístico de prueba ──────────────────────────
+Zo <- (p1 - p2) / sqrt(Pbar * (1 - Pbar) * (1/n1 + 1/n2))
+
+cat("p1 =", round(p1, 4), "  p2 =", round(p2, 4), "\n")
+cat("P̄ =", round(Pbar, 4), "\n")
+cat("Z0 =", round(Zo, 4), "\n")
+
+# ── Valor crítico bilateral ────────────────────────
+VCd <-  qnorm(1 - alfa/2)
+VCi <- -qnorm(1 - alfa/2)
+cat("VC = ±", round(VCd, 4), "\n")
+
+# ── P-valor bilateral ──────────────────────────────
+pval <- 2 * pnorm(abs(Zo), lower.tail = FALSE)
+cat("P-valor =", round(pval, 4), "\n")
+```
+
+## Ejemplo resuelto
+
+> Dos drogas contra la presión. Grupo A: 71/100 responden. Grupo B: 58/90 responden. Con $\alpha=0.05$, ¿hay diferencia?
+
+```{r caso4-ejemplo}
+n1 <- 100; n2 <- 90; x1 <- 71; x2 <- 58; alfa <- 0.05
+
+# H0: πA = πB   (no hay diferencia)
+# Ha: πA ≠ πB   (hay diferencia) → bilateral
+
+p1   <- x1/n1
+p2   <- x2/n2
+Pbar <- (x1 + x2) / (n1 + n2)
+Zo   <- (p1 - p2) / sqrt(Pbar * (1-Pbar) * (1/n1 + 1/n2))
+VCd  <- qnorm(1 - alfa/2)
+
+cat("Z0 =", round(Zo, 4), "\n")
+cat("VC = ±", round(VCd, 4), "\n")
+cat("¿Rechazar H0?", abs(Zo) > VCd, "\n")
+cat("→ No se rechaza H0: ambas drogas tienen efectos similares.\n")
+```
+
+------------------------------------------------------------------------
+
+# Conceptos Transversales
+
+Estos aparecen como **subpreguntas** dentro de cualquier caso. Dominarlos es clave.
+
+## Hallar valores de $\bar{x}$ o $p$ que llevan a rechazar $H_0$
+
+**Idea:** igualar la condición de rechazo y despejar el parámetro muestral.
+
+Para **medias con T** y $H_a: >$: $$T_0 > VC \Rightarrow \frac{\bar{x} - \mu_0}{S/\sqrt{n}} > VC \Rightarrow \bar{x} > \mu_0 + VC \cdot \frac{S}{\sqrt{n}}$$
+
+Para **proporciones** y $H_a: <$: $$Z_0 < VC \Rightarrow \frac{p - \pi_0}{\sqrt{\pi_0(1-\pi_0)/n}} < VC \Rightarrow p < \pi_0 + VC \cdot \sqrt{\frac{\pi_0(1-\pi_0)}{n}}$$
+
+> **Regla:** el signo de la desigualdad al despejar **no cambia** porque el denominador es siempre positivo.
+
+```{r transversal-critico, eval=FALSE}
+# Ejemplo: proporción, Ha: <, α=0.05, π₀=0.10, n=180
+PIo <- 0.10; alfa <- 0.05; n <- 180
+VC  <- qnorm(alfa)    # cola izquierda
+ee  <- sqrt(PIo * (1 - PIo) / n)   # error estándar
+
+p_critico <- PIo + VC * ee
+cat("Se rechaza H0 cuando p <", round(p_critico, 4))
+```
+
+## Calcular $\alpha$ dado un criterio de rechazo
+
+**Idea:** $\alpha$ = probabilidad de rechazar $H_0$ **asumiendo que** $H_0$ es verdadera (usar $\mu_0$ o $\pi_0$).
+
+$$\alpha = P(\text{rechazar } H_0 \mid H_0 \text{ verdadera})$$
+
+Ejemplo con proporción ($H_a: <$, se rechaza cuando $p < 0.08$, $\pi_0 = 0.10$):
+
+$$\alpha = P\!\left(p < 0.08 \mid \pi = 0.10\right) = P\!\left(Z < \frac{0.08 - 0.10}{\sqrt{0.10 \times 0.90/180}}\right)$$
+
+```{r transversal-alfa, eval=FALSE}
+# Calcular α cuando se rechaza si p < 0.08, con π₀ = 0.10, n = 180
+PIo <- 0.10; n <- 180; p_rechazo <- 0.08
+
+Zo_rechazo <- (p_rechazo - PIo) / sqrt(PIo * (1 - PIo) / n)
+alfa_calc  <- pnorm(Zo_rechazo)    # Ha: <, por eso cola izquierda
+cat("α calculado =", round(alfa_calc, 4))
+```
+
+## Calcular $\beta$ (Error Tipo II)
+
+**Idea:** $\beta$ = probabilidad de **aceptar** $H_0$ cuando $H_0$ es falsa. Se usa el **valor verdadero** del parámetro (no el de $H_0$).
+
+$$\beta = P(\text{aceptar } H_0 \mid H_0 \text{ falsa})$$
+
+Pasos:
+
+1.  Identificar cuándo se **acepta** $H_0$ (complemento del criterio de rechazo).
+2.  Calcular esa probabilidad usando el $\pi_{\text{verdadero}}$ o $\mu_{\text{verdadero}}$.
+
+Ejemplo ($H_a: <$, se rechaza cuando $p < 0.08$, $\pi_{\text{verdadero}} = 0.09$):
+
+$$\beta = P\!\left(p \geq 0.08 \mid \pi = 0.09\right)$$
+
+```{r transversal-beta, eval=FALSE}
+# β cuando π_verdadero = 0.09, se acepta H0 cuando p >= 0.08
+PI_verdadero <- 0.09; n <- 180; p_rechazo <- 0.08
+
+Zo_beta <- (p_rechazo - PI_verdadero) / sqrt(PI_verdadero * (1 - PI_verdadero) / n)
+beta    <- pnorm(Zo_beta, lower.tail = FALSE)   # P(p >= 0.08)
+potencia <- 1 - beta
+
+cat("β =", round(beta, 4), "\n")
+cat("Potencia =", round(potencia, 4), "\n")
+```
+
+## P-valor — Resumen completo
+
+El P-valor permite decidir **directamente** sin calcular la región crítica.
+
+| Distribución | $H_a: >$ | $H_a: <$ | $H_a: \neq$ |
+|------------------|------------------|------------------|------------------|
+| **T-Student** | `pt(To, n-1, lower.tail=F)` | `pt(To, n-1)` | `2*pt(abs(To), n-1, lower.tail=F)` |
+| **Z Normal** | `pnorm(Zo, lower.tail=F)` | `pnorm(Zo)` | `2*pnorm(abs(Zo), lower.tail=F)` |
+
+> Si P-valor $< \alpha$ → **Rechazar** $H_0$ Si P-valor $> \alpha$ → **No rechazar** $H_0$
+
+------------------------------------------------------------------------
+
+# Guía Rápida de Selección de Caso
+
+```         
+¿El problema habla de...
+│
+├── UNA SOLA media (μ)?
+│     ├── ¿Te dan σ (poblacional)?  → CASO 2: Zo con Z normal
+│     └── ¿Te dan S (muestral)?    → CASO 1: To con T-Student
+│
+└── PROPORCIONES (%, porcentaje)?
+      ├── ¿UNA sola proporción?    → CASO 3: Zo con Z normal
+      └── ¿DOS proporciones?       → CASO 4: Zo con Z normal + P̄
+```
+
+------------------------------------------------------------------------
+
+# Problemas Ejemplo (Estilo Quiz 4)
+
+## Problema 1 — Identificar Error Tipo II (opción múltiple)
+
+> El Ministerio de Educación afirma que con su nueva metodología **el rendimiento promedio no va a disminuir**. Indique cuál es el Error Tipo II.
+
+**Planteamiento de hipótesis:**
+
+$$H_0: \mu \geq \mu_0 \quad \text{(no disminuye)}$$ $$H_a: \mu < \mu_0 \quad \text{(sí disminuye)}$$
+
+**Error Tipo II** = Aceptar $H_0$ cuando $H_0$ es falsa:
+
+> *"Afirmamos que el rendimiento no disminuye (aceptamos* $H_0$), cuando en realidad sí va a disminuir ($H_0$ es falsa)."
+
+✅ **Respuesta correcta: opción c)**
+
+------------------------------------------------------------------------
+
+## Problema 2 — P-valor con σ conocida
+
+> Harina "La Blanquita": bolsas de 2 kg. El administrador sospecha que **se está perdiendo producto** (bolsas pesan menos). $n=50$, peso total $= 105$ kg, $\sigma = 0.2$ kg. Con $\alpha = 0.05$.
+
+```{r prob2}
+n     <- 50
+total <- 105
+media <- total / n          # x̄ = 105/50 = 2.1
+sigma <- 0.2
+muo   <- 2
+alfa  <- 0.05
+
+# H0: μ >= 2   (no se pierde producto)
+# Ha: μ < 2    (sí se pierde producto) → cola izquierda
+# Como σ es conocida → usamos Z
+
+Zo   <- (media - muo) / (sigma / sqrt(n))
+pval <- pnorm(Zo)   # Ha: <
+
+cat("x̄ =", media, "\n")
+cat("Z0 =", round(Zo, 4), "\n")
+cat("P-valor =", round(pval, 4), "\n")
+cat("¿P-valor < alfa?", pval < alfa, "\n")
+cat("→ No se rechaza H0: no hay evidencias de pérdida de producto.\n")
+```
+
+✅ **Respuesta correcta: opción b)** — P-valor = 0.9998; no hay evidencias de que estén perdiendo producto.
+
+------------------------------------------------------------------------
+
+## Problema 3 — Valores de $\bar{x}$ para "no estafar" (bilateral)
+
+> "La Blanquita" vende harina de trigo en bolsas de 2 kg. Indecopi denuncia estafa. $n=49$, $S^2 = 0.04\ kg^2$. ¿Para qué valores de $\bar{x}$ se concluye que **no se estafa**? Use $\alpha = 0.05$.
+
+```{r prob3}
+n    <- 49
+S2   <- 0.04
+S    <- sqrt(S2)     # S = 0.2
+muo  <- 2
+alfa <- 0.05
+gl   <- n - 1        # grados de libertad = 48
+
+# H0: μ = 2    (no se estafa)
+# Ha: μ ≠ 2    (se estafa) → bilateral
+# σ desconocida, se tiene S → T-Student
+
+# "No estafa" → Aceptar H0 → T0 en región NO sombreada:
+# -VCd < T0 < VCd
+VCd <- qt(1 - alfa/2, gl)
+VCi <- -VCd
+
+cat("Valor crítico ±", round(VCd, 4), "\n")
+
+# Despejar x̄:
+# -VCd < (x̄ - 2)/(S/√n) < VCd
+ee       <- S / sqrt(n)
+lim_inf  <- muo + VCi * ee
+lim_sup  <- muo + VCd * ee
+
+cat("No se estafa cuando:", round(lim_inf, 4), "< x̄ <", round(lim_sup, 4), "\n")
+```
+
+------------------------------------------------------------------------
+
+## Problema 4 — Diferencia de proporciones
+
+> "La Blanquita" tiene dos productos A y B. Se encuestaron clientes:
+>
+> | Marca | Les agrada | No les agrada | Total |
+> |-------|------------|---------------|-------|
+> | A     | 32         | 18            | 50    |
+> | B     | 58         | 22            | 80    |
+>
+> El gerente afirma que ambas marcas tienen **igual porcentaje de preferencia**. Con $\alpha = 0.05$, ¿puede afirmarse eso?
+
+```{r prob4}
+n1 <- 50; x1 <- 32   # Marca A
+n2 <- 80; x2 <- 58   # Marca B
+alfa <- 0.05
+
+# H0: πA = πB   (igual preferencia)
+# Ha: πA ≠ πB   (diferente preferencia) → bilateral
+
+p1   <- x1 / n1
+p2   <- x2 / n2
+Pbar <- (x1 + x2) / (n1 + n2)
+Zo   <- (p1 - p2) / sqrt(Pbar * (1 - Pbar) * (1/n1 + 1/n2))
+VCd  <- qnorm(1 - alfa/2)
+
+cat("p1 (A) =", round(p1, 4), "\n")
+cat("p2 (B) =", round(p2, 4), "\n")
+cat("P̄ =", round(Pbar, 4), "\n")
+cat("Z0 =", round(Zo, 4), "\n")
+cat("VC = ±", round(VCd, 4), "\n")
+cat("¿|Z0| > VCd?", abs(Zo) > VCd, "\n")
+
+# P-valor
+pval <- 2 * pnorm(abs(Zo), lower.tail = FALSE)
+cat("P-valor =", round(pval, 4), "\n")
+cat("→ No se rechaza H0: hay evidencias de igual preferencia entre A y B.\n")
+```
+
+------------------------------------------------------------------------
+
+# Tabla Resumen Final
+
+|   | **Caso 1** | **Caso 2** | **Caso 3** | **Caso 4** |
+|---------------|---------------|---------------|---------------|---------------|
+| **Parámetro** | $\mu$ | $\mu$ | $\pi$ | $\pi_1 - \pi_2$ |
+| **Dato clave** | $S$ (muestral) | $\sigma$ (poblacional) | $x/n$ | $x_1/n_1$, $x_2/n_2$ |
+| **Estadístico** | $T_0$ | $Z_0$ | $Z_0$ | $Z_0$ |
+| **Distribución** | T-Student $(n-1)$ gl | Normal estándar | Normal estándar | Normal estándar |
+| **VC derecha** | `qt(1-α, n-1)` | `qnorm(1-α)` | `qnorm(1-α)` | `qnorm(1-α)` |
+| **VC izquierda** | `qt(α, n-1)` | `qnorm(α)` | `qnorm(α)` | `qnorm(α)` |
+| **VC bilateral** | `±qt(1-α/2, n-1)` | `±qnorm(1-α/2)` | `±qnorm(1-α/2)` | `±qnorm(1-α/2)` |
+| **Función R directa** | `t.test(...)` | Manual | Manual | Manual |

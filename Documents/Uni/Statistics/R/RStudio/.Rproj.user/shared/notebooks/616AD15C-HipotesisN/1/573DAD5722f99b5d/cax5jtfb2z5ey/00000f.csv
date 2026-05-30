@@ -1,0 +1,7 @@
+"0","alfa<-0.10"
+"0","VC<-qt(1-alfa,n-1)   # Cuando Ha: >"
+"0","print(paste(""el valor crítico es"", VC))"
+"1","[1]"
+"1"," ""el valor crítico es 1.29713429993094"""
+"1","
+"

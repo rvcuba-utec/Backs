@@ -1,0 +1,206 @@
+---
+title: "Practica_EP"
+format: html
+editor: visual
+---
+
+# Examen Parcial Practica
+
+```{r}
+library(readr)
+library(plyr)
+library(dplyr)
+library(tidyr)
+library(tidyverse)
+```
+
+```{r}
+DF<-read_csv("Ventadeautos-3.csv")
+DF
+```
+
+Hay 961 observaciones y 11 variables
+
+*Cargue el archivo anterior a R y luego elimine todas las filas que contienen NA, llamando DFL a esta Data Limpia.*
+
+```{r}
+DFL<-drop_na(DF)
+#Se elimino todas las filas que tuvieron NAs
+#Data limpia
+
+```
+
+Pregunta 1
+
+
+```{r}
+pnorm(0.9, mean = 1, sd = 1/(6*sqrt(2)), lower.tail = TRUE)
+
+```
+Pregunta 2 
+
+Supongamos que se toma una muestra de tamaño 64.
+
+```{r}
+n<-64
+sd<-sd(DFL$`Km recorridos`,na.rm=TRUE)
+sd
+mean<-mean(DFL$`Km recorridos`,na.rm=TRUE)
+mean
+
+qnorm(0.75, mean, sd/sqrt(n))
+```
+Pregunta 3
+
+```{r}
+# Muestra = todos los vehículos pagados en Soles (S/.)
+muestra <- filter(DFL, Moneda == "S/.")
+
+# Grupo 1: Avanza → proporción de solteros
+avanza  <- filter(muestra, Modelo == "AVANZA")
+n1 <- nrow(avanza)                                    # n1 = 21
+x1 <- sum(avanza$`Estado Civil` == "Soltero")         # x1 = 12
+p1 <- x1 / n1                                         # p1 = 0.5714
+
+# Grupo 2: Hilux → proporción de solteros  
+hilux   <- filter(muestra, Modelo == "HILUX")
+n2 <- nrow(hilux)                                     # n2 = 17
+x2 <- sum(hilux$`Estado Civil` == "Soltero")          # x2 = 14
+p2 <- x2 / n2                                         # p2 = 0.8235
+
+# IC 94% para π1 - π2
+alpha  <- 0.06
+z_crit <- qnorm(1 - alpha/2, 0, 1)                   # = 1.8808
+error  <- z_crit * sqrt(p1*(1-p1)/n1 + p2*(1-p2)/n2) # = 0.2674
+
+LI <- (p1 - p2) - error    # = -0.5195  →  -51.9%
+LS <- (p1 - p2) + error    # = +0.0153  →  +1.5%
+
+cat("IC 94%:", LI*100, "% < π1-π2 <", LS*100, "%\n")
+# IC 94%: -51.9% < π1-π2 < 1.5%
+```
+
+La pregunta es: ¿π1 − π2 > 2%? 
+IC 94% contiene al 0 debido a que - ✓ → π1 podría igual a π2
+El límite superior es 1.5% - 1.5% < 2% → no alcanza para afirmar que supera el 2%
+
+Pregunta 4
+
+1.
+
+```{r}
+# IC original dado:
+LI_orig <- 0.097343
+LS_orig <- 0.307717
+
+# p̂ = punto central del intervalo
+p_hat <- (LI_orig + LS_orig) / 2      # = 0.20253
+p_hat
+
+# E original = mitad del ancho
+E_orig <- (LS_orig - LI_orig) / 2     # = 0.105187
+E_orig
+
+# n = clientes en soles (de DFL con drop_na)
+soles <- filter(DFL, Moneda == "S/.")
+n <- nrow(soles)                        # n = 79
+```
+
+2.
+
+```{r}
+error_estandar <- sqrt(p_hat * (1 - p_hat) / n)   # = 0.04521
+error_estandar
+
+Z_orig <- E_orig / error_estandar                  # = 2.326
+Z_orig
+round(pnorm(2.326,0,1),2)
+#qnorm(0.99) = 2.326 → α/2 = 0.01 → α = 0.02 #(IC era del 98%)
+```
+
+3. 
+
+```{r}
+alpha_nuevo <- 2 * 0.02                           # = 0.04
+Z_nuevo <- qnorm(1 - alpha_nuevo/2, 0, 1)         # = qnorm(0.98) = 2.054
+```
+
+
+
+4.
+
+```{r}
+E_nuevo <- Z_nuevo * error_estandar    # = 0.0929
+
+# Verificación con la respuesta dada:
+LI_nuevo <- p_hat - E_nuevo            # = 0.20253 - 0.0929 = 0.1097 ✓
+LS_nuevo <- p_hat + E_nuevo            # = 0.20253 + 0.0929 = 0.2954 ✓
+LI_nuevo
+LS_nuevo
+E_nuevo
+```
+
+Pregunta 5
+
+1.
+```{r}
+# Muestra: soles + Año Modelo > 2020
+muestra <- filter(DFL, Moneda == "S/.", `Año Modelo` > 2020)
+
+# Grupos
+solteros <- filter(muestra, `Estado Civil` == "Soltero")$Precio
+casados  <- filter(muestra, `Estado Civil` == "Casado")$Precio
+
+# n1=31, n2=16
+```
+
+
+2.
+
+```{r}
+xbar1 <- mean(solteros)    # = 112627.40
+xbar2 <- mean(casados)     # = 96899.46
+S1sq  <- var(solteros)     # = 2114885031
+S2sq  <- var(casados)      # = 1495291387
+n1    <- length(solteros)  # = 31
+n1
+n2    <- length(casados)   # = 16
+n2
+alpha <- 0.06              # 94% confianza
+
+# Como varianzas iguales → Sp (desviación agrupada)
+Sp <- sqrt(((n1-1)*S1sq + (n2-1)*S2sq) / (n1+n2-2))
+# Sp = 43684.71
+
+# T crítico con df = n1+n2-2 = 45
+t_crit <- qt(1 - alpha/2, df = n1+n2-2)   # = 1.9294
+
+# Margen de error
+error <- t_crit * Sp * sqrt(1/n1 + 1/n2)  # = 25945.48
+
+# IC 94% para μ1 - μ2
+LI <- (xbar1 - xbar2) - error   # = -10217.54
+LS <- (xbar1 - xbar2) + error   # =  41673.42
+
+cat("IC 94%:", LI, "< μ1-μ2 <", LS)
+```
+3.
+
+```{r}
+t.test(solteros, casados,
+       paired    = FALSE,
+       var.equal = TRUE,      # porque el IC de varianzas contiene al 1
+       conf.level = 0.94)
+```
+
+
+
+
+
+
+
+
+
+
+
+

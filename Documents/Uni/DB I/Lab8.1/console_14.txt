@@ -1,0 +1,270 @@
+--CREATE SCHEMA lab7;
+--SET search_path TO lab7;
+
+--Cuentas(id, email, nombre, fechaCreacion, contraseña)
+--Usuario(idCuenta, isPremium)
+--Artistas(idCuenta, biografia, topGlobal, cantFollowers)
+--Playlist(playlistID, idCreador, isPublic, nroDescargas)
+--Álbumes(albumID, nombre)
+--Crea_Album(albumID, artistaID)
+--Canciones(cancionID, albumID, artistaID, duracion, nombre, genero)
+--Follows(artistaID, usuarioID)
+--Historial(usuarioID, cancionID, fechaEscucha)
+--Likes(usuarioID, cancionID)
+--Guarda(usuarioID, playlistID)
+--Canciones_Playlist(cancionID, playlistID)
+
+-- P2
+CREATE TABLE Cuentas (
+    id VARCHAR(50),
+    nombre VARCHAR(100),
+    contraseña VARCHAR(100),
+    email VARCHAR(100),
+    fechaCreacion DATE
+);
+
+CREATE TABLE Usuario (
+    idCuenta VARCHAR(50),
+    isPremium BOOLEAN
+);
+
+CREATE TABLE Artistas (
+    idCuenta VARCHAR(50),
+    biografia VARCHAR(500),
+    topGlobal INT,
+    cantFollowers INT
+);
+
+CREATE TABLE Albumes (
+    albumID INT,
+    nombre VARCHAR(100)
+);
+
+CREATE TABLE Crea_Album (
+    albumID INT,
+    artistaID VARCHAR(50)
+);
+
+CREATE TABLE Canciones (
+    cancionID INT,
+    duracion INT,
+    nombre VARCHAR(100),
+    genero VARCHAR(50),
+    albumID INT,
+    artistaID VARCHAR(50)
+);
+
+CREATE TABLE Playlist (
+    playlistID INT,
+    isPublic BOOLEAN,
+    nroDescargas INT,
+    idCreador VARCHAR(50)
+);
+
+CREATE TABLE Follows (
+    artistaID VARCHAR(50),
+    usuarioID VARCHAR(50)
+);
+
+CREATE TABLE Likes (
+    usuarioID VARCHAR(50),
+    cancionID INT
+);
+
+CREATE TABLE Historial (
+    usuarioID VARCHAR(50),
+    cancionID INT,
+    fechaEscucha TIMESTAMP
+);
+
+CREATE TABLE Guarda (
+    usuarioID VARCHAR(50),
+    playlistID INT
+);
+
+CREATE TABLE Canciones_Playlist (
+    cancionID INT,
+    playlistID INT
+);
+
+-- P3
+
+ALTER TABLE Cuentas ADD PRIMARY KEY (id);
+ALTER TABLE Usuario ADD PRIMARY KEY (idCuenta);
+ALTER TABLE Artistas ADD PRIMARY KEY (idCuenta);
+ALTER TABLE Albumes ADD PRIMARY KEY (albumID);
+ALTER TABLE Crea_Album ADD PRIMARY KEY (albumID, artistaID);
+ALTER TABLE Canciones ADD PRIMARY KEY (cancionID);
+ALTER TABLE Playlist ADD PRIMARY KEY (playlistID);
+ALTER TABLE Follows ADD PRIMARY KEY (artistaID, usuarioID);
+ALTER TABLE Likes ADD PRIMARY KEY (usuarioID, cancionID);
+ALTER TABLE Historial ADD PRIMARY KEY (usuarioID, cancionID, fechaEscucha);
+ALTER TABLE Guarda ADD PRIMARY KEY (usuarioID, playlistID);
+ALTER TABLE Canciones_Playlist ADD PRIMARY KEY (cancionID, playlistID);
+
+
+
+ALTER TABLE Usuario ADD FOREIGN KEY (idCuenta) REFERENCES Cuentas(id);
+ALTER TABLE Artistas ADD FOREIGN KEY (idCuenta) REFERENCES Cuentas(id);
+
+ALTER TABLE Crea_Album ADD FOREIGN KEY (albumID) REFERENCES Albumes(albumID);
+ALTER TABLE Crea_Album ADD FOREIGN KEY (artistaID) REFERENCES Artistas(idCuenta);
+
+ALTER TABLE Canciones ADD FOREIGN KEY (albumID) REFERENCES Albumes(albumID);
+ALTER TABLE Canciones ADD FOREIGN KEY (artistaID) REFERENCES Artistas(idCuenta);
+
+ALTER TABLE Playlist ADD FOREIGN KEY (idCreador) REFERENCES Usuario(idCuenta);
+
+ALTER TABLE Follows ADD FOREIGN KEY (artistaID) REFERENCES Artistas(idCuenta);
+ALTER TABLE Follows ADD FOREIGN KEY (usuarioID) REFERENCES Usuario(idCuenta);
+
+ALTER TABLE Likes ADD FOREIGN KEY (usuarioID) REFERENCES Usuario(idCuenta);
+ALTER TABLE Likes ADD FOREIGN KEY (cancionID) REFERENCES Canciones(cancionID);
+
+ALTER TABLE Historial ADD FOREIGN KEY (usuarioID) REFERENCES Usuario(idCuenta);
+ALTER TABLE Historial ADD FOREIGN KEY (cancionID) REFERENCES Canciones(cancionID);
+
+ALTER TABLE Guarda ADD FOREIGN KEY (usuarioID) REFERENCES Usuario(idCuenta);
+ALTER TABLE Guarda ADD FOREIGN KEY (playlistID) REFERENCES Playlist(playlistID);
+
+ALTER TABLE Canciones_Playlist ADD FOREIGN KEY (cancionID) REFERENCES Canciones(cancionID);
+ALTER TABLE Canciones_Playlist ADD FOREIGN KEY (playlistID) REFERENCES Playlist(playlistID);
+
+-- P4
+-- 4.1. Ninguna tabla debe permitir valores nulos (NOT NULL para todas las columnas)
+
+ALTER TABLE Cuentas ALTER COLUMN nombre SET NOT NULL;
+ALTER TABLE Cuentas ALTER COLUMN email SET NOT NULL;
+ALTER TABLE Cuentas ALTER COLUMN contraseña SET NOT NULL;
+ALTER TABLE Cuentas ALTER COLUMN fechaCreacion SET NOT NULL;
+
+ALTER TABLE Usuario ALTER COLUMN isPremium SET NOT NULL;
+
+ALTER TABLE Artistas ALTER COLUMN biografia SET NOT NULL;
+ALTER TABLE Artistas ALTER COLUMN topGlobal SET NOT NULL;
+ALTER TABLE Artistas ALTER COLUMN cantFollowers SET NOT NULL;
+
+ALTER TABLE Albumes ALTER COLUMN nombre SET NOT NULL;
+
+ALTER TABLE Crea_Album ALTER COLUMN albumID SET NOT NULL;
+ALTER TABLE Crea_Album ALTER COLUMN artistaID SET NOT NULL;
+
+ALTER TABLE Canciones ALTER COLUMN duracion SET NOT NULL;
+ALTER TABLE Canciones ALTER COLUMN nombre SET NOT NULL;
+ALTER TABLE Canciones ALTER COLUMN genero SET NOT NULL;
+ALTER TABLE Canciones ALTER COLUMN albumID SET NOT NULL;
+ALTER TABLE Canciones ALTER COLUMN artistaID SET NOT NULL;
+
+ALTER TABLE Playlist ALTER COLUMN isPublic SET NOT NULL;
+ALTER TABLE Playlist ALTER COLUMN nroDescargas SET NOT NULL;
+ALTER TABLE Playlist ALTER COLUMN idCreador SET NOT NULL;
+
+ALTER TABLE Follows ALTER COLUMN artistaID SET NOT NULL;
+ALTER TABLE Follows ALTER COLUMN usuarioID SET NOT NULL;
+
+ALTER TABLE Likes ALTER COLUMN usuarioID SET NOT NULL;
+ALTER TABLE Likes ALTER COLUMN cancionID SET NOT NULL;
+
+ALTER TABLE Historial ALTER COLUMN usuarioID SET NOT NULL;
+ALTER TABLE Historial ALTER COLUMN cancionID SET NOT NULL;
+ALTER TABLE Historial ALTER COLUMN fechaEscucha SET NOT NULL;
+
+ALTER TABLE Guarda ALTER COLUMN usuarioID SET NOT NULL;
+ALTER TABLE Guarda ALTER COLUMN playlistID SET NOT NULL;
+
+ALTER TABLE Canciones_Playlist ALTER COLUMN cancionID SET NOT NULL;
+ALTER TABLE Canciones_Playlist ALTER COLUMN playlistID SET NOT NULL;
+
+-- 4.2
+ALTER TABLE Cuentas ADD UNIQUE (email);
+ALTER TABLE Artistas ADD UNIQUE (topGlobal);
+
+-- 4.3
+ALTER TABLE Artistas ADD CHECK (cantFollowers >= 0);
+ALTER TABLE Playlist ADD CHECK (nroDescargas >= 0);
+
+-- 4.4
+ALTER TABLE Artistas ADD CHECK (topGlobal > 0);
+
+-- 4.5
+ALTER TABLE Cuentas ADD CHECK (fechaCreacion < CURRENT_DATE);
+ALTER TABLE Historial ADD CHECK (fechaEscucha < CURRENT_TIMESTAMP);
+
+-- 4.6 ya deberíá ser nulo por el tipo
+
+-- 4.7
+ALTER TABLE Canciones ADD CHECK (duracion > 30 AND duracion <= 613);
+
+-- 4.8
+ALTER TABLE Cuentas ADD CHECK (LENGTH(id) = 10 AND id LIKE 'E%L');
+
+-- 4.9
+CREATE SEQUENCE seq_playlist START WITH 1000 INCREMENT BY 5;
+ALTER TABLE Playlist ALTER COLUMN playlistID SET DEFAULT nextval('seq_playlist');
+
+-- 4.10
+ALTER TABLE Canciones ADD CHECK (genero IN ('Pop', 'Rock', 'Rap', 'Indie', 'Rock en español'));
+
+-- 4.11
+ALTER TABLE Cuentas ADD CHECK (nombre = UPPER(nombre));
+
+-- 4.12
+ALTER TABLE Artistas ADD CHECK (LENGTH(biografia) BETWEEN 10 AND 300);
+
+-- 4.13
+ALTER TABLE Usuario ALTER COLUMN isPremium SET DEFAULT FALSE;
+ALTER TABLE Playlist ALTER COLUMN isPublic SET DEFAULT TRUE;
+ALTER TABLE Playlist ALTER COLUMN nroDescargas SET DEFAULT 0;
+ALTER TABLE Cuentas ALTER COLUMN fechaCreacion SET DEFAULT CURRENT_DATE;
+ALTER TABLE Artistas ALTER COLUMN topGlobal SET DEFAULT 0;
+ALTER TABLE Artistas ALTER COLUMN cantFollowers SET DEFAULT 0;
+
+-- P5
+INSERT INTO Cuentas (id, nombre, email, contraseña, fechaCreacion)
+VALUES
+  ('E12345678L', 'ARTISTA1', 'artista1@mail.com', 'pass1', '2024-01-01'),
+  ('E87654321L', 'ARTISTA2', 'artista2@mail.com', 'pass2', '2023-06-15'),
+  ('E11111111L', 'USUARIO1', 'user1@mail.com', 'pass3', '2024-03-10');
+
+INSERT INTO Usuario (idCuenta, isPremium) VALUES ('E11111111L', TRUE);
+
+INSERT INTO Artistas (idCuenta, biografia, topGlobal, cantFollowers)
+VALUES
+  ('E12345678L', 'Artista de prueba uno.', 1, 100),
+  ('E87654321L', 'Segundo artista de prueba.', 2, 200);
+
+INSERT INTO Albumes (albumID, nombre) VALUES (1, 'Album colaborativo');
+
+INSERT INTO Crea_Album (albumID, artistaID) VALUES (1, 'E12345678L');
+INSERT INTO Crea_Album (albumID, artistaID) VALUES (1, 'E87654321L');
+
+INSERT INTO Canciones (cancionID, duracion, nombre, genero, albumID, artistaID)
+VALUES
+  (101, 200, 'Canción 1', 'Pop', 1, 'E12345678L'),
+  (102, 180, 'Canción 2', 'Rock', 1, 'E87654321L'),
+  (103, 240, 'Canción 3', 'Indie', 1, 'E12345678L'),
+  (104, 300, 'Canción 4', 'Rap', 1, 'E87654321L');
+
+INSERT INTO Playlist (playlistID, isPublic, nroDescargas, idCreador)
+VALUES (1000, TRUE, 5, 'E11111111L');
+
+INSERT INTO Canciones_Playlist (cancionID, playlistID) VALUES (101, 1000);
+INSERT INTO Canciones_Playlist (cancionID, playlistID) VALUES (102, 1000);
+
+-- P6
+ALTER TABLE Cuentas ADD genero CHAR(1) DEFAULT 'N';
+ALTER TABLE Cuentas ALTER COLUMN genero SET NOT NULL;
+
+-- P7
+CREATE USER usr1 WITH PASSWORD 'pass1';
+GRANT ALL PRIVILEGES ON Canciones TO usr1;
+GRANT ALL PRIVILEGES ON Playlist TO usr1;
+
+CREATE USER usr2 WITH PASSWORD 'pass2';
+GRANT SELECT ON Usuario TO usr2;
+GRANT SELECT ON Artistas TO usr2;
+
+CREATE USER usr3 WITH PASSWORD 'pass3';
+
+CREATE USER usr4 WITH PASSWORD 'pass4';
+GRANT DELETE ON Canciones TO usr4;

@@ -1,0 +1,504 @@
+---
+title: "P1 - Entrega Parcial del Proyecto"
+ subtitle: "Análisis estadístico de cuentas por cobrar - Grupo Gremcor"
+ author:
+   - "Renzo Vladimir Cuba Zarí"
+   - "Denilson Jermai Cuadros Villegas"
+   - "Enrique Eusebio Torres Chafloque"
+ date: "Mayo 2026"
+ format:
+   html:
+     toc: true
+     toc-depth: 3
+     toc-location: left
+     theme: flatly
+     code-fold: true
+     code-tools: true
+     page-layout: full
+ editor: visual
+---
+
+# Proyecto de Estadística II:
+
+## 1. Carga de las librerias y los datos:
+
+```{r setup}
+#| warning: false
+#| message: false
+
+#install.packages("kableExtra")
+library(knitr)
+library(kableExtra)
+library(readr)
+library(plyr)
+library(dplyr)
+library(tidyr)
+library(tidyverse)
+library(ggplot2)
+library(stringr)
+library(mice)
+library(plotrix)
+```
+
+```{r}
+# Carga de la base de datos (población completa)
+df <- read_csv("MatrizCuentas.csv")
+```
+
+## 2. Descripción del Proyecto
+
+#### 2.1 Variables
+
+```{r Variables}
+#| warning: false
+#| message: false
+
+
+variables_letras <- data.frame(
+  `N°` = 1:15,
+  
+  `Nombre de la variable` = c(
+    "Cod_Cliente",
+    "Cliente",
+    "N_Documento",
+    "Tipo_Cliente",
+    "Fecha_emision",
+    "Fecha_Vencimiento",
+    "Ano_vencimiento",
+    "Ejercicio",
+    "Fecha_creacion",
+    "Moneda",
+    "Importe",
+    "Saldo",
+    "Estado",
+    "Situacion",
+    "Dias_vencido"
+  ),
+  
+  `Tipo de variable` = c(
+    "Cualitativa",
+    "Cualitativa",
+    "Cualitativa",
+    "Cualitativa",
+    "Fecha",
+    "Fecha",
+    "Discreta",
+    "Discreta",
+    "Fecha",
+    "Cualitativa",
+    "Continua",
+    "Continua",
+    "Categórica",
+    "Categórica",
+    "Continua"
+  ),
+  
+  `Descripción` = c(
+    "Código único que identifica al cliente dentro del sistema de la empresa",
+    "Nombre completo del cliente o empresa que adquirió el camión",
+    "Número identificador único de la letra o documento de cobro",
+    "Clasifica el perfil del cliente (C de cliente regular o V perteneciente al mismo grupo empresarial)",
+    "Día, mes y año en que se emitió oficialmente la letra",
+    "Fecha límite pactada para el pago de la letra",
+    "Año extraído de la fecha de vencimiento",
+    "Año contable al que pertenece la deuda",
+    "Fecha en la que el documento fue registrado en el sistema",
+    "Divisa en la que se emitió la letra",
+    "Monto total original por el cual se emitió la letra",
+    "Monto que falta pagar",
+    "Condición actual de la letra (por vencer, vencida, cancelada)",
+    "Ubicación física o condición legal (cartera, protestada, judicial)",
+    "Cantidad de días de atraso desde la fecha de vencimiento"
+  )
+)
+
+kable(variables_letras, 
+      caption = "Variables identificadas en la base de datos de letras",
+      align = c("c", "l", "c", "l")) %>%
+  
+  kable_styling(
+    bootstrap_options = c("striped", "hover", "condensed", "responsive"),
+    full_width = TRUE,
+    font_size = 12
+  ) %>%
+  
+  row_spec(0, bold = TRUE, color = "white", background = "#C0392B") %>%
+  
+  column_spec(1, width = "0.8cm", bold = TRUE) %>%
+  column_spec(2, width = "3.5cm") %>%
+  column_spec(3, width = "2.8cm") %>%
+  column_spec(4, width = "7cm")
+```
+
+#### 2.2 Tema del proyecto
+
+Análisis estadístico y simulación de la gestión de cuentas por cobrar en el sector automotriz. - Grupo Gremcor
+
+#### 2.3 Relevancia del tema
+
+La gestión eficiente de las cuentas por cobrar es un factor crítico para la sostenibilidad financiera de las empresas del sector automotriz, especialmente aquellas que operan bajo modelos de venta financiada. En el caso del mercado de camiones usados, donde las operaciones suelen implicar montos elevados y plazos extendidos de pago mediante documentos como letras de cambio, el control del riesgo crediticio y el nivel de morosidad resultan determinantes para la liquidez y continuidad del negocio.
+
+En el contexto peruano, las pequeñas y medianas empresas del sector transporte y comercialización de vehículos pesados enfrentan desafíos particulares en la administración de su cartera vencida, situación que se agrava ante la falta de herramientas analíticas que permitan anticipar el comportamiento de los deudores. Frente a ello, la aplicación de métodos estadísticos como la regresión lineal y la simulación de Monte Carlo ofrece una alternativa viable para modelar escenarios de cobranza, estimar el riesgo de impago y optimizar las decisiones financieras de la empresa.
+
+Este proyecto resulta relevante tanto a nivel académico, al aplicar técnicas de estadística y probabilidades en un caso empresarial real, como a nivel práctico, al generar información útil para la toma de decisiones en el área de cobranzas del Grupo Gremcor.
+
+#### 2.4 Objetivos
+
+**Objetivo general:**
+
+Aplicar técnicas de estadística para analizar el comportamiento de la cartera de cuentas por cobrar del Grupo Gremcor, con el fin de estimar parámetros poblacionales y evaluar el riesgo de morosidad.
+
+**Objetivos específicos:**
+
+-   Calcular el tamaño de muestra adecuado para variables cuantitativas (saldo promedio) y cualitativas (proporción de letras vencidas).
+-   Demostrar el comportamiento de las distribuciones muestrales usando la base de datos como población de referencia.
+-   Construir intervalos de confianza al 94% para estimar el saldo promedio adeudado y la tasa de morosidad de la cartera.
+
+#### 2.5 Disponibilidad y proveniencia de los datos
+
+Los datos provienen de los registros del sistema de cobranzas de una empresa de venta de camiones del Grupo Gremcor. Estos datos fueron proporcionados por el área de Ingeniería de Sistemas de dicha organización, contando con su autorización para su uso en este proyecto. Además, contamos con disponibilidad inmediata y total de los datos debido a nuestrGremcoro contacto interno con el área de Ingeniería de Sistemas del grupo de empresas Gremcor.
+
+#### 2.6 Herramientas modernas usadas en la industria
+
+-   En el entorno empresarial moderno, la gestión de carteras financieras se apoya en sistemas ERP de alto rendimiento (como SAP o Microsoft Dynamics) y herramientas de Business Intelligence (como Power BI) para el monitoreo de indicadores de morosidad.
+-   Para abordar el problema propuesto en este proyecto, utilizaremos el software RStudio, integrando los conceptos fundamentales del Syllabus de estadística. Aplicaremos estadística descriptiva para caracterizar los patrones de incumplimiento mediante medidas de tendencia central y dispersión
+-   Utilizaremos el cálculo de probabilidades para cuantificar el riesgo crediticio según el segmento de cliente (C o V); y emplearemos modelos de regresión para establecer la relación funcional entre los días de vencimiento y el saldo adecuado.
+-   Este flujo de trabajo nos permitirá transformar registros transaccionales en conocimiento estratégico, sustituyendo la intuición por una toma de decisiones basada rigurosamente en evidencia de datos.
+
+#### 2.7 Contexto
+
+Esta base de datos contiene el registro completo de las cuentas por cobrar de una empresa de venta de camiones usados. El modelo de negocio funciona de la siguiente manera: cuando un cliente compra un camión y no puede cancelar el monto total al contado, se emiten documentos de pago llamados "letras". Estas letras actúan como un préstamo financiado que el cliente va pagando en cuotas mensuales.
+
+El archivo detalla el inventario de todas las letras emitidas, a qué cliente pertenecen, los montos adeudados, y el estado o nivel de atraso de cada documento.
+
+#### 2.8 Factibilidad
+
+Se cuenta con una base de datos existente , accesible y pública. Esta base de datos se obtuvo de la empresa Gremcor en Marzo de 2026. La base contiene más de 1000 observaciones. Las variables están clasificadas en distintos tipos:
+
+Categóricas: Cod_cliente, Cliente, N_documento, Tipo_Cliente, Moneda, Estado y Situacion.
+
+Cuantitativas: Ano_vencimiento y Ejercicio. Fecha: Fecha_creacion, Fecha_Vencimiento y Fecha_emision.
+
+Gracias a estas características, se puede realizar un análisis completo y cumplir con los requerimientos metodológicos del curso. También se adjunta el csv llamado "MatrizCuentas.csv".
+
+## 3. Análisis Descriptivo
+
+A continuación presenta un pequeño análisis descriptivo de algunos de nuestros datos
+
+```{r descriptivo}
+#| warning: false
+#| message: false
+
+# Dimensiones de la base
+cat("Número de registros (letras):", nrow(df), "\n")
+cat("Número de variables:", ncol(df), "\n\n")
+
+df %>%
+  summarise(
+    `N letras` = n(),
+    `Importe promedio (US$)` = round(mean(Importe, na.rm = TRUE), 2),
+    `Saldo promedio (US$)`   = round(mean(Saldo, na.rm = TRUE), 2),
+    `Días vencido promedio`  = round(mean(`Dias Vencido`, na.rm = TRUE), 2),
+    `Días vencido máximo`    = max(`Dias Vencido`, na.rm = TRUE)
+  ) %>%
+  kable(caption = "Resumen descriptivo de variables cuantitativas") %>%
+  kable_styling(bootstrap_options = c("striped", "hover", "condensed"),
+                full_width = TRUE) %>%
+  row_spec(0, bold = TRUE, color = "white", background = "#C0392B")
+
+```
+
+Se observa que en promedio la cantidad del prestamo del documento de cobro es de 5695 y que los clientes no esperan tantos días después de su fecha limite para pagar lo que les falta, pero si hay una pequeña desviación o mejor dicho clientes que se distancian de estos dias promedio debido a que se observa al menos un caso donde el día de vencimiento máximo es el día 1429 después del documento emitido (Casi 4 años).
+
+```{r estado_letras}
+#| warning: false
+#| message: false
+
+# Distribución por estado de la letra
+df %>%
+  count(Estado) %>%
+  mutate(Porcentaje = round(n / sum(n) * 100, 2)) %>%
+  rename(`Estado` = Estado, `Frecuencia` = n, `Porcentaje (%)` = Porcentaje) %>%
+  kable(caption = "Distribución de letras por estado") %>%
+  kable_styling(bootstrap_options = c("striped", "hover"),
+                full_width = FALSE) %>%
+  row_spec(0, bold = TRUE, color = "white", background = "#C0392B")
+```
+
+```{r grafico_estado}
+#| warning: false
+#| message: false
+
+ggplot(df, aes(x = Estado, fill = Estado)) +
+  geom_bar() +
+  scale_fill_manual(values = c("Cancelado" = "#27AE60",
+                               "Por Vencer" = "#F39C12",
+                               "Vencida"    = "#C0392B")) +
+  labs(title = "Distribución de letras por estado de pago",
+       x = "Estado", y = "Cantidad de letras") +
+  theme_minimal() +
+  theme(legend.position = "none")
+```
+
+De acuerdo a los datos hay una mayor cantidad de clientes que cumplen con sus deudas, cancelan las letras emitidas y esta cantidad de leras canceladas es de un 77% ubicandose en el 3er cuartil de nuestros datos de estado.
+
+```{r saldo_por_situacion}
+#| warning: false
+#| message: false
+
+# Saldo promedio por situación (solo letras con saldo > 0)
+df %>%
+  filter(Saldo > 0) %>%
+  group_by(Situacion) %>%
+  summarise(
+    `N letras` = n(),
+    `Saldo promedio (US$)` = round(mean(Saldo, na.rm = TRUE), 2),
+    `Saldo total (US$)`    = round(sum(Saldo, na.rm = TRUE), 2)
+  ) %>%
+  arrange(desc(`Saldo total (US$)`)) %>%
+  kable(caption = "Saldo pendiente por tipo de situación") %>%
+  kable_styling(bootstrap_options = c("striped", "hover"),
+                full_width = TRUE) %>%
+  row_spec(0, bold = TRUE, color = "white", background = "#C0392B")
+```
+
+Se busca las letras que no han sido canceladas y esto se divide en la situación de cartera con 1589 letras y de descuento con 207 letras donde sus saldos promedios son 5391 y 4652 respectivamente, se llega a la conclusión que los clientes usualmente piden la letra cuando estan en una situación de cartera.
+
+## 4. Preparación de datos
+
+Parte 1: *Confianza utilizada en todo el proyecto: 94% → α = 0.06 → Z = 1.8808*
+
+```{r}
+#Hallando el z critico
+confianza<-(0.94)
+alpha<- (1-confianza)
+qnorm(1-alpha/2,0,1)
+```
+
+## 5. Distribuciones Muestrales
+
+Parte 2: Para esta sección, la base de datos `MatrizCuentas.csv` (7,808 letras) es tratada como la **población completa** de estudio. Se plantean tres casos de estudio que demuestran el comportamiento de distintas distribuciones muestrales.
+
+Para calcular el n:
+
+$n = \left[ \left( \frac{Z \cdot \sigma}{E} \right)^2 \right]$
+
+### 5.1 Caso de estudio 1: Varianza muestral del importe de letras emitidas
+
+La base de datos del Grupo Gremcor registra el importe de **7,808 letras de cambio** emitidas desde 2018. Dado que se trabaja con toda la base como población, se calcula la varianza poblacional directamente:
+
+```{r}
+sd_poblacional <- function(x) {
+  x <- na.omit(x)
+  sqrt(sum((x - mean(x))^2) / length(x))
+}
+
+sd_importe<- sd_poblacional(df$Importe)
+
+ceiling((1.8808 * 9077.73 / 700)^2)   # 595 
+ceiling((1.8808 * 9077.73 / 750)^2)   # 519  
+ceiling((1.8808 * 9077.73 / 800)^2)   # 456  
+ceiling((1.8808 * 9077.73 / 850)^2)   # 404  
+n_importe<-ceiling((1.8808 * 9077.73 / 880)^2)   # 377  
+n_importe
+#Se escoje un n=377
+
+```
+
+$$\qquad (\sigma = 9{,}077.73 \text{ US\$})$$
+
+**Supuesto:** Se asume que los importes de las letras siguen una distribución aproximadamente normal en la población, condición necesaria para aplicar la distribución chi-cuadrado a la varianza muestral.
+
+**Planteamiento:** El área financiera de Gremcor desea establecer un umbral de variabilidad en los montos de las letras. Si la varianza de los importes en una muestra supera cierto valor, se activa una revisión de la política de crédito.
+
+Considerando una muestra de $n = 377$ letras, ¿cuál es la varianza muestral máxima $M$ tal que el **80% de todas las posibles muestras** presenten una varianza menor o igual a $M$?
+
+$$P(S^2 \leq M) = 0.80 \quad \Longrightarrow \quad M = \text{ ?}$$
+
+```{r}
+
+# Parámetros poblacionales ( población)
+cat("Desviación estándar: ", round(sd_importe,  2), "US$\n\n")
+
+# Datos del problema
+gl <- n_importe - 1          # grados de libertad
+
+# Paso 1: cuantil chi-cuadrado al 80%
+chi_80 <- qchisq(0.80, df = gl)
+
+cat("qchisq ( 0.80,",gl,") =", round(chi_80, 4), "\n\n")
+
+# Paso 2: despejar M
+M <- chi_80 * sd_importe*sd_importe / gl
+cat("Varianza muestral máxima M =", round(M, 2), "US$²\n\n")
+cat("Equivalente en desviación: ", round(sqrt(M), 2), "US$\n")
+```
+
+#### Interpretación
+
+El cuantil $\chi^2_{0.80,\ 376} = 398.86$ indica el valor crítico que separa el 80% inferior de la distribución chi-cuadrado con 376 grados de libertad.
+
+Despejando:
+
+$$M = \frac{398.86 \times 82{,}405{,}134.75}{376} = 87{,}415{,}293.73 \text{ US\$}^2$$
+
+**Conclusión:** Con una muestra de 377 letras, se encontró que la varianza muestral máxima es de **US\$ 87,415,293.73** (lo que equivale a una desviación estándar de **US\$ 9,349.61**).
+
+Esto significa que si el área de cobranzas de Gremcor tomara al azar una muestra de 377 letras de su cartera, hay un **80% de probabilidad** de que la variación entre los montos de esas letras no supere los US\$ 9,349.61 de desviación estándar. Solo en el 20% de los casos la dispersión de los importes sería mayor a ese valor.
+
+En términos prácticos: 8 de cada 10 muestras que se extraigan de esta cartera tendrán montos suficientemente similares entre sí. Si una muestra supera ese umbral, indica que los importes están muy dispersos y sería recomendable revisar las condiciones bajo las que se emitieron esas letras.
+
+### 5.2 Caso de estudio 2:
+
+**Planteamiento:** El área de Riesgos de Gremcor monitorea trimestralmente la proporción de letras que llegan a protesto notarial, ya que cada letra protestada implica costos legales adicionales y una alta probabilidad de incobrabilidad. Si la proporción de letras protestadas en una muestra supera cierto umbral, se activa una revisión de la política de otorgamiento de crédito.
+
+Considerando una muestra de tamaño $n$ letras, ¿cuál es la proporción muestral máxima $M$ tal que el **90% de todas las posibles muestras** presenten una proporción de letras protestadas menor o igual a $M$?
+
+$$P(\hat{p} \leq M) = 0.90 \quad \Longrightarrow \quad M = \text{ ?}$$
+
+```{r}
+# Proporción poblacional de letras Protestadas
+p_protestada <- mean(df$Situacion == "Protestada")
+N <- nrow(df)
+cat("N =", N, "letras\n")
+cat("Proporción poblacional p =", round(p_protestada, 4),
+    "(", round(p_protestada*100, 2), "%)\n")
+
+# Cálculo del tamaño de muestra para distintos márgenes de error
+ceiling((1.8808^2 * p_protestada * (1 - p_protestada)) / 0.019^2)   # E = 1.9%
+ceiling((1.8808^2 * p_protestada * (1 - p_protestada)) / 0.018^2)   # E = 1.8%
+ceiling((1.8808^2 * p_protestada * (1 - p_protestada)) / 0.017^2)   # E = 1.7%
+ceiling((1.8808^2 * p_protestada * (1 - p_protestada)) / 0.016^2)   # E = 1.6%
+n_protesto <- ceiling((1.8808^2 * p_protestada * (1 - p_protestada)) / 0.017^2)
+n_protesto
+# Se escoge un n con E = 0.017
+```
+
+```{r}
+# Parámetros poblacionales
+cat("Proporción poblacional p =", round(p_protestada, 4), "\n")
+cat("Tamaño muestral n =", n_protesto, "\n\n")
+
+# Error estándar de la proporción muestral
+ee_p <- sqrt(p_protestada * (1 - p_protestada) / n_protesto)
+cat("Error estándar (sigma_phat) =", round(ee_p, 6), "\n\n")
+
+# Verificación de condiciones
+cat("Verificación: n*p =", round(n_protesto * p_protestada, 2),
+    "  n*(1-p) =", round(n_protesto * (1 - p_protestada), 2),
+    "  -> deben ser >= 5\n\n")
+
+# Paso 1: cuantil Z al 90%
+z_90 <- qnorm(0.90)
+cat("qnorm(0.90) =", round(z_90, 4), "\n\n")
+
+# Paso 2: despejar M usando p_hat = p + Z * sigma_phat
+M <- p_protestada + z_90 * ee_p
+cat("Proporción muestral máxima M =", round(M, 4),
+    "(", round(M * 100, 2), "%)\n")
+```
+
+#### Interpretación
+
+El cuantil $Z_{0.90} = 1.2816$ indica el valor crítico que separa el 90% inferior de la distribución normal estándar.
+
+Despejando de la fórmula de la distribución muestral de la proporción:
+
+$$M = p + Z_{0.90} \cdot \sqrt{\dfrac{p(1-p)}{n}} = 0.0287 + 1.2816 \cdot \sqrt{\dfrac{0.0287 \cdot 0.9713}{342}} = 0.0403$$ **Conclusión:** Con una muestra de 342 letras, se encontró que la proporción muestral máxima es de **4.03%** de letras protestadas (equivalente a aproximadamente 14 letras protestadas dentro de la muestra).
+
+Esto significa que si el área de Riesgos de Gremcor tomara al azar una muestra de 342 letras de su cartera, hay un **90% de probabilidad** de que la proporción de letras protestadas observada en esa muestra no supere el 4.03%. Solo en el 10% de los casos la proporción muestral sería mayor a ese valor.
+
+En términos prácticos: 9 de cada 10 muestras que se extraigan de la cartera de Gremcor tendrán una proporción de letras protestadas por debajo de ese umbral. Si una muestra supera el 4.03%, indica un deterioro estadísticamente atípico de la cartera y sería recomendable revisar las condiciones bajo las que se otorgaron los créditos en ese período, así como reforzar las gestiones preventivas de cobranza antes de que las letras lleguen a protesto notarial.
+
+### 5.3 Caso de estudio 3: Media muestral del saldo pendiente de las letras\\
+
+**Planteamiento:** El departamento de Tesorería del Grupo Gremcor requiere monitorear el **saldo promedio** de las letras que aún no han sido canceladas completamente (`Saldo > 0`), con la finalidad de proyectar de manera óptima el flujo de caja. Si el saldo promedio de una muestra es inusualmente alto, implicaría un mayor requerimiento de capital de trabajo para cubrir la liquidez de la empresa.
+
+Asumiendo que el saldo de las letras activas tiene una media poblacional $\mu$ y una desviación estándar poblacional $\sigma$, y considerando una muestra aleatoria de tamaño $n$ letras con saldo, el área financiera desea conocer: ¿Cuál es la probabilidad de que el saldo promedio de la muestra **supere los US\$ 5,600**?
+
+$$
+P(\overline{X}>5600) = ?
+$$
+
+**Resolución**
+
+La media de todas las muestras posibles se distribuirá así:
+
+Por lo tanto, la media de todas las muestras posibles se distribuirá así:
+
+$$
+\bar{X} \sim N\left(\mu_{\bar{X}}, \sigma_{\bar{X}}\right)
+$$
+
+Donde los parámetros de esta nueva distribución de medias son:
+
+-   **Media de las medias muestrales (**$\mu_{\bar{X}}$): Es exactamente igual a la media poblacional ($\mu_{\bar{X}} = \mu$).
+
+-   **Error estándar de la media (**$\sigma_{\bar{X}}$): Mide la variabilidad que existe entre las medias de diferentes muestras. ($\sigma_{\bar{X}} = \frac{\sigma}{\sqrt{n}}$)
+
+-   **Tamaño de la muestra** ($n$): Antes de hacer el experimento, necesitamos saber cuántas letras auditar. Usando la fórmula del tamaño de muestra para estimar una media ($n = \left(\frac{Z_{1-\alpha/2} \cdot \sigma}{E} \right)^2$
+
+**Resolución**
+
+```{r}
+df_saldo <- df %>% filter(Saldo > 0)
+
+# Parámetros poblacionales
+mu_saldo <- mean(df_saldo$Saldo, na.rm = TRUE)
+sd_saldo <- sd_poblacional(df_saldo$Saldo) # Usando su función del Caso 1
+N_saldo  <- nrow(df_saldo)
+
+cat("Población con saldo (N) =", N_saldo, "letras\n")
+cat("Media poblacional (mu) =", round(mu_saldo, 2), "US$\n")
+cat("Desviación estándar poblacional (sigma) =", round(sd_saldo, 2), "US$")
+```
+
+Calculamos el tamaño de la muestra usando la fórmula, donde $Z = 1.8808$ (Confianza del 94%) y la desviación poblacional. Probando con
+
+$$
+n = \left( \frac{Z \cdot \sigma}{E} \right)^2
+$$
+
+```{r}
+cat("Para E = 400:", ceiling((1.8808 * sd_saldo / 400)^2), "letras\n")
+cat("Para E = 600:", ceiling((1.8808 * sd_saldo / 600)^2), "letras\n")
+cat("Para E = 700:", ceiling((1.8808 * sd_saldo / 700)^2), "letras\n")
+cat("Para E = 750:", ceiling((1.8808 * sd_saldo / 750)^2), "letras\n")
+```
+
+Se escoge un margen de error de $E = \text{US \$ } 750$ para obtener un tamaño de muestra viable y eficiente ($n = 299$). Con este valor, calculamos la probabilidad de la cola superior para responder al planteamiento:
+
+```{r}
+# Selección de parámetros finales
+E <- 750
+Z <- qnorm(1 - 0.06/2, mean = 0, sd = 1)
+n <- ceiling((Z * sd_saldo / E)^2)     # n = 299
+
+# P(X̄ > 5600)
+probabilidad <- pnorm(5600, mean = mu_saldo, sd = sd_saldo/sqrt(n), lower.tail = FALSE)
+
+cat("Tamaño de la muestra definitivo (n) =", n, "letras\n")
+cat("P(X̄ > 5600) =", round(probabilidad * 100, 2), "%\n")
+```
+
+#### Interpretación y Conclusión
+
+Al evaluar una muestra aleatoria de $n = 299$ letras con saldos pendientes dentro del portafolio del Grupo Gremcor, se determinó que existe una probabilidad del **23.05%** de que el saldo promedio por documento sea mayor a los US\$ 5,600.
+
+En el contexto financiero de la empresa, este porcentaje representa un nivel de riesgo de liquidez moderado-bajo. Significa que en aproximadamente 2 de cada 10 muestras de control trimestrales que realice Tesorería, los saldos promedio requerirán una mayor inmovilización de capital de trabajo. Tener esta métrica bajo control estadístico le permite a la gerencia de riesgos anticipar desfases de caja y evaluar si es necesario ajustar los plazos de financiamiento en la comercialización de los camiones usados.
+
+## 6. Intervalos de Confianza
+
+Para esta sección se selecciona una muestra aleatoria de tamaño /n/ obtenido en la Parte de preparación de parametros, y se construyen intervalos de confianza al 94% para estimar parámetros de la población.
+
+**Bibliografía:**
+
+-   Grupo Gremcor. (s.f.). *Inicio* \[Página de LinkedIn\]. LinkedIn. Recuperado el 10 de abril de 2026, de <https://pe.linkedin.com/company/grupo-gremcor>
+
+-   Grupo Gremcor. (s.f.). *Inicio* \[Página de Facebook\]. Facebook. Recuperado el 10 de abril de 2026, de <https://www.facebook.com/people/Grupo-Gremcor/61563646716913/>
+
+-   Multicamiones y Maquinarias SAC. (s.f.). Quiénes somos. Recuperado el 10 de abril de 2026, de <https://multicamionesymaquinarias.com/quienes-somos>
+
+-   Arana, J. M. (2017). La morosidad de las cuentas por cobrar y su influencia en la liquidez de la empresa corporación Green Valley S.A.C. – Trujillo 2017 \[Tesis de licenciatura, Universidad Privada del Norte\]. Repositorio UPN. <https://repositorio.upn.edu.pe/handle/11537/13515>
+
+-   Intriago-Cuavoy, et al. (2025). Gestión de cuentas por cobrar y su impacto en la liquidez de "Comercial Ureta" (2021–2023). Revista Científica Multidisciplinaria HEXACIENCIAS, 5(9). <https://soeici.org/index.php/hexaciencias/article/download/514/848/1469>

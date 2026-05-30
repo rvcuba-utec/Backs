@@ -1,0 +1,3 @@
+/home/renz/Documents/Uni/Programming I/T4/build/CMakeFiles/ordenar.dir
+/home/renz/Documents/Uni/Programming I/T4/build/CMakeFiles/edit_cache.dir
+/home/renz/Documents/Uni/Programming I/T4/build/CMakeFiles/rebuild_cache.dir

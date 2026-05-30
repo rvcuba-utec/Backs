@@ -1,0 +1,22 @@
+/* 1. Force everything Typst-related to 200% size */
+.mjx-container[class*="typstmate"],
+typstmate-svg,
+.typstmate-svg svg {
+    zoom: 1.2 !important;
+}
+
+/* 2. Fix the "floating" issue for inline math */
+/* This targets the container only when it is NOT a block-centered one */
+.mjx-container[class*="typstmate"]:not(.typstmate-style-block-center) {
+    display: inline-flex !important;
+    vertical-align: middle !important;
+    /* This moves it down; increase this number if it's still too high */
+    transform: translateY(0.1em); 
+}
+
+/* 3. Ensure block math stays centered and doesn't lean */
+.mjx-container.typstmate-style-block-center {
+    display: flex !important;
+    justify-content: center;
+    margin: 1.5em 0 !important;
+}

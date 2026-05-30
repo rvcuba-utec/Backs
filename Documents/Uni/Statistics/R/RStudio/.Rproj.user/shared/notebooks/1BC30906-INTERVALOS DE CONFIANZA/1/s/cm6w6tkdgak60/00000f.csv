@@ -1,0 +1,6 @@
+"0","asistaller<-read_csv(""Asistentestaller.csv"")"
+"1","[1m[33mError[39m:[22m
+[38;5;232m[33m![38;5;232m ]8;;file:///home/renz/Documents/Uni/Statistics/R/RStudio/Asistentestaller.csv[34mAsistentestaller.csv[38;5;232m]8;; does not exist in current working directory:
+  ]8;;file:///home/renz/Documents/Uni/Statistics/R/RStudio[34m/home/renz/Documents/Uni/Statistics/R/RStudio[38;5;232m]8;;.[39m
+[90mRun `]8;;x-r-run:rlang::last_trace()rlang::last_trace()]8;;` to see where the error occurred.[39m
+"

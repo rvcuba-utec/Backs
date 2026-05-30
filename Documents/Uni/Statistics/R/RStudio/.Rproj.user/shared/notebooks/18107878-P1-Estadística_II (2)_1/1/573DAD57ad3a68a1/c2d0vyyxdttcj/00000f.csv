@@ -1,0 +1,28 @@
+"0","cat(""Para E = 400:"", ceiling((1.8808 * sd_saldo / 400)^2), ""letras\n"")"
+"1","Para E = 400:"
+"1"," "
+"1","1049"
+"1"," "
+"1","letras
+"
+"0","cat(""Para E = 600:"", ceiling((1.8808 * sd_saldo / 600)^2), ""letras\n"")"
+"1","Para E = 600:"
+"1"," "
+"1","466"
+"1"," "
+"1","letras
+"
+"0","cat(""Para E = 700:"", ceiling((1.8808 * sd_saldo / 700)^2), ""letras\n"")"
+"1","Para E = 700:"
+"1"," "
+"1","343"
+"1"," "
+"1","letras
+"
+"0","cat(""Para E = 750:"", ceiling((1.8808 * sd_saldo / 750)^2), ""letras\n"")"
+"1","Para E = 750:"
+"1"," "
+"1","299"
+"1"," "
+"1","letras
+"

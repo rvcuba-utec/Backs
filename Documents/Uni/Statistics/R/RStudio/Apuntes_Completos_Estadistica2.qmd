@@ -1,0 +1,940 @@
+---
+clau---
+title: "📊 Apuntes COMPLETOS — Estadística y Probabilidades II"
+subtitle: "Distribuciones Muestrales · Intervalos de Confianza · Guía de Examen"
+author: "Todo lo que necesitas saber"
+date: today
+format:
+  html:
+    toc: true
+    toc-depth: 4
+    toc-location: left
+    number-sections: true
+    theme: cosmo
+    code-fold: false
+    highlight-style: github
+execute:
+  echo: true
+  eval: false
+---
+
+```{r setup, message=FALSE, warning=FALSE}
+library(readr)
+library(dplyr)
+library(tidyr)
+library(tidyverse)
+```
+
+------------------------------------------------------------------------
+
+# 🧱 PARTE 0 — FUNDAMENTOS
+
+## Parámetros vs. Estimadores
+
+| Parámetro (Población) | Estimador (Muestra) | Fórmula |
+|----|----|----|
+| $\mu$ → media | $\bar{X}$ → media muestral | $\bar{X} = \frac{1}{n}\sum x_i$ |
+| $\sigma^2$ → varianza | $S^2$ → varianza muestral | $S^2 = \frac{\sum x_i^2 - n\bar{X}^2}{n-1}$ |
+| $\sigma$ → desviación | $S$ → desviación muestral | $S = \sqrt{S^2}$ |
+| $\pi$ → proporción | $p$ → proporción muestral | $p = \frac{\#\text{éxitos}}{n}$ |
+
+------------------------------------------------------------------------
+
+## E(X) y V(X) de TODAS las distribuciones
+
+### Distribuciones Discretas
+
+| Distribución | Notación | $E(X)$ | $V(X)=\sigma^2$ |
+|----|----|----|----|
+| Bernoulli | $\text{Ber}(p)$ | $p$ | $p(1-p)$ |
+| Binomial | $B(n,p)$ | $np$ | $np(1-p)$ |
+| Poisson | $P(\lambda)$ | $\lambda$ | $\lambda$ |
+| Geométrica | $G(p)$ | $\frac{1}{p}$ | $\frac{1-p}{p^2}$ |
+| Binomial Negativa | $BN(r,p)$ | $\frac{r}{p}$ | $\frac{r(1-p)}{p^2}$ |
+| Hipergeométrica | $H(N,K,n)$ | $\frac{nK}{N}$ | $\frac{nK(N-K)(N-n)}{N^2(N-1)}$ |
+| Uniforme Discreta | $U\{a,...,b\}$ | $\frac{a+b}{2}$ | $\frac{(b-a+1)^2-1}{12}$ |
+
+### Distribuciones Continuas
+
+| Distribución | Notación | $E(X)$ | $V(X)=\sigma^2$ |
+|----|----|----|----|
+| Normal | $N(\mu,\sigma^2)$ | $\mu$ | $\sigma^2$ |
+| Uniforme | $U[a,b]$ | $\frac{a+b}{2}$ | $\frac{(b-a)^2}{12}$ |
+| Exponencial | $Exp(\lambda)$ | $\frac{1}{\lambda}$ | $\frac{1}{\lambda^2}$ |
+| **Gamma** | $\Gamma(\alpha,\beta)$ | $\frac{\alpha}{\beta}$ | $\frac{\alpha}{\beta^2}$ |
+| **Beta** | $Beta(\alpha,\beta)$ | $\frac{\alpha}{\alpha+\beta}$ | $\frac{\alpha\beta}{(\alpha+\beta)^2(\alpha+\beta+1)}$ |
+| Chi-cuadrado | $\chi^2(\nu)$ | $\nu$ | $2\nu$ |
+| T-Student | $t(\nu)$ | $0$ | $\frac{\nu}{\nu-2}$ |
+| F de Fisher | $F(\nu_1,\nu_2)$ | $\frac{\nu_2}{\nu_2-2}$ | — |
+
+------------------------------------------------------------------------
+
+## 🔑 Cómo identificar la distribución desde una función f(x)
+
+::: callout-important
+## Truco para funciones continuas — MUY IMPORTANTE EN EXÁMENES
+
+Cuando te dan $f(x)$ y tienes que encontrar $E(X)$ y $\sigma$, primero **identifica qué distribución es**.
+
+### Gamma: $f(x) = \frac{\beta^\alpha}{\Gamma(\alpha)} x^{\alpha-1} e^{-\beta x}$
+
+Si ves $f(x) = c \cdot x^{k} \cdot e^{-\beta x}$ → es **Gamma** con $\alpha = k+1$
+
+**Ejemplo del examen:** $f(x) = 4xe^{-ax}$
+
+-   Forma: $x^1 \cdot e^{-ax}$ → Gamma con $\alpha=2$
+-   Para que sea válida: $\int_0^\infty 4xe^{-ax}dx = \frac{4}{a^2} = 1 \Rightarrow a=2$
+-   Entonces: $\Gamma(\alpha=2, \beta=2)$
+-   $E(X) = \frac{2}{2} = 1$ y $V(X) = \frac{2}{4} = 0.5$
+
+### Exponencial: $f(x) = \lambda e^{-\lambda x}$
+
+$E(X) = \frac{1}{\lambda}$ y $V(X) = \frac{1}{\lambda^2}$
+
+### Uniforme: $f(x) = \frac{1}{b-a}$ en $[a,b]$
+
+$E(X) = \frac{a+b}{2}$ y $V(X) = \frac{(b-a)^2}{12}$
+:::
+
+------------------------------------------------------------------------
+
+# 📐 PARTE 1 — DISTRIBUCIONES MUESTRALES
+
+> **Analogía:** La distribución muestral te dice cómo se comporta un estimador ($\bar{X}$, $p$, $S^2$...) si tomáramos miles de muestras diferentes. Es el puente entre la muestra y la población.
+
+## CÓDIGO 1 — Media muestral $\bar{X}$
+
+### Teorema del Límite Central (TLC)
+
+Si $n \geq 30$ **o** la población es Normal → $\bar{X}$ siempre es Normal:
+
+$$\bar{X} \sim N\!\left(\mu,\ \frac{\sigma}{\sqrt{n}}\right)$$
+
+$$E(\bar{X}) = \mu \qquad \sigma_{\bar{X}} = \frac{\sigma}{\sqrt{n}} \text{ (error estándar)}$$
+
+::: callout-tip
+## ¿Uso Normal o T-Student?
+
+-   $\sigma$ conocida → **Normal** (siempre)
+-   $\sigma$ desconocida + $n \geq 30$ → **Normal** (TLC)\
+-   $\sigma$ desconocida + $n < 30$ → **T-Student** con $df = n-1$
+:::
+
+### Caso A — P(X̄ \< valor) o P(X̄ \> valor)
+
+```{r}
+# Ejemplo: f(x)=4xe^{-2x} → Gamma(2,2) → μ=1, σ=1/√2, n=36
+# P(X̄ ≤ 0.9) — "no exceda 0.9"
+mu    <- 1
+sigma <- 1/sqrt(2)
+n     <- 36
+
+pnorm(0.9, mean = mu, sd = sigma/sqrt(n), lower.tail = TRUE)
+# lower.tail=TRUE  → P(X̄ ≤ valor)
+# lower.tail=FALSE → P(X̄ > valor)
+```
+
+### Caso B — Hallar valor cuando te dan la probabilidad (qnorm INDIRECTO)
+
+```{r}
+# Ejemplo: U[20,100], n=40. ¿Nota mínima para estar en el cuarto superior?
+# "Cuarto superior" = top 25% = P(X̄ ≥ m) = 0.25
+
+mu    <- (20+100)/2          # = 60
+sigma <- sqrt((100-20)^2/12) # = 23.094
+
+# P(X̄ ≥ m) = 0.25  → lower.tail=FALSE
+m <- qnorm(0.25, mean=mu, sd=sigma/sqrt(40), lower.tail=FALSE)
+m  # = 62.46
+```
+
+::: callout-note
+## Palabras clave → qnorm o pnorm
+
+| Enunciado                       | Función           | lower.tail |
+|---------------------------------|-------------------|------------|
+| P(X̄ \< valor)                   | `pnorm`           | TRUE       |
+| P(X̄ \> valor)                   | `pnorm`           | FALSE      |
+| "no exceda"                     | `pnorm`           | TRUE       |
+| "cuarto superior" → P(X̄≥m)=0.25 | `qnorm(0.25,...)` | FALSE      |
+| "mínimo para top X%"            | `qnorm`           | FALSE      |
+| "máximo del Y% inferior"        | `qnorm`           | TRUE       |
+| "percentil 90" → P(X̄≤m)=0.90    | `qnorm(0.90,...)` | TRUE       |
+| "cuartil 3" → P(X̄≤m)=0.75       | `qnorm(0.75,...)` | TRUE       |
+:::
+
+### Caso C — Con T-Student (n \< 30, σ desconocida)
+
+```{r}
+# X̄ ~ T(n-1) estandarizado
+# P(X̄ ≤ valor) con T-Student
+
+mu <- 37.2083
+s  <- 9.1365     # desviación MUESTRAL
+n  <- 15         # muestra pequeña
+
+# P(X̄ ≥ 35)
+t_val <- (35 - mu) / (s/sqrt(n))   # estandarizar
+pt(t_val, df=n-1, lower.tail=FALSE) # usar pt() en vez de pnorm()
+```
+
+------------------------------------------------------------------------
+
+## CÓDIGO 2 — Varianza muestral $S^2$ (Chi-cuadrado)
+
+$$\frac{(n-1)S^2}{\sigma^2} \sim \chi^2(n-1)$$
+
+$$E(S^2) = \sigma^2 \qquad V(S^2) = \frac{2\sigma^4}{n-1}$$
+
+### Caso A — Máxima varianza con probabilidad p (qchisq INDIRECTO)
+
+```{r}
+# Q3: E(x)=15, E(x²)=250 → σ²=25, n=11
+# "Máxima varianza muestral con probabilidad 0.90"
+# P(S² ≤ M) = 0.90
+
+sigma2 <- 25
+n      <- 11
+
+# P((n-1)S²/σ² ≤ (n-1)M/σ²) = 0.90
+# P(χ²(10) ≤ (10)M/25) = 0.90
+chi_val <- qchisq(0.90, df = n-1)         # = 15.9872
+M <- chi_val * sigma2 / (n-1)             # despejamos M
+M  # = 39.968
+```
+
+::: callout-tip
+## Fórmula directa para varianza máxima/mínima
+
+$$M = \frac{\chi^2_{(p,\ n-1)} \cdot \sigma^2}{n-1}$$
+
+-   **Máxima** con prob. $p$ → `qchisq(p, df=n-1)`
+-   **Mínima** con prob. $p$ → `qchisq(1-p, df=n-1)`
+:::
+
+### Caso B — P(S² \< valor)
+
+```{r}
+# P(S² ≤ valor) con n y σ²
+sigma2 <- 25; n <- 11; valor <- 30
+
+chi_estand <- (n-1)*valor / sigma2         # estandarizar
+pchisq(chi_estand, df=n-1)                 # probabilidad
+```
+
+------------------------------------------------------------------------
+
+## CÓDIGO 3 — Proporción muestral $p$
+
+$$p \sim N\!\left(\pi,\ \sqrt{\frac{\pi(1-\pi)}{n}}\right)$$
+
+> Válido cuando $n\pi \geq 5$ y $n(1-\pi) \geq 5$
+
+### Caso A — P(p \> valor) desde CSV con NAs
+
+```{r}
+DF <- read_csv("FAMOSOS26.csv")
+
+# Ver NAs en la variable cualitativa
+table(DF$Género, useNA="always")
+# Resultado: F=5, M=18, NA=2
+
+# π se calcula sobre el TOTAL VÁLIDO (sin NAs)
+pi_val <- 5 / (5+18)    # = 5/23 — NO dividir entre 25 (total con NAs)
+n      <- 15             # tamaño de muestra
+
+# P(p > 0.25)
+pnorm(0.25,
+      mean       = pi_val,
+      sd         = sqrt(pi_val*(1-pi_val)/n),
+      lower.tail = FALSE)
+```
+
+::: callout-warning
+## ⚠️ REGLA CRÍTICA con NAs y proporciones
+
+```{r}
+# ❌ MAL — incluye los NA en el denominador
+pi_val <- 5 / nrow(DF)        # nrow incluye los NA
+
+# ✅ BIEN — solo datos válidos
+table(DF$Género, useNA="always")   # ver cuántos hay de cada uno
+pi_val <- 5 / (5+18)               # denominador = solo válidos
+```
+:::
+
+### Caso B — qnorm sobre proporción (percentil INDIRECTO)
+
+```{r}
+# "¿Cuál es la máxima proporción muestral para estar en el 20% inferior?"
+# P(p ≤ m) = 0.20
+
+pi_val <- 0.40; n <- 80
+qnorm(0.20, mean=pi_val, sd=sqrt(pi_val*(1-pi_val)/n), lower.tail=TRUE)
+```
+
+------------------------------------------------------------------------
+
+## CÓDIGO 4 — Diferencia de Medias $\bar{X}_1 - \bar{X}_2$
+
+### Sub-caso A: $\sigma_1, \sigma_2$ conocidas O $n_1, n_2 \geq 30$
+
+$$\bar{X}_1 - \bar{X}_2 \sim N\!\left(\mu_1-\mu_2,\ \sqrt{\frac{\sigma_1^2}{n_1}+\frac{\sigma_2^2}{n_2}}\right)$$
+
+```{r}
+# Del Q3: Nissan vs Toyota, n1=32, n2=40, S1=4500, S2=3200
+n1<-32; n2<-40; mu1<-25000; mu2<-26000; S1<-4500; S2<-3200
+
+media_dif <- mu1 - mu2                       # = -1000
+desv_dif  <- sqrt(S1^2/n1 + S2^2/n2)        # = 942.77
+
+# P(|X̄1-X̄2| ≤ 500) = P(-500 ≤ dif ≤ 500)
+pnorm(500,  mean=media_dif, sd=desv_dif) -
+pnorm(-500, mean=media_dif, sd=desv_dif)
+# = 0.24
+```
+
+### Sub-caso B: $\sigma_1 \neq \sigma_2$ desconocidas — T-Student con GL Welch
+
+$$GL = \frac{\left(\frac{S_1^2}{n_1}+\frac{S_2^2}{n_2}\right)^2}{\frac{(S_1^2/n_1)^2}{n_1-1}+\frac{(S_2^2/n_2)^2}{n_2-1}}$$
+
+```{r}
+# Calcular GL de Welch
+num_GL <- (S1^2/n1 + S2^2/n2)^2
+den_GL <- (S1^2/n1)^2/(n1-1) + (S2^2/n2)^2/(n2-1)
+GL     <- round(num_GL/den_GL, 0)            # redondear al entero
+
+# Estandarizar y usar pt()
+t_val <- (500 - media_dif) / desv_dif
+pt(t_val, df=GL) - pt((-500-media_dif)/desv_dif, df=GL)
+```
+
+### Sub-caso C: $\sigma_1 = \sigma_2$ desconocidas — T-Student con Sp
+
+```{r}
+# Desviación agrupada (pooled)
+Sp  <- sqrt(((n1-1)*S1^2 + (n2-1)*S2^2) / (n1+n2-2))
+df  <- n1 + n2 - 2
+
+# Estandarizar
+t_val <- ((xbar1-xbar2) - (mu1-mu2)) / (Sp*sqrt(1/n1+1/n2))
+pt(t_val, df=df)
+```
+
+------------------------------------------------------------------------
+
+## CÓDIGO 5 — Razón de Varianzas $S_1^2/S_2^2$
+
+$$\frac{S_1^2/\sigma_1^2}{S_2^2/\sigma_2^2} \sim F(n_1-1,\ n_2-1)$$
+
+Si $\sigma_1^2 = \sigma_2^2$ entonces $\frac{S_1^2}{S_2^2} \sim F(n_1-1,\ n_2-1)$
+
+```{r}
+# P(S1²/S2² ≤ valor)
+S1sq<-4500^2; S2sq<-3200^2; n1<-32; n2<-40
+
+razon <- S1sq/S2sq
+pf(razon, df1=n1-1, df2=n2-1)               # P(F ≤ razon)
+
+# Para hallar valor crítico:
+qf(0.95, df1=n1-1, df2=n2-1)
+```
+
+------------------------------------------------------------------------
+
+## CÓDIGO 6 — Diferencia de Proporciones $p_1 - p_2$
+
+$$p_1-p_2 \sim N\!\left(\pi_1-\pi_2,\ \sqrt{\frac{\pi_1(1-\pi_1)}{n_1}+\frac{\pi_2(1-\pi_2)}{n_2}}\right)$$
+
+### Formas INDIRECTAS en el examen
+
+::: callout-warning
+## ⚠️ Reescribir antes de calcular
+
+| Enunciado | Reescribir como |
+|----|----|
+| $P(p_1 > p_2 + 0.05)$ | $P(p_1 - p_2 > 0.05)$ |
+| $P(p_1 > 1.2 \cdot p_2)$ | $P(p_1 - 1.2p_2 > 0)$ — ojo, no es diferencia simple |
+| $P(\|p_1-p_2\| \leq 0.10)$ | $P(-0.10 \leq p_1-p_2 \leq 0.10)$ |
+:::
+
+```{r}
+pi1<-0.84; pi2<-0.70; n1<-64; n2<-64
+
+media_dif <- pi1 - pi2
+desv_dif  <- sqrt(pi1*(1-pi1)/n1 + pi2*(1-pi2)/n2)
+
+# P(p1-p2 > 0.10)
+pnorm(0.10, mean=media_dif, sd=desv_dif, lower.tail=FALSE)
+```
+
+------------------------------------------------------------------------
+
+# 🎯 PARTE 2 — INTERVALOS DE CONFIANZA
+
+> **Analogía:** El IC es una red de pesca. No sabemos dónde está el parámetro exacto, pero lanzamos la red con X% de probabilidad de atraparlo.
+
+## Relación fundamental
+
+$$\alpha + \gamma = 1 \qquad \text{donde} \qquad \gamma = \text{confianza},\ \alpha = \text{significación}$$
+
+## Tabla Z críticos más usados
+
+| Confianza $\gamma$ | $\alpha$ | $\alpha/2$ | $Z_{1-\alpha/2}$ | Código R       |
+|--------------------|----------|------------|------------------|----------------|
+| 90%                | 0.10     | 0.05       | 1.645            | `qnorm(0.95)`  |
+| 94%                | 0.06     | 0.03       | 1.881            | `qnorm(0.97)`  |
+| 95%                | 0.05     | 0.025      | 1.960            | `qnorm(0.975)` |
+| 96%                | 0.04     | 0.02       | 2.054            | `qnorm(0.98)`  |
+| 98%                | 0.02     | 0.01       | 2.326            | `qnorm(0.99)`  |
+| 99%                | 0.01     | 0.005      | 2.576            | `qnorm(0.995)` |
+
+```{r}
+# Siempre puedes calcularlo:
+alpha  <- 0.06   # 94% confianza
+z_crit <- qnorm(1 - alpha/2, 0, 1)   # = 1.881z
+
+# Para identificar α desde un Z conocido:
+# Si Z = 2.326 → ¿qué α es?
+pnorm(2.326, 0, 1)   # = 0.99 = 1-α/2 → α/2=0.01 → α=0.02
+```
+
+------------------------------------------------------------------------
+
+## IC MEDIA — Caso 1: $\sigma$ conocida (Normal)
+
+$$\boxed{\bar{X} - Z_{1-\alpha/2}\frac{\sigma}{\sqrt{n}} < \mu < \bar{X} + Z_{1-\alpha/2}\frac{\sigma}{\sqrt{n}}}$$
+
+$$E_{max} = Z_{1-\alpha/2}\cdot\frac{\sigma}{\sqrt{n}} \qquad n = \left(\frac{Z_{1-\alpha/2}}{E_{max}}\right)^2\!\cdot\sigma^2$$
+
+```{r}
+# Manual con CSV — con manejo de NAs
+DF    <- read_csv("FAMOSOS26.csv")
+DF    <- drop_na(DF)   # eliminar NAs (si el problema lo pide)
+
+xbar  <- mean(DF$Edad, na.rm=TRUE)        # media muestral
+n     <- sum(!is.na(DF$Edad))             # n REAL (sin NAs)
+sigma <- 8                                 # dato del problema
+alpha <- 0.06                              # 94% confianza
+
+z_crit <- qnorm(1-alpha/2, 0, 1)          # = 1.881
+E      <- z_crit * sigma / sqrt(n)
+
+LI <- xbar - E
+LS <- xbar + E
+cat("IC (94%):", LI, "< μ <", LS, "\n")
+```
+
+::: callout-warning
+## ⚠️ n con NAs — Regla que SIEMPRE aplica
+
+```{r}
+n <- nrow(DF)                   # ❌ incluye filas con NA
+n <- sum(!is.na(DF$Edad))       # ✅ solo datos válidos
+
+# Para subgrupos:
+grupo <- filter(DF, Actividad == "Canto")
+n     <- sum(!is.na(grupo$Edad))       # n del subgrupo sin NAs
+xbar  <- mean(grupo$Edad, na.rm=TRUE)
+S     <- sd(grupo$Edad,   na.rm=TRUE)
+```
+:::
+
+------------------------------------------------------------------------
+
+## IC MEDIA — Caso 2: $\sigma$ desconocida (T-Student)
+
+$$\boxed{\bar{X} - t_{(1-\alpha/2,\ n-1)}\frac{S}{\sqrt{n}} < \mu < \bar{X} + t_{(1-\alpha/2,\ n-1)}\frac{S}{\sqrt{n}}}$$
+
+```{r}
+xbar  <- mean(DF$Edad, na.rm=TRUE)
+S     <- sd(DF$Edad,   na.rm=TRUE)
+n     <- sum(!is.na(DF$Edad))
+alpha <- 0.06
+
+t_crit <- qt(1-alpha/2, df=n-1)    # T crítico con n-1 grados de libertad
+E      <- t_crit * S / sqrt(n)
+
+LI <- xbar - E
+LS <- xbar + E
+cat("IC T-Student (94%):", LI, "< μ <", LS, "\n")
+```
+
+------------------------------------------------------------------------
+
+## IC DIFERENCIA DE MEDIAS
+
+### Paso 1 — IC de la Razón de Varianzas (SIEMPRE primero)
+
+Para saber si usar `var.equal=TRUE` o `FALSE`:
+
+$$\boxed{\frac{S_1^2}{S_2^2}\cdot F\!\left(\frac{\alpha}{2},n_2-1,n_1-1\right) < \frac{\sigma_1^2}{\sigma_2^2} < \frac{S_1^2}{S_2^2}\cdot F\!\left(1-\frac{\alpha}{2},n_2-1,n_1-1\right)}$$
+
+::: callout-important
+## ¡OJO con el orden de los df en qf!
+
+-   `df1 = n2-1` (denominador primero)
+-   `df2 = n1-1` (numerador segundo)
+:::
+
+```{r}
+# Ejemplo: solteros vs casados, soles, Año>2020
+muestra   <- filter(DFL, Moneda=="S/.", `Año Modelo`>2020)
+solteros  <- filter(muestra, `Estado Civil`=="Soltero")$Precio
+casados   <- filter(muestra, `Estado Civil`=="Casado")$Precio
+
+S1sq <- var(solteros); n1 <- length(solteros)   # S1²=2114885031, n1=31
+S2sq <- var(casados);  n2 <- length(casados)    # S2²=1495291387, n2=16
+alpha <- 0.06
+
+F_lo <- qf(alpha/2,   df1=n2-1, df2=n1-1)      # = 0.3942
+F_up <- qf(1-alpha/2, df1=n2-1, df2=n1-1)      # = 2.2300
+
+razon <- S1sq/S2sq                               # = 1.4144
+LI_F  <- razon * F_lo                           # = 0.558
+LS_F  <- razon * F_up                           # = 3.154
+
+cat("IC σ1²/σ2²: (", LI_F, ",", LS_F, ")\n")
+
+# Interpretación:
+if(LI_F < 1 & 1 < LS_F) cat("→ IC contiene 1 → σ1²=σ2² → var.equal=TRUE\n")
+if(LS_F < 1)             cat("→ σ1² < σ2²\n")
+if(LI_F > 1)             cat("→ σ1² > σ2²\n")
+```
+
+### Paso 2A — IC Diferencia de Medias (varianzas IGUALES — Sp)
+
+$$\boxed{(\bar{X}_1-\bar{X}_2) \pm t_{(1-\alpha/2,\ n_1+n_2-2)} \cdot S_p\sqrt{\frac{1}{n_1}+\frac{1}{n_2}}}$$
+
+```{r}
+xbar1 <- mean(solteros); xbar2 <- mean(casados)
+
+# Desviación agrupada (pooled)
+Sp     <- sqrt(((n1-1)*S1sq + (n2-1)*S2sq) / (n1+n2-2))
+df     <- n1 + n2 - 2                           # = 45
+t_crit <- qt(1-alpha/2, df=df)                  # = 1.9294
+E      <- t_crit * Sp * sqrt(1/n1 + 1/n2)
+
+LI_t <- (xbar1-xbar2) - E                       # = -10217
+LS_t <- (xbar1-xbar2) + E                       # =  41673
+
+cat("IC dif medias (var=):", LI_t, "< μ1-μ2 <", LS_t, "\n")
+if(LI_t < 0 & 0 < LS_t) cat("→ IC contiene 0 → μ1=μ2\n")
+```
+
+### Paso 2B — IC Diferencia de Medias (varianzas DIFERENTES — Welch)
+
+$$\boxed{(\bar{X}_1-\bar{X}_2) \pm t_{(1-\alpha/2,\ GL)} \cdot \sqrt{\frac{S_1^2}{n_1}+\frac{S_2^2}{n_2}}}$$
+
+```{r}
+# GL de Welch
+num_GL <- (S1sq/n1 + S2sq/n2)^2
+den_GL <- (S1sq/n1)^2/(n1-1) + (S2sq/n2)^2/(n2-1)
+GL     <- round(num_GL/den_GL, 0)
+
+t_crit <- qt(1-alpha/2, df=GL)
+E      <- t_crit * sqrt(S1sq/n1 + S2sq/n2)
+
+LI_t <- (xbar1-xbar2) - E
+LS_t <- (xbar1-xbar2) + E
+cat("IC dif medias (var≠):", LI_t, "< μ1-μ2 <", LS_t, "\n")
+```
+
+### Interpretación del IC de diferencia de medias
+
+| Resultado del IC | Conclusión |
+|----|----|
+| $(-) < \mu_1-\mu_2 < (+)$ → contiene 0 | $\mu_1 = \mu_2$ (no hay diferencia) |
+| $(+) < \mu_1-\mu_2 < (+)$ → ambos positivos | $\mu_1 > \mu_2$ |
+| $(-) < \mu_1-\mu_2 < (-)$ → ambos negativos | $\mu_1 < \mu_2$ |
+
+------------------------------------------------------------------------
+
+## IC PROPORCIÓN — 1 proporción
+
+$$\boxed{p - Z_{1-\alpha/2}\sqrt{\frac{p(1-p)}{n}} < \pi < p + Z_{1-\alpha/2}\sqrt{\frac{p(1-p)}{n}}}$$
+
+$$E_{max} = Z_{1-\alpha/2}\sqrt{\frac{p(1-p)}{n}} \qquad n = \left(\frac{Z_{1-\alpha/2}}{E_{max}}\right)^2\!p(1-p)$$
+
+```{r}
+# Ejemplo: Toyota Mitsui, n=80, 32 Corollas, 90% confianza
+p_hat <- 32/80          # = 0.40
+n     <- 80
+alpha <- 0.10
+
+z_crit <- qnorm(1-alpha/2, 0, 1)    # = 1.645
+E      <- z_crit * sqrt(p_hat*(1-p_hat)/n)
+
+LI <- p_hat - E
+LS <- p_hat + E
+cat("IC (90%):", LI*100, "% < π <", LS*100, "%\n")
+```
+
+### Desde CSV — contando bien con tabla
+
+```{r}
+DF <- read_csv("FAMOSOS26.csv")
+DF <- drop_na(DF)
+
+table(DF$Género, useNA="always")     # F=5, M=18, NA=2
+
+# p̂ = éxitos / total VÁLIDO (sin NAs)
+p_hat <- 5 / (5+18)                  # = 5/23
+n     <- 5 + 18                      # = 23 (NO usar nrow)
+
+alpha  <- 0.05
+z_crit <- qnorm(1-alpha/2, 0, 1)
+E      <- z_crit * sqrt(p_hat*(1-p_hat)/n)
+
+cat("IC:", p_hat-E, "< π <", p_hat+E, "\n")
+```
+
+------------------------------------------------------------------------
+
+## IC DIFERENCIA DE PROPORCIONES
+
+$$\boxed{(p_1-p_2) \pm Z_{1-\alpha/2}\sqrt{\frac{p_1(1-p_1)}{n_1}+\frac{p_2(1-p_2)}{n_2}}}$$
+
+### Interpretación
+
+| IC $A < \pi_1-\pi_2 < B$        | Conclusión                          |
+|---------------------------------|-------------------------------------|
+| $A>0$ y $B>0$ → ambos positivos | $\pi_1 > \pi_2$                     |
+| $A<0$ y $B<0$ → ambos negativos | $\pi_1 < \pi_2$                     |
+| $A<0$ y $B>0$ → contiene el 0   | $\pi_1 = \pi_2$ (no hay diferencia) |
+
+```{r}
+# Ejemplo: Avanza (p1) vs Hilux (p2), solteros, soles, 94% confianza
+muestra <- filter(DFL, Moneda=="S/.")
+avanza  <- filter(muestra, Modelo=="AVANZA")
+hilux   <- filter(muestra, Modelo=="HILUX")
+
+p1 <- sum(avanza$`Estado Civil`=="Soltero") / nrow(avanza)  # = 0.5714
+p2 <- sum(hilux$`Estado Civil`=="Soltero")  / nrow(hilux)   # = 0.8235
+n1 <- nrow(avanza)   # = 21
+n2 <- nrow(hilux)    # = 17
+
+alpha  <- 0.06
+z_crit <- qnorm(1-alpha/2, 0, 1)           # = 1.881
+E      <- z_crit * sqrt(p1*(1-p1)/n1 + p2*(1-p2)/n2)
+
+LI <- (p1-p2) - E    # = -0.5195  →  -51.9%
+LS <- (p1-p2) + E    # = +0.0153  →   +1.5%
+
+cat("IC (94%):", LI*100, "% < π1-π2 <", LS*100, "%\n")
+
+# Pregunta: ¿π1-π2 > 2%?  → LS=1.5% < 2% → NO se puede afirmar
+if(LI < 0 & LS > 0) cat("→ IC contiene 0 → π1=π2\n")
+if(LS < 0.02)       cat("→ No se puede afirmar que π1-π2 > 2%\n")
+```
+
+------------------------------------------------------------------------
+
+## IC VARIANZA — 1 varianza (Chi-cuadrado)
+
+$$\boxed{\frac{(n-1)S^2}{\chi^2_{(1-\alpha/2,\ n-1)}} < \sigma^2 < \frac{(n-1)S^2}{\chi^2_{(\alpha/2,\ n-1)}}}$$
+
+::: callout-important
+## OJO con los denominadores
+
+-   Denominador **izquierdo (LI)** → $\chi^2$ **grande** = `qchisq(1-α/2, n-1)`\
+-   Denominador **derecho (LS)** → $\chi^2$ **pequeño** = `qchisq(α/2, n-1)`
+:::
+
+```{r}
+S2    <- 25; n <- 11; alpha <- 0.05
+
+chi_up <- qchisq(1-alpha/2, df=n-1)    # chi grande → va abajo del LI
+chi_lo <- qchisq(alpha/2,   df=n-1)    # chi pequeño → va abajo del LS
+
+LI <- (n-1)*S2 / chi_up
+LS <- (n-1)*S2 / chi_lo
+
+cat("IC σ²:", LI, "< σ² <", LS, "\n")
+cat("IC σ: ", sqrt(LI), "< σ  <", sqrt(LS), "\n")
+```
+
+------------------------------------------------------------------------
+
+## IC RAZÓN DE VARIANZAS — 2 varianzas (Distribución F)
+
+$$\boxed{\frac{S_1^2}{S_2^2}\cdot F\!\left(\frac{\alpha}{2},n_2-1,n_1-1\right) < \frac{\sigma_1^2}{\sigma_2^2} < \frac{S_1^2}{S_2^2}\cdot F\!\left(1-\frac{\alpha}{2},n_2-1,n_1-1\right)}$$
+
+### Interpretación
+
+| IC para $\sigma_1^2/\sigma_2^2$ | Conclusión |
+|----|----|
+| Ambos $> 1$ | $\sigma_1^2 > \sigma_2^2$ |
+| Ambos $< 1$ | $\sigma_1^2 < \sigma_2^2$ |
+| Contiene al 1 | $\sigma_1^2 = \sigma_2^2$ → usar `var.equal=TRUE` en t.test |
+
+```{r}
+S1sq<-var(solteros); n1<-length(solteros)
+S2sq<-var(casados);  n2<-length(casados)
+alpha <- 0.06
+
+F_lo <- qf(alpha/2,   df1=n2-1, df2=n1-1)
+F_up <- qf(1-alpha/2, df1=n2-1, df2=n1-1)
+
+LI_F <- (S1sq/S2sq) * F_lo
+LS_F <- (S1sq/S2sq) * F_up
+
+cat("IC σ1²/σ2²: (", LI_F, ",", LS_F, ")\n")
+
+# Decisión para t.test:
+var_equal <- LI_F < 1 & 1 < LS_F
+cat("var.equal =", var_equal, "\n")
+
+t.test(solteros, casados, conf.level = 0.94, var.equal = TRUE)
+```
+
+------------------------------------------------------------------------
+
+## 🔁 FLUJO COMPLETO — Diferencia de medias desde cero
+
+```{r}
+# PASO 1: Preparar datos
+DFL     <- read_csv("Ventadeautos-3.csv")
+DFL     <- drop_na(DFL)
+
+muestra  <- filter(DFL, Moneda=="S/.", `Año Modelo`>2020)
+grupo1   <- filter(muestra, `Estado Civil`=="Soltero")$Precio
+grupo2   <- filter(muestra, `Estado Civil`=="Casado")$Precio
+
+n1<-length(grupo1); n2<-length(grupo2)
+S1sq<-var(grupo1); S2sq<-var(grupo2)
+xbar1<-mean(grupo1); xbar2<-mean(grupo2)
+alpha <- 0.06
+
+# PASO 2: IC de varianzas → ¿son iguales?
+F_lo  <- qf(alpha/2,   df1=n2-1, df2=n1-1)
+F_up  <- qf(1-alpha/2, df1=n2-1, df2=n1-1)
+LI_F  <- (S1sq/S2sq)*F_lo
+LS_F  <- (S1sq/S2sq)*F_up
+var_eq <- (LI_F < 1 & 1 < LS_F)
+
+# PASO 3: IC diferencia de medias según resultado
+if(var_eq) {
+  Sp     <- sqrt(((n1-1)*S1sq+(n2-1)*S2sq)/(n1+n2-2))
+  t_crit <- qt(1-alpha/2, df=n1+n2-2)
+  E      <- t_crit * Sp * sqrt(1/n1+1/n2)
+} else {
+  GL     <- round((S1sq/n1+S2sq/n2)^2 /
+            ((S1sq/n1)^2/(n1-1)+(S2sq/n2)^2/(n2-1)), 0)
+  t_crit <- qt(1-alpha/2, df=GL)
+  E      <- t_crit * sqrt(S1sq/n1+S2sq/n2)
+}
+LI_t <- (xbar1-xbar2) - E
+LS_t <- (xbar1-xbar2) + E
+cat("IC dif medias (94%):", LI_t, "< μ1-μ2 <", LS_t, "\n")
+if(LI_t<0 & 0<LS_t) cat("→ No hay diferencia significativa\n")
+```
+
+------------------------------------------------------------------------
+
+## 🧩 PROBLEMA ESPECIAL — IC dado, duplicar α
+
+::: callout-note
+## Tipo de pregunta: "Duplicar el nivel de significación"
+
+Dado IC = $(0.097343\ ;\ 0.307717)$ con cierta confianza. Duplicar $\alpha$ → hallar nuevo margen de error.
+:::
+
+```{r}
+# IC original dado
+LI_orig <- 0.097343
+LS_orig <- 0.307717
+
+# Extraer p̂, E original y n
+p_hat  <- (LI_orig + LS_orig) / 2      # = 0.20253
+E_orig <- (LS_orig - LI_orig) / 2      # = 0.105187
+n      <- 79                            # de la muestra (soles)
+
+# Hallar Z original → α original
+ee     <- sqrt(p_hat*(1-p_hat)/n)      # error estándar
+Z_orig <- E_orig / ee                  # = 2.326
+# Verificar: pnorm(2.326) = 0.99 → 1-α/2=0.99 → α=0.02 (IC era 98%)
+
+# Duplicar α
+alpha_nuevo <- 2 * 0.02                # = 0.04
+Z_nuevo     <- qnorm(1-alpha_nuevo/2, 0, 1)   # = qnorm(0.98) = 2.054
+
+# Nuevo margen de error
+E_nuevo <- Z_nuevo * ee               # = 0.0929
+
+# Nuevo IC
+cat("Nuevo IC:", p_hat-E_nuevo, "< π <", p_hat+E_nuevo, "\n")
+# = (0.1097 ; 0.2954) ✓
+```
+
+------------------------------------------------------------------------
+
+# 📋 PARTE 3 — ÁRBOL DE DECISIONES RÁPIDO
+
+## ¿Qué distribución uso?
+
+```         
+¿Qué quiero calcular?
+│
+├─ P(X̄ ...)  →  μ y σ/√n  →  pnorm() o pt()
+│
+├─ P(S² ...)  →  (n-1)S²/σ²  →  pchisq()
+│
+├─ P(p ...)   →  π y √(π(1-π)/n)  →  pnorm()
+│
+├─ P(X̄1-X̄2 ...)  →  μ1-μ2 y √(σ1²/n1+σ2²/n2)  →  pnorm() o pt()
+│
+├─ P(p1-p2 ...)  →  π1-π2 y √(...)  →  pnorm()
+│
+└─ HALLAR VALOR (qué X vale...)  →  qnorm() / qt() / qchisq() / qf()
+```
+
+## ¿Qué IC uso?
+
+```         
+¿Qué parámetro estimo?
+│
+├─ μ + σ conocida           →  IC Normal Z
+├─ μ + σ desconocida        →  IC T-Student (df=n-1)
+├─ π (1 proporción)         →  IC Normal Z
+├─ π1-π2                    →  IC Normal Z
+├─ σ² (1 varianza)          →  IC Chi-cuadrado
+└─ σ1²/σ2² (2 varianzas)   →  IC F  (df1=n2-1, df2=n1-1)
+   └─ ¿Contiene al 1?
+      ├─ Sí → var.equal=TRUE  → IC μ1-μ2 con Sp (df=n1+n2-2)
+      └─ No → var.equal=FALSE → IC μ1-μ2 con Welch
+```
+
+## Palabras clave del examen
+
+| Frase en el enunciado | Acción |
+|----|----|
+| "no exceda" | `pnorm(..., lower.tail=TRUE)` |
+| "exceda" / "supere" | `pnorm(..., lower.tail=FALSE)` |
+| "cuartil 3" / "75% inferior" | `qnorm(0.75,...)` |
+| "cuarto superior" | `qnorm(0.25,..., lower.tail=FALSE)` |
+| "máxima varianza con prob. p" | `M = qchisq(p, n-1)*σ²/(n-1)` |
+| "se puede afirmar que π1\>π2" | Ver si IC dif prop tiene 0 dentro |
+| "duplicar nivel de significación" | α_nuevo = 2α → Z_nuevo = qnorm(1-α_nuevo/2) |
+| "n real" con NAs | `sum(!is.na(columna))` |
+| "varianzas iguales" | IC F contiene al 1 → var.equal=TRUE |
+
+#### Formulario Completo de Intervalos de Confianza
+
+|  |  |  |  |  |
+|----|----|----|----|----|
+| **Símbolo** | **Nombre Técnico** | **Qué significa** | **Cómo aparece en el enunciado** | **Fórmula de Cálculo** |
+| $n$ | **Tamaño de muestra** | Total de elementos estudiados. | "Se encuestó a...", "Muestra de..." | $n = \text{conteo total}$ |
+| $x$ | **Éxitos** | Casos que cumplen la condición. | "Se halló que 20 eran...", "Hay 15 solteros" | $x = n \cdot p$ |
+| $p$ | **Proporción muestral** | Porcentaje de la muestra en decimal. | "El 20% de...", "La proporción es..." | $p = \frac{x}{n}$ |
+| $1 - \alpha$ | **Nivel de Confianza** | Probabilidad de que el IC sea correcto. | "Confianza del 95%..." | Dato del problema (ej. 0.95) |
+| $\alpha$ | **Significación** | Probabilidad de error permitida. | "Nivel de significación de...", "Riesgo..." | $\alpha = 1 - \text{Confianza}$ |
+| $Z$ | **Valor Crítico** | Desviaciones desde el centro. | "Punto crítico", "Z de la tabla" | En R: `qnorm(1 - \alpha/2)` |
+| $EE$ | **Error Estándar** | Desviación de la proporción. | "Variabilidad de la muestra" | $EE = \sqrt{\frac{p(1-p)}{n}}$ |
+| $E$ | **Margen de Error** | La precisión del estudio. | "Tolerancia", "Error máximo", "Precisión" | $E = Z \cdot EE$ |
+| $L_{inf}$ | **Límite Inferior** | Valor mínimo del intervalo. | "Desde...", "Extremo inferior" | $L_{inf} = p - E$ |
+| $L_{sup}$ | **Límite Superior** | Valor máximo del intervalo. | "Hasta...", "Extremo superior" | $L_{sup} = p + E$ |
+
+------------------------------------------------------------------------
+
+### 🛠️ Fórmulas de "Rescate" (Si te dan el IC y quieres lo demás)
+
+Si el problema te da el intervalo $(A ; B)$, puedes usar estas fórmulas en tu calculadora para hallar los datos "ocultos":
+
+1.  **Para hallar la Proporción (**$p$):
+
+    Es el punto medio.
+
+    $$p = \frac{L_{inf} + L_{sup}}{2}$$
+
+2.  **Para hallar el Margen de Error (**$E$):
+
+    Es la mitad del ancho del intervalo.
+
+    $$E = \frac{L_{sup} - L_{inf}}{2}$$
+
+3.  **Para hallar el Error Estándar (**$EE$):
+
+    Si tienes $E$ y el nivel de confianza ($Z$).
+
+    $$EE = \frac{E}{Z}$$
+
+------------------------------------------------------------------------
+
+### 🧬 Relaciones Críticas (Cómo se afectan entre sí)
+
+Estas son preguntas típicas de "qué pasa si...":
+
+-   **Si duplicas** $n$ (muestra): El $EE$ disminuye, por lo tanto, el Margen de Error ($E$) se hace **más pequeño** (más precisión).
+
+-   **Si duplicas** $\alpha$ (significación): El nivel de confianza baja $\rightarrow$ el valor de $Z$ baja $\rightarrow$ el Margen de Error ($E$) se hace **más pequeño** (pero tienes menos confianza).
+
+-   **Si quieres reducir el Error (**$E$) a la mitad: Tienes que cuadruplicar ($4n$) el tamaño de la muestra.
+
+### 📝 Ejemplo de aplicación con tu ejercicio:
+
+Te dieron $(0.097343 ; 0.307717)$ y te piden duplicar $\alpha$.
+
+1.  **Calculas** $p$: $(0.097343 + 0.307717) / 2 = 0.20253$.
+
+2.  **Calculas** $E$ original: $(0.307717 - 0.097343) / 2 = 0.105187$.
+
+3.  **Calculas** $EE$: Necesitas el $n$ de tu base de datos y usas $\sqrt{\frac{p(1-p)}{n}}$.
+
+4.  **Calculas** $Z$ original: $E / EE$.
+
+5.  **Calculas nuevo** $\alpha$: Buscas el $\alpha$ original con el $Z$ y lo multiplicas por 2.
+
+    `pnorm(2.326) = 0.99 → 1-α/2=0.99 → α=0.02`
+
+6.  **Calculas nuevo** $E$: Con el nuevo $Z$ (de tu nuevo $\alpha$) haces $E_{nuevo} = Z_{nuevo} \cdot EE$.
+
+```{r}
+# --- Input values (change these to your data) ---
+p1     <- 71/100   # sample proportion group 1
+p2     <- 58/90    # sample proportion group 2
+n1     <- 100
+n2     <- 90
+alpha  <- 0.05
+
+# --- Test statistic (pooled proportion) ---
+p_pool <- (n1*p1 + n2*p2) / (n1 + n2)
+se0    <- sqrt(p_pool * (1 - p_pool) * (1/n1 + 1/n2))
+z0     <- (p1 - p2) / se0
+
+# --- Classical approach: critical value & rejection region ---
+z_crit <- qnorm(1 - alpha/2)   # two‑sided
+reject_classical <- abs(z0) > z_crit
+
+# --- p‑value approach ---
+p_value <- 2 * pnorm(-abs(z0))  # two‑sided
+reject_pvalue <- p_value < alpha
+
+# --- Confidence interval for difference (unpooled SE) ---
+se_ci  <- sqrt(p1*(1-p1)/n1 + p2*(1-p2)/n2)
+E      <- z_crit * se_ci
+LI     <- (p1 - p2) - E
+LS     <- (p1 - p2) + E
+
+# --- Output ---
+cat("Test statistic z0 =", round(z0, 4), "\n")
+cat("Critical value ±", round(z_crit, 4), "\n\n")
+
+cat("Classical decision: ")
+if (reject_classical) {
+  cat("Reject H0 (|z0| > critical value)\n")
+} else {
+  cat("Do NOT reject H0 (|z0| ≤ critical value)\n")
+}
+
+cat("\np‑value =", round(p_value, 6), "\n")
+cat("p‑value decision: ")
+if (reject_pvalue) {
+  cat("Reject H0 (p < α)\n")
+} else {
+  cat("Do NOT reject H0 (p ≥ α)\n")
+}
+
+cat("\n", (1-alpha)*100, "% CI for π1 - π2: [",
+    round(LI*100, 2), "%, ", round(LS*100, 2), "%]\n")
+```

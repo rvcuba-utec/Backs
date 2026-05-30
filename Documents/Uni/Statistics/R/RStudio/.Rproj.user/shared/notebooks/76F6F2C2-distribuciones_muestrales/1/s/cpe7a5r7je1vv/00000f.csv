@@ -1,0 +1,5 @@
+"0","mu<-mean(población)"
+"0","cat(""Media poblacional = mu="", mu)"
+"1","Media poblacional = mu="
+"1"," "
+"1","2066.667"

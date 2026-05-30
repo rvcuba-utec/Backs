@@ -1,0 +1,1201 @@
+---
+title: "DISTRIBUCIONES MUESTRALES"
+format: html
+editor: visual
+---
+
+```{r}
+library(readr)
+library(plyr)
+library(dplyr)
+library(tidyr)
+library(tidyverse)
+```
+
+# DISTRIBUCIONES MUESTRALES
+
+**Parámetros:** Son valores que se calculan a partir de toda la población.
+
+**Estadígrafos** o **Estimadores:** Son valore que se calculan con los datos de una muestra.
+
+| Parámetros (provienen de población) | Estimadores (provienen de muestra) |
+|----|----|
+| Media poblacional: $\mu$ | Media muestral: $\overline{x}=\frac{x1+x2+x3+...+xn}{n}$ |
+| Varianza poblacional: $\sigma^2$ | Varianza muestral: $S^2$ |
+| Desviación poblacional: $\sigma=\sqrt{varianza}$ | Desviación muestral: $S=\sqrt{S^2}$ |
+| Proporción poblacional: $\pi$ | Proporción muestral: $p=\frac{\text{# de éxitos}}{\text{tamaño de muestra}}$ |
+| Tamaño de población: $N$ | Tamaño de muestra: $n$ |
+
+-   **Parámetros** ==\> Valores reales o "exactos".
+
+-   **Estimadores** ==\> Valores aproximados a los parámetros
+
+**PROPIEDADES DE LA MEDIA MUESTRAL (** $\overline{x}$ **)**
+
+$$
+E(\overline{x})=\mu
+$$
+
+$$
+V(\overline{x})=\frac{\sigma^2}{n}
+$$
+
+**Ejemplo de comprobación de la primera**
+
+Consideremos una población formada por tres salarios: $X=1800, 2000, 2400$ soles.
+
+-   Calculamos $\mu$:
+
+```{r}
+población<-c(1800, 2000, 2400)  
+# se acaba de ingresar la población
+
+```
+
+calculando la media:
+
+```{r}
+mu<-mean(población)
+cat("Media poblacional = mu=", mu)
+```
+
+La media poblacional es 2066.667 soles.
+
+Ahora extraemos todas las muestras posibles de tamaño 2 con reposición:
+
+```{r}
+muestras<- expand.grid(x1=población, x2=población)
+print("Todas las muestras posibles son:")
+print(muestras)
+```
+
+Ahora calculamos los promedios de cada muestra:
+
+```{r}
+medias_muestrales<-rowMeans(muestras)
+medias_muestrales
+```
+
+Lo agregamos como columna de "muestras"
+
+```{r}
+muestras$promedio<-medias_muestrales
+muestras
+#print(muestras)
+```
+
+esperado de la media muestral:
+
+```{r}
+E_media_muestral<-mean(medias_muestrales)
+cat("E(media muestral)=", E_media_muestral, "= Media poblacional")
+```
+
+Luego se observa que: $E(\overline{x})=\mu$
+
+**PROPIEDADES.**
+
+$E(\overline{x})=\mu$
+
+$V(\overline{x})=\frac{\sigma^2}{n}$
+
+Siendo:
+
+$$
+\mu=\text{media poblacional} \\
+\sigma^2=\text{varianza poblacional}
+$$
+
+En el proyecto, todos tienen ya una población. De esa población se calcula $\mu$ y $\sigma$
+
+## **DISTRIBUCIÓN DE LA MEDIA MUESTRAL**
+
+**CASOS:**
+
+1\) **si la población es normal** y se conoce $\sigma$ :
+
+$$
+\overline{x} \rightarrow N(\mu, \frac{\sigma}{\sqrt{n}})
+$$
+
+En Rstudio se ingresa: $\mu$ y $\sigma /\sqrt{n}$.
+
+NOTA: Si no se conociera $\mu$ o $\sigma /\sqrt{n}$ , se tiene que estandarizar:
+
+$$
+\frac{\overline{x}-\mu}{\sigma / \sqrt{n}}=Z\rightarrow  N(0,1).
+$$
+
+Luego en Rstudio se ingresa media=0 y desviación=1.
+
+2\) **Teorema del límite central: TLC**
+
+**si la población no es normal,** pero **el tamaño de muestra es mas de 30**:
+
+$$
+\overline{x} \rightarrow  N(\mu, \frac{\sigma}{\sqrt{n}})
+$$
+
+En Rstudio se ingresa: $\mu$ y $\sigma /\sqrt{n}$.
+
+3)  **si la población es normal**, pero no se conoce $\sigma$ (pero debe conocerse $S$) y el tamaño de la muestra no pasa de 30 ==\> se usa T-student.
+
+$$
+\frac{\overline{x}-\mu}{\frac{S}{\sqrt{n}}}= T(n-1)
+$$
+
+**EJEMPLO 1:**
+
+El valor nominal de la resistencia de una lámina de cierto metal es de 8500psi. Por estudios pasados se conoce que la desviación estándar de esta resistencia es 1950 psi. Si se toma una muestra de 100 láminas. a) ¿Cuál es la probabilidad de que la **resistencia media** de **esa muestra** esté entre 8200 y 8700 psi? b) ¿Cuál es el valor máximo de la media muestral para tener una probabilidad de ocurrencia de 16%? **Solución:**
+
+Como la muestra tiene $n=100 >30$ ==\> uso TLC:
+
+$$
+\overline{x} \rightarrow  N(\mu, \frac{\sigma}{\sqrt{n}})
+$$
+
+$\mu= 8500$
+
+$\sigma=1950$ ==\> $\frac{\sigma}{\sqrt{n}}=1950/\sqrt{100}=195$
+
+$n=100$
+
+a\) $P(8200<\overline{x}<8700)$
+
+Tener en cuenta que, en continuas se cumple:
+
+$P(A<x<B)=P(A\le x \le B)=P(x<B)-P(X<A)$
+
+Por ese motivo:
+
+P(8200 \< $\overline{X}$ \< 8700) = P( $\overline{X}$ \< 8700) - P( $\overline{X}$ \< 8200)
+
+```{r}
+pnorm(8700, 8500, 195) - pnorm(8200, 8500, 195)
+```
+
+Respuesta: 0.7855.
+
+b\) ¿Cuál es el valor máximo de la media muestral para tener una probabilidad de ocurrencia de 16%?
+
+$P(\overline{X}<= Max)= 0.16$
+
+```{r}
+qnorm(0.16, 8500, 195)
+```
+
+Respuesta: el valor maximo de la media muestral es 8306.08.
+
+**PROBLEMA 2:**
+
+Una máquina produce piezas con un tamaño que se ajusta a una distribución normal cuyo valor medio es de 14 cm. 1) ¿Cuál es la probabilidad de que la media de una muestra de tamaño 20 sea menor que 14,58 cm., si se sabe que la varianza muestral ha sido de 9 cm2 ? 2) ¿Cuál es la probabilidad de que la media muestral difiera del promedio verdadero en a lo más 0,20 cm?
+
+**Solución:**
+
+x: tamaño de las piezas ==\> población Normal.
+
+$\mu=14$
+
+1\) $n=20 <30$ ==\> usar T-student.
+
+$$
+\frac{\overline{x}-\mu}{\frac{S}{\sqrt{n}}}= T(n-1)
+$$
+
+$S^2=9$ ==\> $S=3$
+
+Se pide:
+
+$P(\overline{x}<14.58)=P(\frac{\overline{x}-\mu}{S/\sqrt{n}}<\frac{14.58-14}{3/\sqrt{20}})=P(T(n-1)<0.8646)=P(T(19)<0.8646)$
+
+```{r}
+pt(0.8646, 19)
+```
+
+Respuesta: La probabilidad es 0.8.
+
+2\) ¿Cuál es la probabilidad de que la media muestral difiera del promedio verdadero en a lo más 0,20 cm?
+
+$P(|\overline{x}-\mu|\le0.20)=P(-0.20 \le \overline{x}-\mu \le 0.20)=P(\frac{-0.20}{S/\sqrt{n}} \le \frac{\overline{x}-\mu}{S/\sqrt{n}} \le \frac{0.20}{\sqrt{n}})$
+
+$$
+=P(\frac{-0.20}{3/\sqrt{20}} \le T(19) \le \frac{0.20}{3/\sqrt{20}})=P(-0.298\le T(19)\le 0.298)=P(T(19)\le 0.298) - P(T(19) \le -0.298)
+$$
+
+```{r}
+pt(0.298, 19)- pt(-0.298, 19)
+```
+
+Respuesta: 0.2310.
+
+**NOTA:** $|u|<k \rightarrow  -k<u<k$
+
+&%%%%%%%%
+
+**Hasta aquí hoy sabado**
+
+**PROBLEMA 3:**
+
+El contenido real de las bolsas de azúcar de 1 kg es una variable uniforme en \[0.9; 1.1\] kg.
+
+1\) Calcule el coeficiente de variación de los pesos reales de azúcar en bolsas de 1 kg.
+
+2\) Para hacer una inspección, **se selecciona 100 bolsas** de 1kg
+
+2.1) ¿Cuál es la probabilidad de que el peso promedio de estas bolsas exceda a 1,05 kg?
+
+2.2) ¿Cuál es la probabilidad de que el total de azúcar seleccionada no exceda a 96 kg?
+
+3\) ¿cuántas bolsas de azúcar de 1 kg se debe seleccionar para la inspección y así tener un peso promedio muestral mínimo de 1,01 kg en un 10% de las bolsas seleccionadas
+
+**SOLUCIÓN:**
+
+sea $X$: Contenido de azucar $\sim U[0.9,1.1] kg$
+
+1\) Calcule el coeficiente de variación de los pesos reales de azúcar en bolsas de 1 kg.
+
+$$
+CV(X)=\frac{\text{Desviación poblacional}}{\text{media poblacional}}=\frac{\sigma}{\mu}
+$$
+
+Recordar, de la Uniforme: $X\sim U[a;b]$
+
+$$
+\text{Media poblacional}=\mu=E(X)=\frac{a+b}{2}\\
+\text{varianza poblacional}=\sigma^2 =V(X)=\frac{(b-a)^2}{12}
+$$
+
+Para el problema:
+
+$$
+\mu=\frac{0.9+1.1}{2}=1 kg\\
+\sigma^2=\frac{(1.1-0.9)^2}{12}=0.003333\rightarrow \sigma=0.0577\\
+CV(X)=\frac{0.0577}{1}=0.0577
+$$
+
+2\) Para hacer una inspección, **se selecciona 100 bolsas** de 1kg: n=100\>30 ==\> Se puede usar el TLC
+
+$$
+\overline{x}\sim N(\mu, \frac{\sigma}{\sqrt{n}})
+$$
+
+la media de $\overline{x}$ es $\mu=1$
+
+la desviacion de $\overline{x}$ es $\frac{\sigma}{\sqrt{n}}=\frac{0.0577}{10}=0.00577$
+
+2.1) ¿Cuál es la probabilidad de que el peso promedio de estas bolsas exceda a 1,05 kg?
+
+$$
+P(\overline{x}>1.05)=?
+$$
+
+```{r}
+pnorm(1.05, 1, 0.00577,lower.tail=F)
+```
+
+**Interpretación:** Es casi imposible que pueda ocurrir que el peso promedio de las 100 bolsas exceda a 1.05 kg.
+
+2.2) ¿Cuál es la probabilidad de que el total de azúcar seleccionada no exceda a 96 kg?
+
+Se pide: $P(\text{Total de azucar de la muestra} \le 96)=P(x_1+x_2+x_3+...+x_{100}\le 96)=P(\frac{\sum_{i=1}^{100}x_i }{100}\le 0.96)$ Entonces, se desea:
+
+$$
+P(\overline{x}\le 0.96)
+$$
+
+```{r}
+pnorm(0.96,1, 0.00577)
+```
+
+**Interpretación:** La probabilidad es casi cero, lo que implica que ello es casi imposible que pueda suceder.
+
+3\) ¿cuántas bolsas de azúcar de 1 kg se debe seleccionar para la inspección y así tener un peso promedio muestral mínimo de 1,01 kg en un 10% de las bolsas seleccionadas
+
+Se desea: n=???
+
+$$
+P(\overline{x}\ge 1.01)=0.1\rightarrow P(\frac{\overline{x}-\mu}{\sigma /\sqrt{n}}\ge\frac{1.01-1}{0.0577/\sqrt{n}})=P(Z\ge \frac{0.01}{0.0577}.\sqrt{n})=0.1
+$$
+
+```{r}
+qnorm(0.10, 0, 1,lower.tail = F)
+```
+
+$$
+\frac{0.01}{0.0577}.\sqrt{n}=1.281552 \rightarrow n=54.7
+$$
+
+La muestra debe ser de aproximado tamaño 55.
+
+## DISTRIBUCIÓN DE LA VARIANZA MUESTRAL
+
+Consideramos que:
+
+$$
+\sigma^2: \text{Varianza poblacional} (Dato).\\
+S^2: \text{Varianza muestral}.
+$$
+
+Entonces se tiene que:
+
+$$
+\frac{(n-1)S^2}{\sigma^2} \sim \chi^2 (n-1)
+$$
+
+Es decir se obtiene una Chi-cuadrado con n-1 grados de libertad.
+
+PROBLEMA 4:
+
+En el curso de Estadística, se conoce de ciclos anteriores que las notas se distribuyen normalmente con media 13.5 y varianza 16. Para verificar como están en este ciclo, se seleccionan 25 notas. a) ¿Cuál es la probabilidad de que la desviación muestral sea a lo más 4? b) Calcule la varianza muestral máxima con probabilidad 0.8.
+
+**Solución:**
+
+$\mu=13.5$, $\sigma^2=16$, n=25
+
+a\) $P(S \le 4)=P((n-1)S^2 / \sigma^2\le (24).16/ 16)=P(\chi^2(24)\le 24)$
+
+```{r}
+pchisq(24, 24)
+```
+
+La probabilidad de que la desviación muestral sea a lo mas 4 es 0.5384.
+
+b\) Calcule la varianza muestral máxima con probabilidad 0.8.
+
+$$
+P(S^2\le M)=0.8\rightarrow P(\frac{(n-1)S^2}{\sigma^2}\le \frac{(24)M}{16})=P(\chi^2(24)\le 1.5*M)=0.8
+$$
+
+```{r}
+qchisq(0.8,24)
+```
+
+$1.5*M=29.55332\rightarrow M=19.70$
+
+La varianza muestral máxima es 19.70 .
+
+## **DISTRIBUCIÓN DE LA PROPORCIÓN MUESTRAL (p)**
+
+Símbolos:
+
+$\pi: \text{Proporción poblacional} (Dato)$
+
+$p: \text{Proporción muestral}$
+
+La distribución para una proporción muestral genera una normal:
+
+$$
+p\sim N(\mu_p, \sigma_p)\\
+siendo:\\
+\mu_p=\pi\\
+\sigma_p=\sqrt{\frac{\pi(1-\pi)}{n}}
+$$
+
+la estandarización de $p$ es:
+
+$$
+\frac{p-\pi}{\sqrt{\frac{\pi(1-\pi)}{n}}}=Z \sim N(0,1)
+$$
+
+**PROBLEMA 5:**
+
+De 200 alumnos se ha encontrado que 160 han aprobado el curso. Se seleccionará una muestra de 36 alumnos. a) ¿Cuál es la probabilidad de que el porcentaje de aprobados en la muestra sea por lo menos del 75%? b) Calcule la probabilidad de que, en los alumnos muestreados, se tenga a lo más 6 desaprobados.
+
+Solución:
+
+N=200 (población) ==\> Aprobaron 160 ==\> $\pi=160/200=0.8=80%$
+
+n=36 (muestra)
+
+a\) $P(p\ge0.75)=P(\frac{p-\pi}{\sqrt{\pi(1-pi)/n}}\ge \frac{0.75-0.80}{\sqrt{0.8*0.2/36}})=P(Z\ge 0.75)$
+
+```{r}
+pnorm(0.75, 0, 1, lower.tail=F)
+```
+
+La probabilidad de que el porcentaje de aprobados supere 75% es 0.2266.
+
+b\) Calcule la probabilidad de que, en los alumnos muestreados, se tenga a lo más 6 desaprobados.
+
+Sea $X$ la cantidad de desaprobados. ==\> $\pi_{desaprobados}=0.20$
+
+$$
+P(X\le 6)=P(\frac{X}{n}\le \frac{6}{36})=P(p\le 0.167)\\
+=P(\frac{p-\pi}{\sqrt{\pi*(1-\pi)/n}}\le\frac{0.167-0.20}{\sqrt{0.20*0.80/36}})=P(Z\le -0.495) 
+$$
+
+```{r}
+pnorm(-0.495, 0, 1)
+```
+
+La probabilidad de tener a lo mas 6 desaprobados es 0.31.
+
+**Hasta aqui hoy lunes.**
+
+%%%%%%%%%%%%
+
+En las probabilidades de este tema, el objetivo es introducir las fórmulas respectivas en la probabilidad, agregando todo lo necesario, para ello.
+
+%%%%%%%%%%%%
+
+# PARA DOS MUESTRAS:
+
+## DISTRIBUCIÓN DE LA RAZON DE VARIANZAS
+
+Aquí el objetivo es comparar las varianzas muestrales de dos muestras:
+
+Consideramos que dos muestras de tamaños $n_1$ y $n_2$ provienen de dos poblaciones normales con varianzas poblacionales $\sigma^2_1$ y $\sigma^2_2$ . Entonces:
+
+$$
+\frac{S^2_1}{S^2_2}.\frac{\sigma^2_2}{\sigma^2_1}\sim F(n_1-1, n_2-1)
+$$
+
+**PROBLEMA 6:**
+
+En dos empresas A y B, que producen focos, las duraciones respectivas tienen desviaciones estándar de 40h y 50h. Se selecciona una muestra de 8 focos de A y 16 de B.
+
+¿Cuál es la probabilidad de que la varianza de la primera muestra supere a la varianza muestral de la segunda en por lo menos un 20% de su valor?
+
+Considere que las distribuciones de las duraciones son normales.
+
+**Solución:**
+
+$\sigma_A=40$, $n_A=8$
+
+$\sigma_B=50$, $n_B=16$
+
+$$
+P(S_A^2>S_B^2+0.20S_B^2)=P(S_A^2>1.2S_B^2)=P(\frac{S_A^2}{S_B^2}>1.20)=P(\frac{S_A^2}{S_B^2}.\frac{\sigma_B^2}{\sigma_A^2}>1.20.\frac{50^2}{40^2})
+$$
+
+Y se calculará con Rstudio: $P(F(7;15)>1.875)$
+
+```{r}
+pf(1.875,7,15,lower.tail=F)
+```
+
+La probabilidad pedida es 0.1452.
+
+**DISTRIBUCIÓN DE LA DIFERENCIA DE PROPORCIONES MUESTRALES**
+
+El objetivo aquí es comparar las proporciones de éxitos, entre dos muestras.
+
+$$
+p_1-p_2 \sim N(\pi_1-\pi_2, \sqrt{\frac{\pi_1(1-\pi_1)}{n_1}+\frac{\pi_2(1-\pi_2)}{n_2}})
+$$
+
+Aquí interesa tener estos valores:
+
+*media* de la diferencia de proporciones: $\pi_1-\pi_2$
+
+*desviación* de la diferencia de proporciones: $\sqrt{\frac{\pi_1(1-\pi_1)}{n_1}+\frac{\pi_2(1-\pi_2)}{n_2}}$
+
+Recordar que $\pi$ representa a la proporción poblacional.
+
+PROBLEMA 7:
+
+Se desea comparar las ventas de autos en un mes, entre las marcas Toyota y Nissan. En el mes de Febrero, los de Toyota vendieron de sus 80 autos que disponían, la cantidad de 64 vehículos, mientras que en Nissan de los 90 que tenían disponible en dicho mes, se vendió 63. ¿Cuál es la probabilidad de que, al tomar de sus respectivas bases de datos, muestras de 40 y 30 vehículos que tienen en su stock, respectivamente, se obtenga que el porcentaje de autos que seran vendidos de Toyota supere al de Nissan en al menos un 5%.
+
+Solución:
+
+Toyota: $\pi_1=64/80=0.8$ n1=40
+
+Nissan: $\pi_2=63/90=0.70$ n2=30
+
+Se desea:
+
+$$
+P(p_1>p_2+0.05)=P(p_1-p_2>0.05)
+$$
+
+$$
+p_1-p_2 \sim N(\pi_1-\pi_2, \sqrt{\frac{\pi_1(1-\pi_1)}{n_1}+\frac{\pi_2(1-\pi_2)}{n_2}})
+$$
+
+media de la diferencia: 0.8-0.7=0.10
+
+desviación de la diferencia: $\sqrt{0.8*0.2/40+0.7*0.3/30}=0.1049$
+
+```{r}
+pnorm(0.05,0.10,0.1049, lower.tail = F)
+```
+
+**DISTRIBUCIÓN DE LA DIFERENCIA DE DOS MEDIAS MUESTRALES**
+
+Aquí se considerará que se tienen dos variables aleatorias provenientes de poblaciones normales:
+
+$$
+X_1 \sim N(\mu_1, \sigma_1)\\
+X_2 \sim N(\mu_2, \sigma_2)
+$$
+
+**Caso 1.**
+
+Si $\sigma_1$ y $\sigma_2$ son conocidos:
+
+$$
+\overline{X_1}-\overline{X_2} \sim N(\mu_1-\mu_2, \sqrt{\frac{\sigma^2_1}{n_1}+\frac{\sigma^2_2}{n_2}})
+$$
+
+Aquí se debe calcular previamente:
+
+media de la diferencia: $\mu_1-\mu_2$
+
+desviación de la diferencia: $\sqrt{\frac{\sigma^2_1}{n_1}+\frac{\sigma^2_2}{n_2}}$
+
+**Caso 2.**
+
+Si las varianzas de población son desconocidas, pero iguales. Entonces se forma T_student.
+
+$$
+\frac{(\overline{X}_1-\overline{X}_2 )-(\mu_1 - \mu_2)}{\sqrt{S^2_p(\frac{1}{n_1}+\frac{1}{n_2}})} \sim T(n_1+n_2-2)\\
+\text{donde la varianza ponderada es}:\\
+S^2_p=\frac{(n_1-1)S^2_1+(n_2-1)S^2_2}{n-1+n_2-2}
+$$
+
+**Caso 3.**
+
+Si las varianzas de población son desconocidas, pero diferentes. Entonces se forma T_student.
+
+$$ \frac{(\overline{X}_1-\overline{X}_2 )-(\mu_1 - \mu_2)}{\sqrt{\frac{S^2_1}{n_1}+\frac{S^2_2}{n_2}}} \sim T(v)\\ \text{donde los grados de libertad serán}:\\ v=\frac{(\frac{S^2_1}{n_1}+\frac{S^2_2}{n_2})^2}{\frac{(\frac{S^2_1}{n_1})^2}{n_1-1}+\frac{(\frac{S^2_2}{n_2})^2}{n_2-1}}  
+$$
+
+**PROBLEMA 8:**
+
+Se tiene la siguiente información de una determinada empresa: Salario medio de hombres = 3000 soles, σ2=40000 Salario medio de mujeres = 3200 soles, σ2=90000 Si tomamos una muestra aleatoria de 36 hombres y 49 mujeres ¿cuál es la probabilidad de que el salario medio de los hombres sea al menos 300 soles mayor al de las mujeres? Considerar que los salarios se distribuyen normalmente.
+
+**Solución:**
+
+Hombres: $\mu_1=3000, \sigma_1^2=40000, \sigma_1=200, n_1=36$
+
+Mujeres $\mu_2=3200, \sigma_2^2=90000, \sigma_2=300, n_2=49$
+
+$$
+P(\overline{x}_1\ge\overline{x}_2+300)\\
+P(\overline{x}_1-\overline{x}_2 \ge300)
+$$
+
+Usamos CASO 1 lo que nos lleva a usar Normal:
+
+```{r}
+# Ingresar los datos siguientes
+n1<- 36
+n2<- 49
+mu1<- 3000
+mu2<- 3200
+desv1<- 200
+desv2<- 300
+
+#cálculos
+mediaDmu<-mu1-mu2
+desviacionDmu<-sqrt((desv1^2)/n1+(desv2^2)/n2)
+print("usando código 3, para diferencia de medias-caso Normal:")
+print(paste("la media de la diferencia es", mediaDmu))
+print(paste("la desviación de la diferencia  es", desviacionDmu))
+```
+
+Ahora Rstudio:
+
+```{r}
+pnorm(300,-200,54.2941, lower.tail = F)
+```
+
+Es casi imposible que los hombres ganen en promedio mas de 300 que las mujeres, en la muestra.
+
+**PROBLEMA 9**
+
+Se realizará una investigación sobre la calidad del aire en Av. Abancay y Wilson. Un indicador de la calidad es el número de partículas en suspensión por 𝑚3 de aire, que se asume siguen distribuciones Normales independientes de media 62.037 unidades en Av. Abancay y 61.022 unidades en Av. Wilson. En la primera Avenida se realizan 12 mediciones, obteniéndose una varianza de 8.44 y en la segunda 15 mediciones, con una varianza de 9.44. Calcule la probabilidad de que la media muestral de Av. Abancay sea como mínimo tres unidades mayores a la media muestral de Av. Wilson. Considere además que, dado la cercanía de los lugares de estudio, se asume que las varianzas son iguales.
+
+**SOLUCIÓN:**
+
+Abancay: $\mu_1=62.037, n_1=12, S_1^2=8.44, S_1=2.9052$
+
+Willson: $\mu_2=61.022, n_2=15, S_2^2=9.44, S_2=3.0725$
+
+Considerando Varianzas poblacionales iguales, se desea:
+
+$$
+P(\overline{x}_1 \ge 3+\overline{x}_2)=P(\overline{x}_1 -\overline{x}_2\ge 3)
+$$
+
+Estamos en caso 2 (varianzas desconocidas e iguales)
+
+```{r}
+# Ingresar los datos siguientes
+n1<- 12
+n2<-15
+mu1<- 62.037
+mu2<- 61.022
+S1<- sqrt(8.44)
+S2<- sqrt(9.44)
+
+#cálculos
+VarPond<-((n1-1)*S1^2+(n2-1)*S2^2)/(n1+n2-2)
+DesvDmu12<-sqrt(VarPond*(1/n1+1/n2))
+mediaDmu12<- mu1 - mu2
+GL=n1+n2-2
+print("usando código 4, de diferencia de medias, con T y sigmas iguales")
+print(paste("GL=", GL))
+print(paste("varianza Ponderada=", VarPond))
+print(paste("la media de la diferencia es ",mediaDmu12))
+print(paste("la desviación de la diferencia es ", DesvDmu12))
+
+```
+
+$$
+P(\overline{x}_1 -\overline{x}_2\ge 3)=P(\frac{\overline{x}_1-\overline{x}_2 -1.015}{1.1619}\ge \frac{3-1.015}{1.1619})=P(T(25)\ge 1.7084)
+$$
+
+```{r}
+pt(1.7084,25, lower.tail=F)
+```
+
+La probabilidad pedida es muy aproximado a 0.05
+
+PROBLEMA 10
+
+Un equipo de docentes está investigando si existen o no diferencias entre dos métodos de estudio cuyo objetivo es reducir la ansiedad generada en la temporada de exámenes. Para lo cual se seleccionan dos muestras de tamaño 10 cada una, a las que se les aplico el método X e Y respectivamente. Obteniéndose que las varianzas muéstrales son de 3.7 y 4.2 puntos respectivamente. Suponiendo que las puntuaciones de ansiedad de ambas poblaciones siguen distribuciones muéstrales con medias poblacionales de 90 y 87.3 puntos respectivamente y que las varianzas poblacionales son diferentes debido a que los métodos usan procedimientos totalmente distintos. Hallar la probabilidad de que las medias muestrales con ambos métodos se diferencien en a lo más 6 unidades
+
+**PROYECTO:**
+
+**PARTE 1:** “CONSIDERANDO LA BASE DE DATOS COMO UNA POBLACIÓN” Dado que la base contiene una gran cantidad de datos entonces se puede asumir que es una población, por lo tanto, cualquier cálculo produce alguno de los siguientes, a partir de una columna numérica:
+
+▪ Media poblacional: µ
+
+▪ Desviación poblacional: $\sigma$
+
+▪ Varianza poblacional: $\sigma^2$
+
+▪ Proporción poblacional: π (para columna cualitativa)
+
+El alumno deberá crear 3 CASOS (problemas de: una media , una proporción , una varianza , etc) Cada caso es como un problema donde se pide calcular alguna probabilidad.
+
+Cada grupo calculara un tamaño de muestra que usará, según lo visto en clase y con ello hace los cálculos
+
+**CALCULOS RAPIDOS DE DISTRIBUCIONES:**
+
+1\) **media y desviación de proporción:**
+
+```{r}
+# Ingresar los datos siguientes
+n<-50 #tamaño muestral
+pi<-417/2249  # proporcion poblacional
+
+#cálculos
+sigmap<-sqrt(pi*(1-pi)/n)
+mediap<-pi
+print("usando Código 1, para una proporción:")
+print(paste("la media es", mediap))
+print(paste("la desviación es ", sigmap))
+```
+
+2\) **media y desviación de diferencia de proporciones:**
+
+```{r}
+# Ingresar los datos siguientes
+n1<- 40
+n2<- 30
+pi1<- 64/80
+pi2<- 54/90
+
+#cálculos
+mediap12<-pi1-pi2
+desviaciónp12<- sqrt(pi1*(1-pi1)/n1+pi2*(1-pi2)/n2)
+print("usando código 2, para dos proporciones")
+print(paste("la media de la diferencia es", mediap12))
+print(paste("la desviación de la diferencia es", desviaciónp12))
+```
+
+**Desviación de diferencia de medias-normal- varianzas poblacionales conocidas (CASO 1)**
+
+```{r}
+# Ingresar los datos siguientes
+n1<- 36
+n2<- 49
+mu1<- 3000
+mu2<- 3200
+desv1<- 200
+desv2<- 300
+
+#cálculos
+mediaDmu<-mu1-mu2
+desviacionDmu<-sqrt((desv1^2)/n1+(desv2^2)/n2)
+print("usando código 3, para diferencia de medias-caso Normal:")
+print(paste("la media de la diferencia es", mediaDmu))
+print(paste("la desviación de la diferencia  es", desviacionDmu))
+```
+
+4\) **media y desviación de diferencia de medias - T - sigmas desconocidos pero iguales (CASO 2)**
+
+```{r}
+# Ingresar los datos siguientes
+n1<- 12
+n2<-15
+mu1<- 62.037
+mu2<- 61.022
+S1<- sqrt(8.44)
+S2<- sqrt(9.44)
+
+#cálculos
+VarPond<-((n1-1)*S1^2+(n2-1)*S2^2)/(n1+n2-2)
+DesvDmu12<-sqrt(VarPond*(1/n1+1/n2))
+mediaDmu12<- mu1 - mu2
+GL=n1+n2-2
+print("usando código 4, de diferencia de medias, con T y sigmas iguales")
+print(paste("GL=", GL))
+print(paste("la media de la diferencia es ",mediaDmu12))
+print(paste("la desviación de la diferencia es ", DesvDmu12))
+
+```
+
+5\) **media y desviación de diferencia de medias - T - sigmas desconocidos pero diferentes (CASO 3)**
+
+```{r}
+#Ingresar los datos siguientes:
+n1<- 10
+n2<- 10
+mu1<- 90
+mu2<- 87.3
+S1<- sqrt(3.7)
+S2<- sqrt(4.2)
+
+# cálculos
+DesvDmu12<-sqrt((S1^2)/n1+(S2^2)/n2)
+mediaDmu12<- mu1 - mu2
+GLnum<- ((S1^2)/n1+(S2^2)/n2)^2
+GLden<- (((S1^2)/n1)^2)/(n1-1)  +  (((S2^2)/n2)^2)/(n2-1)
+GL<- GLnum / GLden
+GLentero<-round(GL, 0)
+GL
+print("usando código 5, de diferencia de medias, con T y sigmas diferentes:")
+print(paste("GLentero=", GLentero))
+print(paste("la media de la diferencia es", mediaDmu12))
+print(paste("la desviación de la diferencia es", DesvDmu12))
+
+```
+
+**RECORDAR QUE:**
+
+**1)** ***EN PROBLEMAS DE NORMAL, BASTA CON CALCULAR LA MEDIA Y LA DESVIACIÓN Y ESOS DOS VALORES VAN DIRECTO A Rstudio**. Salvo en el caso en que se requiera estandarizar.*
+
+**2) *EN PROBLEMAS DE T STUDENT, SE DEBE FORMAR, ADENTRO DE LA PROBABILIDAD LO SIGUIENTE:***
+
+$$
+\frac{Variable- media}{desviación}=T(\text{grados de libertad}) \\
+\text{la media y la desviación lo obtienen con los códigos 4 y 5 de arriba, para el caso de Diferencia de medias muestrales}
+$$
+
+# **CÁLCULO DEL TAMAÑO DE UNA MUESTRA PARA VARIABLE CUANTITATIVA**
+
+Para calcular el tamaño de una muestra se requiere fijar
+
+-   un nivel de confianza $\gamma$ (una probabilidad cerca de 1: por ejemplo´0.90, 0.95, 0.98). En el proyecto. $\gamma=0.94$
+
+-   Obtener el nivel de significación: $\alpha=1-\gamma$ ( $\alpha$ es cerca a cero. Por ejemplo: 0.10, 0.05, 0.02)
+
+-   una tolerancia $E$ para el error que se cometería al estimar el parámetro.
+
+-   Fórmula:
+
+    $$
+    n=[\frac{Z_{(1-\alpha/2)}*\sigma}{E}]^2
+    $$
+
+-   $n$ se redondea al mayor.
+
+-   El valor crítico $Z_{(1-\alpha/2)}$ se calcula con:
+
+    $$
+    qnorm(1-\alpha/2, 0, 1)=Z_{(1-\alpha/2)}
+    $$
+
+-   El código que halla el tamaño de muestra es:
+
+```{r}
+
+#ingrese 3 datos:
+sigma=6
+confianza=0.94
+Tolerancia=0.7
+
+#cálculos:
+alfa<-1-confianza
+Vcritico<-qnorm(1-alfa/2, 0, 1)
+n_media<-(Vcritico*sigma/Tolerancia)^2
+
+n_media
+
+```
+
+**CÁLCULO DEL TAMAÑO DE UNA MUESTRA PARA VARIABLE CUALITATIVA**
+
+Para calcular el tamaño de una muestra se requiere fijar
+
+-   un nivel de confianza $\gamma$ (una probabilidad cerca de 1: por ejemplo´0.90, 0.95, 0.98).
+
+-   Obtener el nivel de significación: $\alpha=1-\gamma$ ( $\alpha$ es cerca a cero. Por ejemplo: 0.10, 0.05, 0.02)
+
+-   una tolerancia $E$ para el error que se cometería al estimar el parámetro.
+
+-   Fórmula:
+
+    $$
+    n=(\frac{Z_{(1-\alpha/2)}}{E})^2 *p_{o}(1-p_{o})
+    $$
+
+    $n$ se redondea al mayor.
+
+-   $E: Tolerancia$
+
+    Generalmente $p_{o}$ se halla de una muestra piloto o ya se tiene como información de algún estudio anterior.
+
+-   Código:
+
+    ```{r}
+
+    # Ingrese 3 datos:
+    po=3/8 #Proporcion poblacional o proporcion estimada
+    confianza=0.94#nivel de confianza (dato)
+    Tolerancia=0.05 #tolerancia (en proporciones la tolerancia no pasa de 1)
+
+    #cálculos:
+    alfa<-1-confianza
+    Vcritico<-qnorm(1-alfa/2, 0, 1)
+    n_prop<-po*(1-po)*(Vcritico/Tolerancia)^2
+    n_prop
+    ```
+
+**PARA EL PROYECTO:**
+
+*Todos usar confianza de 94%*
+
+*Sigma se va calculando para cada columna numérica.*
+
+*Lo único que pueden ir modificando es la Tolerancia ( mide el error)*
+
+-   A menor tolerancia, n aumenta.
+
+-   A mayor tolerancia, n disminuye.
+
+-   A mas confianza, n aumenta.
+
+-   A menor confianza, n disminuye.
+
+*La muestra debe salir para cada columna entre **250 y 450**.*
+
+*La fórmula de n lo aplican para cada columna cuantitativa y cualitativa.*
+
+*Y de todos los n hallados , se escogera el mayor n.*
+
+En el proyecto pueden hacer una tablita:
+
+| Variable | Desviación o proporción | Tolerancia | n   |
+|----------|-------------------------|------------|-----|
+| V1       |                         |            | n1  |
+| V2       |                         |            | n2  |
+| V3       |                         |            | n3  |
+
+etc.
+
+$$
+\text{Tamaño de muestra }= max\{ n_1, n_2, n_3 \}
+$$
+
+Para el proyecto usar dicho tamaño de muestra.
+
+Parte 1:
+
+Crear 3 casos donde se usan Distribuciones Muestrales
+
+Parte 2:
+
+Crear 3 casos de Intervalos de confianza
+
+## Ejercicio: Muestreo de vehículos de segunda
+
+Una empresa dedicada a la venta de autos de segunda, tiene en su base de datos, las variables
+
+$$ X: \text{Kilometraje del vehículo} $$
+
+$$ Y: \text{Antiguedad en años del vehículo.} $$
+
+Tomando muestras piloto de tamaño 10, han hallado que las desviaciones estándar de las variables X , Y son respectivamente: 50km y 3 años.
+
+La tolerancia que han decidido es de 10km y 0.5 años.
+
+La misma empresa tiene también en su base de datos, que de cada 20 vehículos que venden, 12 son Toyotas. Para esta variable tomaran una tolerancia de 0.08.
+
+¿Cuál será el tamaño de muestra mas adecuado para la data.?
+
+PROBLEMAS:
+
+**CASO: ASISTENTES TALLER DE MINITAB**
+
+Se tiene una lista con algunos datos de los asistentes a un taller de MINITAB.
+
+```{r}
+AT<-read_csv("Asistentestaller (5).csv")
+AT
+```
+
+Halle un tamaño de muestra usando todas las variables e indicando las tolerancias usadas.
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+1\) determine la cantidad de NAs para cada variable
+
+Primero leemos el archivo:
+
+```{r}
+AT<-read_csv("Asistentestaller (5).csv")
+AT
+
+```
+
+Habrá datos faltantes (NA)??
+
+```{r}
+sum(is.na(AT))
+```
+
+Hay **2249** celdas vacías. No respondidas (NA).
+
+Para saber cuantos NA hay por cada columna (variable):
+
+```{r}
+apply((is.na(AT)), 2, sum)
+```
+
+2\) A)**De todos los asistentes,** se ha seleccionado a 50 estudiantes, calcule la probabilidad de que los asistentes muestreados, que se registraron como femeninos exceda al 20%
+
+solución:
+
+n=50 (muestra)
+
+Se pide: P(p mujeres \> 0.20)=??
+
+Para resolver problemas de proporciones se usa : Table
+
+```{r}
+table(AT$Sexcor, useNA = "always")
+```
+
+Se tiene que hay 2249 asistentes ==\> Femeninos = 417 ( con seguridad)
+
+$$
+\pi = \frac{417}{2249}=0.1854
+$$
+
+ojo : p es Normal, con una media y desviación que se calculan con el código 1:
+
+![](images/clipboard-1610257145.png){width="222"}
+
+Calculamos:P( p mujeres \> 0.20)
+
+```{r}
+pnorm(0.20, 0.1854, 0.05496, lower.tail=FALSE)
+```
+
+Es la respuesta.
+
+2\) B)**De todos los asistentes que respondieron en SEXO,** se ha seleccionado a 50 estudiantes, calcule la probabilidad de que los asistentes muestreados, que se registraron como femeninos exceda al 20%
+
+```{r}
+table(AT$Sexcor, useNA = "always")
+```
+
+Aqui el total no incluye a los NA ==\> Población =1480
+
+De la tabla se tiene hay 417 femeninos
+
+$$
+\pi_femeninos= \frac{417}{1480}=0.2817
+$$
+
+se pide: P(P femeninos \> 0.20)
+
+Se usa Normal.
+
+Codigo 1:
+
+```{r}
+n<-50 #tamaño muestral
+pi<-417/1480  # proporcion poblacional
+sigmap<-sqrt(pi*(1-pi)/n)
+mediap<-pi
+print("usando Código 1, para una proporción:")
+print(paste("la media es", mediap))
+print(paste("la desviación es ", sigmap))
+```
+
+```{r}
+pnorm(0.20, 0.2817, 0.0632, lower.tail = FALSE)
+```
+
+3\) Considerando a todos los asistentes: Se seleccionan dos muestras. La primera es la tercera parte de todos los alumnos del segundo ciclo y la segunda es la tercera parte de todos los alumnos del tercer ciclo. Calcule la probabilidad de que el porcentaje de hombres de la primera muestra supere al porcentaje de mujeres en la segunda muestra, en al menos 20%.
+
+```{r}
+table(AT$Ciclo, AT$Sexcor, useNA = "always")
+```
+
+poblaciónes:
+
+Del segundo ciclo: 147 alumnos ==\> pi 1 = 66/147
+
+Del tercer ciclo: 636 alumnos. ==\> pi 2 = 194/636
+
+Muestras:
+
+Del segundo ciclo= 147/3 = 49
+
+Del tercer ciclo= 636/3 = 212
+
+Se desea:
+
+P(P M2 \>= PF3 +0.20)= $P(P_{M2} -P_{F3} \ge 0.20)$
+
+Con 1 o 2 proporciones se usa Normal.
+
+Codigo 2:
+
+```{r}
+n1<- 49
+n2<- 212
+pi1<- 66/147
+pi2<- 194/636
+mediap12<-pi1-pi2
+desviaciónp12<- sqrt(pi1*(1-pi1)/n1+pi2*(1-pi2)/n2)
+print("usando código 2, para dos proporciones")
+print(paste("la media es", mediap12))
+print(paste("la desviación es", desviaciónp12))
+```
+
+P(P M2 \>= PF3 +0.20)= $P(P_{M2} -P_{F3} \ge 0.20)$
+
+```{r}
+pnorm(0.20, 0.14395, 0.07778, lower.tail = FALSE)
+```
+
+4\) Eliminando todos las observaciones que contienen algún NA de la data, se desea comparar las estaturas promedios de los del tercer y cuarto ciclo. Para ello se tomará una primera muestra conformada por la quinta parte de todos los del tercer ciclo y la segunda muestra será la quinta parte de todos los del cuarto ciclo. ¿Cuál es la probabilidad de que la estatura promedio de los del cuarto ciclo exceda a los del tercer ciclo?
+
+**Solución:**
+
+Solo se tendran filas completas.
+
+primero: Eliminando todos los NA:
+
+```{r}
+ATL<-drop_na(AT)
+ATL # Asistentes al taller limpio
+```
+
+```{r}
+table(ATL$Ciclo)
+```
+
+Muestra del tercer ciclo= 625/5= 125
+
+Muestra del cuarto ciclo=260/5 = 52
+
+Segundo: Debo filtrar para obtener a todos los del ciclo 3 y ciclo 4
+
+```{r}
+C3<-filter(ATL, Ciclo ==3)
+C3
+```
+
+```{r}
+C4<-filter(ATL, Ciclo==4)
+C4
+```
+
+Tercero: debo hallar los promedios de estaturas de tercero y de cuarto ciclo:
+
+```{r}
+mean(C3$Estcor)
+mean(C4$Estcor)
+```
+
+Cuarto: se desea $P(\overline{X_4} > \overline{X_3})$
+
+Se observa que es un problema de diferencia de medias. Pero la data es considerada aquí, como una población y entonces se puede hallar las desviaciones poblacionales:
+
+```{r}
+sd(C3$Estcor)
+sd(C4$Estcor)
+```
+
+Y por fin uso caso 1 de diferencia de medias:
+
+Usamos el codigo 3 de mas arriba:
+
+```{r}
+n1<- 125
+n2<- 52
+mu1<- 167.7952
+mu2<- 170.3038
+desv1<- 9.08452
+desv2<- 8.859041
+mediaDmu<-mu1-mu2
+desviacionDmu<-sqrt((desv1^2)/n1+(desv2^2)/n2)
+print("usando código 3, para diferencia de medias-caso Normal:")
+print(paste("la media es", mediaDmu))
+print(paste("la desviación es", desviacionDmu))
+```
+
+Se desea: $P(\overline{X_4} - \overline{X_3}>0)$ usando NORMAL
+
+```{r}
+pnorm(0, -2.5086, 1.4729, lower.tail = FALSE)
+```
+
+&&&&&&&&&&&&&&&&
+
+5)Considerando las muestras del problema 4:
+
+Considerando una probabilidad de ocurrencia del 30%, determine ¿que fracción máxima de la desviación muestral de los estudiantes del cuarto ciclo seleccionados , debe de ser la desviación muestral de los estudiantes seleccionados del tercer ciclo?
+
+```{r}
+# Parámetros del problema
+n          <- 25        # tamaño de la muestra
+sigma2     <- 16        # varianza poblacional
+s_target   <- 4         # límite de la desviación muestral
+
+# Grados de libertad
+df <- n - 1           # 24
+
+# Valor que corresponde a s = 4 en la distribución chi²
+threshold <- (df * s_target^2) / sigma2   # = 24
+
+# Probabilidad P(s <= 4)
+probabilidad <- pchisq(threshold, df = df)
+
+# Mostrar el resultado (el número exacto se obtiene corriendo este
+# bloque en R; no lo expreso aquí)
+probabilidad
+```
+
+```{r}
+# Parámetros de la población
+mu<- 8500          # media poblacional (psi)
+sigma<- 1950          # desviación estándar poblacional (psi)
+
+# Tamaño de la muestra
+n<- 100
+
+# Error estándar de la media muestral
+se<- sigma / sqrt(n)   # = 195
+
+# Límites inferiores y superiores de la media
+lower<- 8200
+upper<- 8700
+
+# Probabilidad buscada
+p <- pnorm((upper - mu) / se) - pnorm((lower - mu) / se)
+
+# Resultados
+cat("Probabilidad de que la media esté entre", lower, "y", upper, "psi:\n")
+print(p)
+```

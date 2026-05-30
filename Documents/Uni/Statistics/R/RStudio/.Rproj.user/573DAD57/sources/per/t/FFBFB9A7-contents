@@ -1,0 +1,81 @@
+---
+title: "Q4"
+format: html
+editor: visual
+---
+
+**Prompt utilizado:** En la empresa "MY HOUSE" entre los diversos servicios que brindan relacionados a decoración y diseño de casas, ofrecen el servicio de fabricación e instalación de puertas y ventanas. Ellos saben que para instalar una puerta, una medida básica es la variabilidad. Luego de colocar el marco, la puerta no puede tener medidas muy diferenciadas respecto al marco. Medidas demasiado mayores al ancho del marco, hará que la puerta no pueda cerrar correctamente y medidas demasiado pequeñas respecto al ancho del marco, hará que la puerta no encaje correctamente. Por ello la empresa tiene medidas estándar que sus fabricantes deben cumplir al fabricarlas. Dado que las medidas a veces varían en milímetros, se genera una varianza en el ancho de las puertas. Por norma de la empresa, esta variabilidad debe tener a lo más 2mm de desviación. En el mes de Octubre han recibido algunas quejas de clientes respecto a las puertas. Por ello decidieron muestrear 11 viviendas de clientes y medir el ancho de sus puertas, obteniéndose una varianza de 4.84mm2. Con 6% de significación, sigan el procedimiento y notación dado en clase, y enuncien su conclusión. Luego calculen el P valor.
+
+------------------------------------------------------------------------
+
+### Solución del Caso: "MY HOUSE"
+
+**Datos de la muestra y la población:** \* Tamaño de muestra ($n$): $11$ \* Varianza muestral ($s^2$): $4.84 \text{ mm}^2$ \* Desviación estándar máxima permitida ($\sigma$): $2 \text{ mm}$ $\rightarrow$ Varianza poblacional máxima ($\sigma^2_0$): $4 \text{ mm}^2$ \* Nivel de significancia ($\alpha$): $0.06$
+
+#### Paso 1: Planteamiento de Hipótesis
+
+Se trata de una prueba de hipótesis para la varianza poblacional (prueba unilateral derecha, ya que nos preocupa si la varianza ha superado la norma).
+
+-   $H_0$: $\sigma^2 \le 4$ (La variabilidad poblacional cumple con la norma de la empresa).
+-   $H_a$: $\sigma^2 > 4$ (La variabilidad poblacional excede la norma de la empresa).
+
+#### Paso 2: Nivel de Significación
+
+-   $\alpha = 0.06$
+
+#### Paso 3: Estadístico de Prueba
+
+El estadístico de prueba para la varianza sigue una distribución Chi-cuadrado ($\chi^2$) con $n-1$ grados de libertad:
+
+$$\chi^2_{cal} = \frac{(n-1)s^2}{\sigma_0^2}$$
+
+Reemplazando los valores:
+
+$$\chi^2_{cal} = \frac{(11-1)(4.84)}{4} = \frac{10(4.84)}{4} = \frac{48.4}{4} = 12.1$$
+
+#### Paso 4: Región Crítica y P-valor
+
+Calcularemos el P-valor y el valor crítico usando R:
+
+```{r}
+#| echo: true
+#| warning: false
+
+# Asignación de variables
+n <- 11
+s2 <- 4.84
+sigma2_0 <- 4
+alpha <- 0.06
+gl <- n - 1
+
+# Cálculo del estadístico
+chi_cal <- ((n - 1) * s2) / sigma2_0
+
+# Cálculo del valor crítico (Chi-cuadrado para alpha=0.06 cola derecha)
+valor_critico <- qchisq(1 - alpha, df = gl)
+
+# Cálculo del P-valor (Área a la derecha del estadístico calculado)
+p_valor <- pchisq(chi_cal, df = gl, lower.tail = FALSE)
+
+# Mostrar resultados
+cat("Estadístico Calculado: ", chi_cal, "\n")
+cat("Valor Crítico: ", valor_critico, "\n")
+cat("P-valor: ", p_valor, "\n")
+```
+
+Al ejecutar el código o usar las tablas de distribución, obtenemos los siguientes resultados exactos:
+
+-   **Estadístico Calculado:** 12.1
+-   **Valor Crítico (**$\chi^2_{0.94, 10}$**):** 17.71312
+-   **P-valor:** $P(\chi^2_{10} > 12.1) \approx$ 0.2784196
+
+#### Paso 5: Decisión y Conclusión
+
+-   **Decisión:** Como el P-valor (0.2784196) es mayor que el nivel de significación $\alpha$ (0.06), **No se rechaza** $H_0$ (Por P-valor). De igual forma, podemos observar que el estadístico calculado (12.1) no cae en la región de rechazo al ser menor que el valor crítico (17.71312) (Por forma clásica).
+-   **Conclusión:** Con un nivel de significación del 6%, **no existe evidencia estadística suficiente** para afirmar que la varianza en el ancho de las puertas supera la norma de la empresa de 4 mm². Por lo tanto, el problema reportado en las quejas de los clientes en octubre no parece deberse a un aumento generalizado en la variabilidad de la fabricación de las puertas.
+
+------------------------------------------------------------------------
+
+### Referencias
+
+Google. (2026). *Gemini* (versión 29 de mayo) \[Modelo de lenguaje grande\]. https://gemini.google.com/

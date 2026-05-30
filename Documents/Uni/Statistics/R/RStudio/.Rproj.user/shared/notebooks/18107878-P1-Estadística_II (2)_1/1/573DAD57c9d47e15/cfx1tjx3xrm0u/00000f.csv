@@ -1,0 +1,2 @@
+"0","# Carga de la base de datos (población completa)"
+"0","df <- read_csv(""MatrizCuentas.csv"")"

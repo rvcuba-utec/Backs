@@ -1,0 +1,109 @@
+---
+title: "practica"
+format: html
+editor: visual
+---
+
+```{r}
+pnorm(32,30,1, lower.tail = F)
+pt(-2, 15)
+pnorm(0.6, 0.7, sqrt(0.7*0.3/100))
+20*.06/.04
+pchisq(30,20, lower.tail = F)
+```
+
+```{r}
+pnorm(0.9,1,sqrt(0.5)/sqrt(36))
+```
+
+```{r}
+df = read_csv("Ventadeautos-3.csv")
+```
+
+```{r}
+df = drop_na(df)
+df
+```
+
+```{r}
+mean(df$`Km recorridos`, na.rm = T)
+sd(df$`Km recorridos`, na.rm = T)
+
+qnorm(3/4, mean(df$`Km recorridos`, na.rm = T), sd(df$`Km recorridos`, na.rm = T)/sqrt(64))
+```
+
+```{r}
+datos_soles <- subset(df, Moneda == "S/.")
+datos_soles
+```
+
+```{r}
+sum(datos_soles$Modelo == 'AVANZA')
+p1 = sum(datos_soles$Modelo == 'AVANZA' & datos_soles$`Estado Civil` == 'Soltero') / sum(datos_soles$Modelo == 'AVANZA')
+p1
+
+sum(datos_soles$Modelo == 'HILUX')
+p2 = sum(datos_soles$Modelo == 'HILUX' & datos_soles$`Estado Civil` == 'Soltero') / sum(datos_soles$Modelo == 'HILUX')
+p2
+```
+
+```{r}
+# indica el tamaño de muestra 
+n1<- 21
+n2<- 17  
+# indica el nivel de confianza 
+nc<-0.94 
+print(paste("el tamaño de muestra 1 es:", n1))
+print(paste("el tamaño de muestra 2 es:", n2)) 
+print(paste("el nivel de confianza es:",nc))
+print(paste("la proporción muestral 1 es:", p1))
+print(paste("la proporción muestral 2 es:", p2)) 
+```
+
+```{r}
+# Calcule el error estándar   
+error_estandar <-  sqrt(p1*(1-p1)/n1 + p2*(1-p2)/n2)
+alpha = 1-nc 
+z_crítico <- qnorm(1-alpha/2,0,1) 
+margen_de_error <- z_crítico* error_estandar  
+# Los extremo del intervalo de confianza de la media serán: 
+
+extremo_inferior <- p1-p2 - margen_de_error 
+extremo_superior <- p1-p2 + margen_de_error  
+# Imprimir resultados:  
+print(paste("significación:",alpha)) 
+print(paste("Error estándar:", error_estandar)) 
+print(paste("Z crítico:", z_crítico)) 
+print(paste("margen de error o Tolerancia:", margen_de_error)) 
+print(paste("IC: (",extremo_inferior,";", extremo_superior,")"))
+```
+
+```{r}
+# --- PASO 1: Datos que ya tenemos ---
+lim_inf_orig <- 0.097343
+lim_sup_orig <- 0.307717
+p_muestral <- (lim_inf_orig + lim_sup_orig) / 2 # Esto da 0.20253
+
+# --- PASO 2: Obtener n de tu base de datos ---
+df_soles <- subset(df, Moneda == "S/.")
+n <- nrow(df_soles)
+
+# --- PASO 3: Encontrar el margen de error y Z actual ---
+error_estandar <- sqrt(p_muestral * (1 - p_muestral) / n)
+margen_orig <- (lim_sup_orig - lim_inf_orig) / 2
+z_orig <- margen_orig / error_estandar
+
+# --- PASO 4: Duplicar significación (alpha) ---
+alpha_orig <- 2 * (1 - pnorm(z_orig))
+alpha_nuevo <- 2 * alpha_orig
+
+# --- PASO 5: Calcular nuevo Margen de Error y Límites ---
+z_nuevo <- qnorm(1 - (alpha_nuevo / 2))
+nuevo_margen <- z_nuevo * error_estandar
+
+nuevo_lim_inferior <- p_muestral - nuevo_margen
+nuevo_lim_superior <- p_muestral + nuevo_margen
+
+# --- RESULTADOS FINALES ---
+print(paste("Nuevo IC: (", round(nuevo_lim_inferior, 6), ";", round(nuevo_lim_superior, 6), ")"))
+```

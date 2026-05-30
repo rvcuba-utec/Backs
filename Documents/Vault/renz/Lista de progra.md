@@ -1,0 +1,2 @@
+- [x] jerarquia de clases
+- [ ] 

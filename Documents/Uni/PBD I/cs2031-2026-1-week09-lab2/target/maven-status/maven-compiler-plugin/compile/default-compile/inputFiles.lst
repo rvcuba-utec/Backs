@@ -1,0 +1,8 @@
+/home/renz/Documents/Uni/PBD I/cs2031-2026-1-week09-lab2/src/main/java/lab/week7/backend/GlobalHandleExceptions.java
+/home/renz/Documents/Uni/PBD I/cs2031-2026-1-week09-lab2/src/main/java/lab/week7/backend/LabWeek7BackendApplication.java
+/home/renz/Documents/Uni/PBD I/cs2031-2026-1-week09-lab2/src/main/java/lab/week7/backend/config/CorsConfig.java
+/home/renz/Documents/Uni/PBD I/cs2031-2026-1-week09-lab2/src/main/java/lab/week7/backend/user/application/StudentController.java
+/home/renz/Documents/Uni/PBD I/cs2031-2026-1-week09-lab2/src/main/java/lab/week7/backend/user/domain/Student.java
+/home/renz/Documents/Uni/PBD I/cs2031-2026-1-week09-lab2/src/main/java/lab/week7/backend/user/domain/StudentService.java
+/home/renz/Documents/Uni/PBD I/cs2031-2026-1-week09-lab2/src/main/java/lab/week7/backend/user/exception/NotFoundException.java
+/home/renz/Documents/Uni/PBD I/cs2031-2026-1-week09-lab2/src/main/java/lab/week7/backend/user/infraestructure/StudentRepository.java

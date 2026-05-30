@@ -1,0 +1,15 @@
+{
+  "cupertino@@adaptive-mode-off": false,
+  "cupertino@@tab-floating": false,
+  "cupertino@@reduce-motion": true,
+  "cupertino@@reduce-contrast-change": false,
+  "light-and-bright-theme@@light-theme-settings": "theme-default",
+  "maple-editor@@heading-h1-center": true,
+  "maple-editor@@hr-enable": false,
+  "maple-basic@@color-scheme": "color-use-minimal",
+  "maple-editor@@code-mac-style-header": false,
+  "maple-editor@@code-line-number": true,
+  "maple-basic@@color-dark-dim-disable": false,
+  "maple-basic@@color-active-dark": "color-active-default-dark",
+  "maple-basic@@color-active-light": "color-active-default-light"
+}

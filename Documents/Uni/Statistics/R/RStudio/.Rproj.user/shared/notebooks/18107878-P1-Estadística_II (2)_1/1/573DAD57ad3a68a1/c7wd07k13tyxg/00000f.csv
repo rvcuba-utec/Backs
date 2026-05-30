@@ -1,0 +1,8 @@
+"0","#Hallando el z critico"
+"0","confianza<-(0.94)"
+"0","alpha<- (1-confianza)"
+"0","qnorm(1-alpha/2,0,1)"
+"1","[1]"
+"1"," 1.880794"
+"1","
+"

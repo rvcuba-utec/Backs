@@ -1,0 +1,916 @@
+---
+title: "Distribuciones Muestrales — Apuntes para el Examen"
+subtitle: "Estadística y Probabilidades II · S05"
+author: "Guía completa de estudio"
+date: today
+format:
+  html:
+    toc: true
+    toc-depth: 3
+    toc-location: left
+    number-sections: true
+    theme: cosmo
+    code-fold: false
+    highlight-style: github
+    css: styles.css
+  pdf:
+    toc: true
+    toc-depth: 3
+    number-sections: true
+    documentclass: article
+    geometry:
+      - top=2cm
+      - bottom=2cm
+      - left=2cm
+      - right=2cm
+execute:
+  echo: true
+  eval: false
+---
+
+# Conceptos fundamentales {#sec-conceptos}
+
+## Parámetros vs. Estimadores
+
+| Tipo          | Origen                      | Símbolos                     |
+|---------------|-----------------------------|------------------------------|
+| **Parámetro** | Población (valor verdadero) | $\mu, \sigma^2, \sigma, \pi$ |
+| **Estimador** | Muestra (valor aproximado)  | $\bar{X}, S^2, S, p$         |
+
+**Error de estimación:**
+
+$$\text{Error} = \text{Estimador} - \text{Parámetro}$$
+
+## Fórmulas de los estimadores muestrales
+
+| Estimador | Fórmula |
+|----|----|
+| Media muestral | $\bar{X} = \dfrac{1}{n}\sum_{i=1}^{n} x_i$ |
+| Varianza muestral | $S^2 = \dfrac{\sum_{i=1}^{n} x_i^2 - n\bar{X}^2}{n-1}$ |
+| Desviación muestral | $S = \sqrt{S^2}$ |
+| Proporción muestral | $p = \dfrac{x}{n} = \dfrac{\#\text{éxitos}}{n}$ |
+
+::: callout-tip
+## Recordatorio clave
+
+$\mu$ y $\sigma$ son valores **verdaderos** (los queremos descubrir).\
+$\bar{X}$ y $S$ son valores **aproximados** (los calculamos de la muestra).
+:::
+
+------------------------------------------------------------------------
+
+# Distribuciones de probabilidad comunes (E y V) {#sec-distribuciones}
+
+Si el enunciado dice algo como *"X sigue una Poisson con λ=3"*, primero debes calcular μ y σ² con esta tabla, y **luego** aplicar la distribución muestral correspondiente.
+
+## Distribuciones discretas
+
+| Distribución | Notación | $E(X) = \mu$ | $V(X) = \sigma^2$ |
+|----|----|----|----|
+| Bernoulli | $X \sim \text{Ber}(p)$ | $p$ | $p(1-p)$ |
+| Binomial | $X \sim B(n,p)$ | $np$ | $np(1-p)$ |
+| Poisson | $X \sim P(\lambda)$ | $\lambda$ | $\lambda$ |
+| Geométrica | $X \sim G(p)$ | $\dfrac{1}{p}$ | $\dfrac{1-p}{p^2}$ |
+| Binomial Negativa | $X \sim BN(r,p)$ | $\dfrac{r}{p}$ | $\dfrac{r(1-p)}{p^2}$ |
+| Hipergeométrica | $X \sim H(N,K,n)$ | $\dfrac{nK}{N}$ | $\dfrac{nK(N-K)(N-n)}{N^2(N-1)}$ |
+| Uniforme discreta | $X \sim U\{1,\dots,n\}$ | $\dfrac{n+1}{2}$ | $\dfrac{n^2-1}{12}$ |
+
+## Distribuciones continuas
+
+| Distribución | Notación | $E(X) = \mu$ | $V(X) = \sigma^2$ |
+|----|----|----|----|
+| Uniforme | $X \sim U[a,b]$ | $\dfrac{a+b}{2}$ | $\dfrac{(b-a)^2}{12}$ |
+| Normal | $X \sim N(\mu, \sigma)$ | $\mu$ | $\sigma^2$ |
+| Exponencial | $X \sim \text{Exp}(\lambda)$ | $\dfrac{1}{\lambda}$ | $\dfrac{1}{\lambda^2}$ |
+| Gamma | $X \sim \Gamma(\alpha,\beta)$ | $\alpha\beta$ | $\alpha\beta^2$ |
+| Chi-cuadrado | $X \sim \chi^2_{(k)}$ | $k$ | $2k$ |
+| t-Student | $X \sim t_{(v)}$ | $0$ (si $v>1$) | $\dfrac{v}{v-2}$ (si $v>2$) |
+| Beta | $X \sim \text{Beta}(\alpha,\beta)$ | $\dfrac{\alpha}{\alpha+\beta}$ | $\dfrac{\alpha\beta}{(\alpha+\beta)^2(\alpha+\beta+1)}$ |
+| F de Fisher | $X \sim F_{(d_1,d_2)}$ | $\dfrac{d_2}{d_2-2}$ ($d_2>2$) | depende de $d_1, d_2$ |
+
+::: callout-warning
+## Cuidado con la Uniforme continua
+
+Si te dicen *"variable uniforme en \[a, b\]"*, recuerda usar $\mu = \dfrac{a+b}{2}$ y $\sigma^2 = \dfrac{(b-a)^2}{12}$. El **coeficiente de variación** es $CV = \dfrac{\sigma}{\mu}$.
+:::
+
+------------------------------------------------------------------------
+
+# Distribución de la media muestral $\bar{X}$ {#sec-media}
+
+## Propiedades generales
+
+$$E(\bar{X}) = \mu \quad ; \quad V(\bar{X}) = \dfrac{\sigma^2}{n} \quad ; \quad \sigma_{\bar{X}} = \dfrac{\sigma}{\sqrt{n}}$$
+
+El término $\sigma_{\bar{X}} = \dfrac{\sigma}{\sqrt{n}}$ se llama **error estándar de la media muestral**.
+
+## Los 3 casos
+
+### Caso 1: Población normal + σ conocido
+
+Cualquier tamaño de muestra:
+
+$$\bar{X} \sim N\left(\mu,\ \dfrac{\sigma}{\sqrt{n}}\right)$$
+
+**Estandarización:**
+
+$$Z = \dfrac{\bar{X} - \mu}{\sigma/\sqrt{n}} \sim N(0,1)$$
+
+### Caso 2: Teorema del Límite Central (TLC)
+
+Si $n > 30$ y $\sigma$ conocido (no importa si la población es normal):
+
+$$\bar{X} \sim N\left(\mu,\ \dfrac{\sigma}{\sqrt{n}}\right) \text{ aproximadamente}$$
+
+### Caso 3: Población normal + σ desconocido + n ≤ 30
+
+Se usa la desviación muestral $S$ y t-Student con $n-1$ grados de libertad:
+
+$$T_{(n-1)} = \dfrac{\bar{X} - \mu}{S/\sqrt{n}}$$
+
+::: callout-important
+## ¿Cómo distinguirlos?
+
+-   **σ conocido** (sin "muestral") → Normal
+-   **S muestral** + n ≤ 30 → t-Student
+-   **σ conocido** + n \> 30 + población NO normal → Normal por TLC
+:::
+
+## Funciones R
+
+``` r
+# Caso 1 y 2 (Normal):
+pnorm(x, mu, sigma/sqrt(n))                # P(X̄ ≤ x)
+pnorm(x, mu, sigma/sqrt(n), lower.tail=FALSE)  # P(X̄ > x)
+qnorm(p, mu, sigma/sqrt(n))                # cuantil
+
+# Caso 3 (t-Student):
+T_calc <- (xbar - mu) / (S/sqrt(n))
+pt(T_calc, n-1)                            # P(T ≤ T_calc)
+pt(T_calc, n-1, lower.tail=FALSE)          # P(T > T_calc)
+```
+
+------------------------------------------------------------------------
+
+# Distribución de la varianza muestral $S^2$ {#sec-varianza}
+
+Se usa cuando la pregunta es sobre $S^2$ o $S$. La población debe ser **normal** y $\sigma^2$ debe ser **conocido**.
+
+$$\dfrac{(n-1) \cdot S^2}{\sigma^2} \sim \chi^2_{(n-1)}$$
+
+## Propiedades
+
+| Distribución     | Esperanza | Varianza |
+|------------------|-----------|----------|
+| $\chi^2_{(n-1)}$ | $n-1$     | $2(n-1)$ |
+
+## Despeje obligatorio
+
+Como R no acepta $S^2$ directamente, hay que multiplicar ambos lados por $(n-1)/\sigma^2$:
+
+$$P(S^2 < a) = P\left(\dfrac{(n-1)S^2}{\sigma^2} < \dfrac{(n-1)\cdot a}{\sigma^2}\right) = P\left(\chi^2_{(n-1)} < \dfrac{(n-1)\cdot a}{\sigma^2}\right)$$
+
+## Funciones R
+
+``` r
+# Probabilidad acumulada
+pchisq((n-1)*a/sigma_sq, n-1)              # P(S² ≤ a)
+pchisq((n-1)*a/sigma_sq, n-1, lower.tail=FALSE)  # P(S² > a)
+
+# Cuantil
+qchisq(p, n-1)
+```
+
+------------------------------------------------------------------------
+
+# Distribución de la proporción muestral $p$ {#sec-proporcion}
+
+Cuando hablan de **porcentajes** o **fracciones de éxito**.
+
+$$p \sim N(\mu_p,\ \sigma_p) \quad \text{donde}\quad \mu_p = \pi \quad ; \quad \sigma_p = \sqrt{\dfrac{\pi(1-\pi)}{n}}$$
+
+**Estandarización:**
+
+$$Z = \dfrac{p - \pi}{\sqrt{\pi(1-\pi)/n}} \sim N(0,1)$$
+
+::: callout-tip
+## Define correctamente el "éxito"
+
+Si la pregunta es sobre **defectuosos**, π = proporción de defectuosos (no de buenos).\
+Si la pregunta es sobre **aprobados**, π = proporción de aprobados.
+:::
+
+## Funciones R
+
+``` r
+sigma_p <- sqrt(pi*(1-pi)/n)
+pnorm(p_valor, pi, sigma_p)
+pnorm(p_valor, pi, sigma_p, lower.tail=FALSE)
+```
+
+------------------------------------------------------------------------
+
+# Distribución de la diferencia de medias $\bar{X}_1 - \bar{X}_2$ {#sec-difmedias}
+
+Dos muestras independientes de tamaños $n_1$ y $n_2$, ambas de poblaciones normales.
+
+## Caso 1: σ₁ y σ₂ conocidos → Normal
+
+$$\bar{X}_1 - \bar{X}_2 \sim N\left(\mu_1 - \mu_2,\ \sqrt{\dfrac{\sigma_1^2}{n_1} + \dfrac{\sigma_2^2}{n_2}}\right)$$
+
+**Estandarización:**
+
+$$Z = \dfrac{(\bar{X}_1 - \bar{X}_2) - (\mu_1 - \mu_2)}{\sqrt{\dfrac{\sigma_1^2}{n_1} + \dfrac{\sigma_2^2}{n_2}}} \sim N(0,1)$$
+
+## Caso 2: σ desconocidos pero IGUALES → t-Student
+
+Distribución $T_{(n_1 + n_2 - 2)}$:
+
+$$T = \dfrac{(\bar{X}_1 - \bar{X}_2) - (\mu_1 - \mu_2)}{\sqrt{S_p^2 \cdot \left(\dfrac{1}{n_1} + \dfrac{1}{n_2}\right)}}$$
+
+**Varianza ponderada:**
+
+$$S_p^2 = \dfrac{(n_1-1)S_1^2 + (n_2-1)S_2^2}{n_1+n_2-2}$$
+
+## Caso 3: σ desconocidos y DIFERENTES → t-Student con Welch
+
+$$T_{(v)} = \dfrac{(\bar{X}_1 - \bar{X}_2) - (\mu_1 - \mu_2)}{\sqrt{\dfrac{S_1^2}{n_1} + \dfrac{S_2^2}{n_2}}}$$
+
+**Grados de libertad de Welch:**
+
+$$v = \dfrac{\left(\dfrac{S_1^2}{n_1} + \dfrac{S_2^2}{n_2}\right)^2}{\dfrac{(S_1^2/n_1)^2}{n_1-1} + \dfrac{(S_2^2/n_2)^2}{n_2-1}}$$
+
+## Funciones R
+
+``` r
+# Caso 1 (Normal)
+mean_diff <- mu1 - mu2
+sd_diff <- sqrt(sigma1_sq/n1 + sigma2_sq/n2)
+pnorm(x, mean_diff, sd_diff)
+pnorm(x, mean_diff, sd_diff, lower.tail=FALSE)
+
+# Caso 2 (t-Student varianzas iguales)
+Sp_sq <- ((n1-1)*S1_sq + (n2-1)*S2_sq) / (n1+n2-2)
+T_calc <- (x - (mu1-mu2)) / sqrt(Sp_sq * (1/n1 + 1/n2))
+pt(T_calc, n1+n2-2)
+
+# Caso 3 (t-Student varianzas diferentes - Welch)
+a <- S1_sq/n1; b <- S2_sq/n2
+v <- (a+b)^2 / (a^2/(n1-1) + b^2/(n2-1))
+T_calc <- (x - (mu1-mu2)) / sqrt(a + b)
+pt(T_calc, v)
+```
+
+------------------------------------------------------------------------
+
+# Distribución de la razón de varianzas $S_1^2/S_2^2$ {#sec-razonvar}
+
+Para comparar **varianzas** de dos poblaciones normales:
+
+$$\dfrac{S_1^2}{S_2^2} \cdot \dfrac{\sigma_2^2}{\sigma_1^2} \sim F_{(n_1-1,\ n_2-1)}$$
+
+## Transformación obligatoria
+
+Cualquier desigualdad sobre $S_1^2/S_2^2$ se transforma multiplicando por $\sigma_2^2/\sigma_1^2$:
+
+$$P\left(\dfrac{S_1^2}{S_2^2} < k\right) = P\left(F_{(n_1-1, n_2-1)} < k \cdot \dfrac{\sigma_2^2}{\sigma_1^2}\right)$$
+
+## Funciones R
+
+``` r
+F_val <- k * (sigma2_sq / sigma1_sq)
+pf(F_val, n1-1, n2-1)
+pf(F_val, n1-1, n2-1, lower.tail=FALSE)
+qf(p, n1-1, n2-1)
+```
+
+------------------------------------------------------------------------
+
+# Distribución de la diferencia de proporciones $p_1 - p_2$ {#sec-difprop}
+
+Para comparar **proporciones poblacionales** de dos grupos independientes:
+
+$$p_1 - p_2 \sim N\left(\pi_1 - \pi_2,\ \sqrt{\dfrac{\pi_1(1-\pi_1)}{n_1} + \dfrac{\pi_2(1-\pi_2)}{n_2}}\right)$$
+
+**Estandarización:**
+
+$$Z = \dfrac{(p_1 - p_2) - (\pi_1 - \pi_2)}{\sqrt{\dfrac{\pi_1(1-\pi_1)}{n_1} + \dfrac{\pi_2(1-\pi_2)}{n_2}}}$$
+
+## Funciones R
+
+``` r
+mean_diff <- pi1 - pi2
+sd_diff <- sqrt(pi1*(1-pi1)/n1 + pi2*(1-pi2)/n2)
+pnorm(x, mean_diff, sd_diff)
+pnorm(x, mean_diff, sd_diff, lower.tail=FALSE)
+```
+
+------------------------------------------------------------------------
+
+# 🔑 Palabras clave y frases delatoras {#sec-palabrasclave}
+
+## Para identificar el caso correcto
+
+::: callout-important
+## Banderas para Media muestral
+
+-   **"distribución normal"** + **"desviación poblacional"** o **"σ ="** → Caso 1 (Normal)
+-   **"distribución desconocida"** o **"no se conoce la distribución"** + n \> 30 → Caso 2 (TLC)
+-   **"distribución normal"** + **"desviación muestral"** o **"S ="** + n ≤ 30 → Caso 3 (t-Student)
+:::
+
+::: callout-important
+## Banderas para Diferencia de medias
+
+-   **"varianza poblacional"** (σ²) → Caso 1 (Normal)
+-   **"varianzas iguales"** o **"varianzas similares"** o **"se asume homogeneidad"** → Caso 2 (t-Student con $S_p^2$)
+-   **"varianzas diferentes"** o **"varianzas distintas"** o **"métodos completamente distintos"** → Caso 3 (t-Student con Welch)
+:::
+
+::: callout-important
+## Banderas para Varianza muestral
+
+-   **"probabilidad de que la varianza muestral..."** o **"S² ≤ ..."** o **"S ≤ ..."** → Chi-cuadrado
+-   Casi siempre te dan σ² poblacional + dicen "distribución normal"
+:::
+
+::: callout-important
+## Banderas para Proporción muestral
+
+-   **"probabilidad de que el porcentaje..."**
+-   **"proporción muestral..."**
+-   **"al menos X% de la muestra..."**
+-   Te dan **un π** + un **n**
+:::
+
+::: callout-important
+## Banderas para Razón de varianzas
+
+-   **"varianza de A supere a la de B en un X%"**
+-   **"proporción entre las varianzas"**
+-   **"S₁² / S₂²"**
+-   Te dan **dos σ poblacionales** o sus equivalentes
+:::
+
+::: callout-important
+## Banderas para Diferencia de proporciones
+
+-   **"proporción del grupo 1 supere a la del grupo 2"**
+-   **"diferencia entre porcentajes"**
+-   Te dan **dos π** y dos n
+:::
+
+------------------------------------------------------------------------
+
+# 🎭 Tipos de preguntas y sus transformaciones {#sec-transformaciones}
+
+Esto es **fundamental**: muchas veces el problema NO te dice "$X̄_1 - X̄_2 > k$" directamente, sino frases como las siguientes. Aquí tienes el truco para cada una:
+
+## Para una sola media o proporción
+
+| Frase del enunciado | Cómo se traduce |
+|----|----|
+| "el promedio sea **mayor a** k" | $P(\bar{X} > k)$ → `lower.tail=FALSE` |
+| "el promedio sea **menor a** k" | $P(\bar{X} < k)$ → `lower.tail=TRUE` (default) |
+| "el promedio esté **entre** a y b" | $P(\bar{X} < b) - P(\bar{X} < a)$ |
+| "**a lo más** k" o "**no exceda** k" | $P(\bar{X} \leq k)$ |
+| "**al menos** k" o "**por lo menos** k" | $P(\bar{X} \geq k)$ → `lower.tail=FALSE` |
+| "**difiera de μ en a lo más** k" | $P(|\bar{X} - \mu| < k) = P(\mu-k < \bar{X} < \mu+k)$ |
+| "**difiera de μ en más de** k" | $P(|\bar{X} - \mu| > k) = 1 - P(\mu-k < \bar{X} < \mu+k)$ |
+
+## Para totales muestrales
+
+| Frase | Truco |
+|----|----|
+| "el **total** muestral $\sum x_i$ sea \> k" | Pasar a $\bar{X}$: $\sum x_i > k \Leftrightarrow \bar{X} > k/n$ |
+| "el total no exceda k" | $\bar{X} \leq k/n$ |
+
+## Para diferencias y razones (¡atención aquí!)
+
+::: callout-warning
+## Lo que el usuario preguntó: "p1 \> p2 · número"
+
+Cuando ves frases del tipo **"la varianza de A supere a la de B en un 20%"** o **"el promedio de hombres sea 1.5 veces el de mujeres"**, debes traducir cuidadosamente:
+:::
+
+| Frase | Cómo se traduce |
+|----|----|
+| "$\bar{X}_1$ **supere a** $\bar{X}_2$ **en al menos** k" | $P(\bar{X}_1 - \bar{X}_2 \geq k)$ |
+| "$\bar{X}_1$ **sea mayor que** $\bar{X}_2$" | $P(\bar{X}_1 - \bar{X}_2 > 0)$ |
+| "$\bar{X}_1$ **difiera de** $\bar{X}_2$ **en a lo más** k" | $P(|\bar{X}_1 - \bar{X}_2| < k)$ |
+| "$S_1^2$ **supere a** $S_2^2$ **en un X% de su valor**" | $P\left(S_1^2 \geq S_2^2 \cdot 1.X\right) \Leftrightarrow P\left(\dfrac{S_1^2}{S_2^2} \geq 1.X\right)$ |
+| "$S_1^2$ **sea mayor que la mitad** de $S_2^2$" | $P\left(S_1^2 > \dfrac{S_2^2}{2}\right) \Leftrightarrow P\left(\dfrac{S_1^2}{S_2^2} > 0.5\right)$ |
+| "$p_1$ **sea el doble** de $p_2$" | $P(p_1 \geq 2 p_2) \Leftrightarrow P(p_1 - 2p_2 \geq 0)$ |
+| "$p_1$ **sea mayor a** $p_2$" | $P(p_1 - p_2 > 0)$ |
+
+::: callout-tip
+## Plantilla universal
+
+Si ves "**A supere a B en al menos k%**" o "**A sea k veces B**":
+
+1.  Si es **suma/resta**: $P(A - B \geq k)$ o $P(A - B \geq 0)$\
+2.  Si es **multiplicación**: $P(A \geq c \cdot B) \Leftrightarrow P(A/B \geq c)$ → especialmente útil para razón de varianzas
+3.  Si te dicen "en un **X%** del valor de B": $P(A \geq B \cdot (1 + X/100))$
+:::
+
+## Ejemplos concretos de transformación
+
+::: callout-note
+## Ejemplo 1: "La varianza de A supere a la de B en al menos un 20% de su valor"
+
+$$P(S_A^2 \geq 1.20 \cdot S_B^2) = P\left(\dfrac{S_A^2}{S_B^2} \geq 1.20\right)$$
+
+Después se multiplica por $\sigma_B^2/\sigma_A^2$ para llegar a F.
+:::
+
+::: callout-note
+## Ejemplo 2: "La proporción de hombres a favor sea al menos el doble que la de mujeres"
+
+$$P(p_H \geq 2 p_M) = P(p_H - 2p_M \geq 0)$$
+
+**Cuidado**: aquí la esperanza es $\pi_H - 2\pi_M$ y la desviación es $\sqrt{\dfrac{\pi_H(1-\pi_H)}{n_H} + \dfrac{4 \pi_M(1-\pi_M)}{n_M}}$ (porque al multiplicar $p_M$ por 2, su varianza se multiplica por 4).
+:::
+
+::: callout-note
+## Ejemplo 3: "El total muestral no exceda 96 kg en 100 bolsas"
+
+$$P\left(\sum x_i \leq 96\right) = P\left(\bar{X} \leq \dfrac{96}{100}\right) = P(\bar{X} \leq 0.96)$$
+:::
+
+------------------------------------------------------------------------
+
+# 💻 Tabla completa de funciones R {#sec-r}
+
+## Patrón general
+
+-   `p<dist>(...)` → probabilidad acumulada
+-   `q<dist>(...)` → cuantil (inverso)
+-   `d<dist>(...)` → función de densidad
+-   `r<dist>(...)` → simulación
+
+## Tabla de funciones
+
+| Función | Para qué sirve | Ejemplo |
+|----|----|----|
+| `pnorm(x, μ, σ)` | $P(X \leq x)$ Normal | `pnorm(8700, 8500, 195)` |
+| `pnorm(x, μ, σ, lower.tail=FALSE)` | $P(X > x)$ Normal | `pnorm(123, 120, 12/sqrt(49), lower.tail=FALSE)` |
+| `qnorm(p, μ, σ)` | Cuantil Normal | `qnorm(0.16, 8500, 195)` |
+| `pt(t, gl)` | $P(T \leq t)$ t-Student | `pt(0.8646, 19)` |
+| `qt(p, gl)` | Cuantil t-Student | `qt(0.95, 19)` |
+| `pchisq(x, gl)` | $P(\chi^2 \leq x)$ | `pchisq(24, 24)` |
+| `qchisq(p, gl)` | Cuantil Chi-cuadrado | `qchisq(0.80, 24)` |
+| `pf(x, gl1, gl2)` | $P(F \leq x)$ | `pf(1.28, 9, 12)` |
+| `qf(p, gl1, gl2)` | Cuantil F | `qf(0.95, 9, 12)` |
+
+## Plantillas universales en R
+
+``` r
+# ===== MEDIA MUESTRAL =====
+# Caso 1 y 2 (Normal)
+pnorm(x_valor, mu, sigma/sqrt(n))                   # P(X̄ ≤ x)
+1 - pnorm(x_valor, mu, sigma/sqrt(n))               # P(X̄ > x)
+
+# Caso 3 (t-Student)
+T_val <- (x_valor - mu) / (S/sqrt(n))
+pt(T_val, n-1)                                       # P(T ≤ T_val)
+1 - pt(T_val, n-1)                                   # P(T > T_val)
+
+# ===== VARIANZA MUESTRAL =====
+chi_val <- (n-1) * S2_valor / sigma_sq
+pchisq(chi_val, n-1)                                 # P(S² ≤ S2_valor)
+
+# ===== PROPORCIÓN MUESTRAL =====
+sigma_p <- sqrt(pi*(1-pi)/n)
+pnorm(p_valor, pi, sigma_p)                          # P(p ≤ p_valor)
+1 - pnorm(p_valor, pi, sigma_p)                      # P(p ≥ p_valor)
+
+# ===== DIFERENCIA DE MEDIAS - CASO 1 =====
+mean_d <- mu1 - mu2
+sd_d <- sqrt(sigma1_sq/n1 + sigma2_sq/n2)
+pnorm(x_valor, mean_d, sd_d)
+
+# ===== DIFERENCIA DE MEDIAS - CASO 2 =====
+Sp_sq <- ((n1-1)*S1_sq + (n2-1)*S2_sq) / (n1+n2-2)
+T_val <- (x_valor - (mu1-mu2)) / sqrt(Sp_sq*(1/n1 + 1/n2))
+pt(T_val, n1+n2-2)
+
+# ===== DIFERENCIA DE MEDIAS - CASO 3 =====
+a <- S1_sq/n1; b <- S2_sq/n2
+v <- (a+b)^2 / (a^2/(n1-1) + b^2/(n2-1))
+T_val <- (x_valor - (mu1-mu2)) / sqrt(a + b)
+pt(T_val, v)
+
+# ===== RAZÓN DE VARIANZAS =====
+F_val <- k * (sigma2_sq/sigma1_sq)
+pf(F_val, n1-1, n2-1)
+
+# ===== DIFERENCIA DE PROPORCIONES =====
+mean_d <- pi1 - pi2
+sd_d <- sqrt(pi1*(1-pi1)/n1 + pi2*(1-pi2)/n2)
+pnorm(x_valor, mean_d, sd_d)
+```
+
+------------------------------------------------------------------------
+
+# 📚 Ejercicios resueltos completos {#sec-ejercicios}
+
+## Ejercicio 1: Baterías (Caso 2 - TLC)
+
+::: callout-note
+## Enunciado
+
+El tiempo de duración (en horas) de una marca de baterías sigue una distribución desconocida con μ = 120 horas y σ = 12 horas. Si se toma una muestra aleatoria de 49 baterías, ¿cuál es la probabilidad de que la duración promedio de la muestra sea mayor a 123 horas?
+:::
+
+**Identificación:** Distribución desconocida + n = 49 \> 30 + σ conocido → **Caso 2 (TLC)**.
+
+**Datos:** μ = 120, σ = 12, n = 49
+
+$$\sigma_{\bar{X}} = \dfrac{12}{\sqrt{49}} = \dfrac{12}{7} \approx 1.7143$$
+
+$$\bar{X} \sim N(120,\ 1.7143)$$
+
+``` r
+pnorm(123, 120, 12/sqrt(49), lower.tail = FALSE)
+# [1] 0.0401
+```
+
+**Resultado:** $P(\bar{X} > 123) \approx 0.0401 \approx 4.01\%$
+
+------------------------------------------------------------------------
+
+## Ejercicio 2: Votantes (Proporción muestral)
+
+::: callout-note
+## Enunciado
+
+En una ciudad, el 55% de los votantes apoya al candidato A. Si se selecciona una muestra aleatoria de 200 votantes, ¿cuál es la probabilidad de que la proporción de votantes en la muestra que apoya al candidato A sea inferior al 50%?
+:::
+
+**Identificación:** Habla de porcentajes → **Proporción muestral**.
+
+**Datos:** π = 0.55, n = 200
+
+$$\sigma_p = \sqrt{\dfrac{0.55 \times 0.45}{200}} \approx 0.0352$$
+
+``` r
+pnorm(0.50, 0.55, sqrt(0.55*0.45/200))
+# [1] 0.0776
+```
+
+**Resultado:** $P(p < 0.50) \approx 0.0776 \approx 7.76\%$
+
+------------------------------------------------------------------------
+
+## Ejercicio 3: Call center (Caso 3 - t-Student)
+
+::: callout-note
+## Enunciado
+
+El tiempo de duración de las llamadas a un call center sigue una distribución normal con un tiempo promedio de 8 minutos. Se toma una muestra aleatoria de 25 llamadas y se obtiene una desviación estándar muestral de 2.5 minutos. ¿Cuál es la probabilidad de que el tiempo promedio de las llamadas en la muestra sea mayor a 8.8 minutos?
+:::
+
+**Identificación:** Población normal + S muestral + n = 25 ≤ 30 → **Caso 3 (t-Student)**.
+
+**Datos:** μ = 8, S = 2.5, n = 25, gl = 24
+
+$$T = \dfrac{8.8 - 8}{2.5/\sqrt{25}} = \dfrac{0.8}{0.5} = 1.6$$
+
+``` r
+pt(1.6, 24, lower.tail = FALSE)
+# [1] 0.0613
+```
+
+**Resultado:** $P(\bar{X} > 8.8) \approx 0.0613 \approx 6.13\%$
+
+------------------------------------------------------------------------
+
+## Ejercicio 4: Café (Varianza muestral)
+
+::: callout-note
+## Enunciado
+
+El peso de los paquetes de café que produce una empresa sigue una distribución normal con varianza poblacional de 16 g². Se selecciona una muestra de 30 paquetes. ¿Cuál es la probabilidad de que la varianza muestral sea menor a 12 g²?
+:::
+
+**Identificación:** Pregunta sobre $S^2$ → **Chi-cuadrado**.
+
+**Datos:** σ² = 16, n = 30, gl = 29
+
+**Despeje:** $$P(S^2 < 12) = P\left(\chi^2_{(29)} < \dfrac{29 \times 12}{16}\right) = P(\chi^2_{(29)} < 21.75)$$
+
+``` r
+pchisq(21.75, 29)
+# [1] 0.1696
+```
+
+**Resultado:** $P(S^2 < 12) \approx 0.1696 \approx 16.96\%$
+
+------------------------------------------------------------------------
+
+## Ejercicio 5: Naranjas (Caso 1)
+
+::: callout-note
+## Enunciado
+
+El peso de las naranjas en una huerta sigue una distribución normal con peso medio de 200 g y desviación estándar poblacional de 30 g. Si se toma una muestra de 16 naranjas, ¿cuál es la probabilidad de que el peso promedio esté entre 190 g y 210 g?
+:::
+
+**Identificación:** Población normal + σ poblacional → **Caso 1**.
+
+**Datos:** μ = 200, σ = 30, n = 16
+
+$$\bar{X} \sim N(200,\ 7.5)$$
+
+``` r
+pnorm(210, 200, 7.5) - pnorm(190, 200, 7.5)
+# [1] 0.8176
+```
+
+**Resultado:** $P(190 < \bar{X} < 210) \approx 0.8176 \approx 81.76\%$
+
+------------------------------------------------------------------------
+
+## Ejercicio 6: Supermercado (Caso 2 - TLC)
+
+::: callout-note
+## Enunciado
+
+El tiempo que tarda un cliente en realizar una compra no sigue una distribución conocida, pero la duración promedio es de 25 minutos con desviación estándar de 8 minutos. Se selecciona una muestra de 64 clientes. ¿Cuál es la probabilidad de que el tiempo promedio sea menor a 23 minutos?
+:::
+
+**Identificación:** Distribución desconocida + n \> 30 → **TLC**.
+
+**Datos:** μ = 25, σ = 8, n = 64
+
+$$\bar{X} \sim N(25,\ 1)$$
+
+``` r
+pnorm(23, 25, 1)
+# [1] 0.0228
+```
+
+**Resultado:** $P(\bar{X} < 23) \approx 0.0228 \approx 2.28\%$
+
+------------------------------------------------------------------------
+
+## Ejercicio 7: Componentes defectuosos (Proporción)
+
+::: callout-note
+## Enunciado
+
+En una fábrica, 8% de los componentes son defectuosos. Se toma una muestra de 150 componentes. ¿Cuál es la probabilidad de que la proporción de defectuosos en la muestra sea mayor al 10%?
+:::
+
+**Datos:** π = 0.08, n = 150
+
+$$\sigma_p = \sqrt{\dfrac{0.08 \times 0.92}{150}} \approx 0.0222$$
+
+``` r
+pnorm(0.10, 0.08, sqrt(0.08*0.92/150), lower.tail=FALSE)
+# [1] 0.1833
+```
+
+**Resultado:** $P(p > 0.10) \approx 0.1833 \approx 18.33\%$
+
+------------------------------------------------------------------------
+
+## Ejercicio 8: Tornillos (Diferencia de medias - Caso 1)
+
+::: callout-note
+## Enunciado
+
+Fábrica A: μ = 50 mm, σ² = 4, n = 30. Fábrica B: μ = 49.5 mm, σ² = 6.25, n = 35. ¿Probabilidad de que el promedio muestral de A supere al de B en al menos 1 mm?
+:::
+
+**Identificación:** Varianzas poblacionales → **Caso 1**.
+
+$$\bar{X}_1 - \bar{X}_2 \sim N(0.5,\ 0.5585)$$
+
+``` r
+mean_d <- 50 - 49.5
+sd_d <- sqrt(4/30 + 6.25/35)
+pnorm(1, mean_d, sd_d, lower.tail = FALSE)
+# [1] 0.1853
+```
+
+**Resultado:** $P(\bar{X}_1 - \bar{X}_2 \geq 1) \approx 0.1853 \approx 18.53\%$
+
+------------------------------------------------------------------------
+
+## Ejercicio 9: Métodos de enseñanza (Diferencia de medias - Caso 2)
+
+::: callout-note
+## Enunciado
+
+Métodos X e Y, ambos normales con varianzas iguales (desconocidas). μ_X = 85, μ_Y = 82. n_X = 12, S²_X = 25. n_Y = 15, S²_Y = 30. ¿Probabilidad de que la diferencia muestral sea \> 5?
+:::
+
+**Identificación:** "varianzas iguales" → **Caso 2**.
+
+$$S_p^2 = \dfrac{11 \cdot 25 + 14 \cdot 30}{25} = 27.8$$
+
+$$T = \dfrac{5 - 3}{\sqrt{27.8 \cdot (1/12 + 1/15)}} = \dfrac{2}{2.042} \approx 0.9794$$
+
+``` r
+n1 <- 12; n2 <- 15
+S1 <- 25; S2 <- 30
+Sp <- ((n1-1)*S1 + (n2-1)*S2) / (n1+n2-2)
+T_val <- (5 - 3) / sqrt(Sp*(1/n1 + 1/n2))
+pt(T_val, n1+n2-2, lower.tail = FALSE)
+# [1] 0.1684
+```
+
+**Resultado:** $P(\bar{X}_1 - \bar{X}_2 > 5) \approx 0.1684 \approx 16.84\%$
+
+------------------------------------------------------------------------
+
+## Ejercicio 10: Servidores (Diferencia de medias - Caso 3)
+
+::: callout-note
+## Enunciado
+
+Sistemas X e Y normales con varianzas diferentes. μ_X = 4.5 s, μ_Y = 5.0 s. n_X = 14, S²_X = 0.81. n_Y = 18, S²_Y = 1.44. ¿Probabilidad de que la diferencia muestral sea \< -0.8 s?
+:::
+
+**Identificación:** "varianzas diferentes" → **Caso 3 (Welch)**.
+
+$$T = \dfrac{-0.8 - (-0.5)}{\sqrt{0.0579 + 0.08}} = \dfrac{-0.3}{0.3713} \approx -0.808$$
+
+$$v = \dfrac{(0.1379)^2}{(0.0579)^2/13 + (0.08)^2/17} \approx 29.98$$
+
+``` r
+a <- 0.81/14; b <- 1.44/18
+v <- (a+b)^2 / (a^2/13 + b^2/17)
+T_val <- (-0.8 - (-0.5)) / sqrt(a + b)
+pt(T_val, v)
+# [1] 0.2127
+```
+
+**Resultado:** $P(\bar{X}_1 - \bar{X}_2 < -0.8) \approx 0.2127 \approx 21.27\%$
+
+------------------------------------------------------------------------
+
+## Ejercicio 11: Embotelladora (Razón de varianzas)
+
+::: callout-note
+## Enunciado
+
+Máquinas A y B llenan botellas. σ_A = 5 ml, σ_B = 8 ml. n_A = 10, n_B = 13. ¿Probabilidad de que $S_A^2 < S_B^2/2$?
+:::
+
+**Identificación:** Razón de varianzas → **F de Fisher**.
+
+**Transformación:** $$P\left(\dfrac{S_A^2}{S_B^2} < 0.5\right) = P\left(F_{(9,12)} < 0.5 \cdot \dfrac{64}{25}\right) = P(F_{(9,12)} < 1.28)$$
+
+``` r
+pf(0.5 * (8^2/5^2), 9, 12)
+# [1] 0.6621
+```
+
+**Resultado:** $P(S_A^2 < S_B^2/2) \approx 0.6621 \approx 66.21\%$
+
+------------------------------------------------------------------------
+
+## Ejercicio 12: Encuesta (Diferencia de proporciones)
+
+::: callout-note
+## Enunciado
+
+65% de hombres y 55% de mujeres apoyan una política. n_H = 200, n_M = 180. ¿Probabilidad de que la proporción muestral de hombres supere a la de mujeres en al menos 5 puntos porcentuales?
+:::
+
+**Datos:** π₁ = 0.65, π₂ = 0.55
+
+$$\mu_{p_1 - p_2} = 0.10 \quad ; \quad \sigma_{p_1 - p_2} = \sqrt{\dfrac{0.65 \cdot 0.35}{200} + \dfrac{0.55 \cdot 0.45}{180}} \approx 0.0501$$
+
+``` r
+mean_d <- 0.65 - 0.55
+sd_d <- sqrt(0.65*0.35/200 + 0.55*0.45/180)
+pnorm(0.05, mean_d, sd_d, lower.tail = FALSE)
+# [1] 0.8407
+```
+
+**Resultado:** $P(p_1 - p_2 \geq 0.05) \approx 0.8407 \approx 84.07\%$
+
+------------------------------------------------------------------------
+
+# ⚠️ Errores comunes a evitar {#sec-errores}
+
+## Top 10 de errores
+
+1.  **Usar σ en lugar de σ/√n.** La desviación de $\bar{X}$ siempre es $\sigma/\sqrt{n}$, no σ.
+
+2.  **Usar Normal cuando σ es desconocido.** Si solo tienes S muestral y n ≤ 30 con población normal, **debes usar t-Student**.
+
+3.  **No estandarizar antes de `pt()`.** Para t-Student siempre calcula $T = (\bar{X}-\mu)/(S/\sqrt{n})$ primero. R no acepta $\bar{X}$ directamente.
+
+4.  **Olvidar `lower.tail = FALSE`.** Por defecto R da $P(X \leq x)$. Si piden "mayor a", debes invertir.
+
+5.  **Confundir σ² con σ.** Si te dan varianza, sácale raíz para obtener desviación. Si te dan desviación, debes elevar al cuadrado para varianza.
+
+6.  **No despejar dentro de la probabilidad** en Chi-cuadrado y F. R no acepta $S^2$ ni $S_1^2/S_2^2$ directamente. Debes transformar primero.
+
+7.  **Definir mal el "éxito"** en proporciones. Si la pregunta es sobre defectuosos, π = π_defectuosos, no π_buenos.
+
+8.  **Confundir "diferencia ≥ 0" con "comparar"**: cuando dicen "$p_1$ supere a $p_2$", piden $P(p_1 - p_2 > 0)$, no $P(p_1 > p_2)$.
+
+9.  **Dobles negativos** en diferencias. Por ejemplo: $\mu_1 - \mu_2 = -0.5$ y la pregunta es sobre diferencia $< -0.8$. Calcula con cuidado: $-0.8 - (-0.5) = -0.3$.
+
+10. **Olvidar elevar σ al cuadrado** en razón de varianzas: si te dan σ, debes calcular σ² antes de usarlo.
+
+------------------------------------------------------------------------
+
+# 🎯 Resumen visual: árbol de decisión {#sec-arbol}
+
+```         
+PREGUNTA: ¿Qué pide el problema?
+│
+├── X̄ (una media muestral)
+│   ├── Pob. normal + σ conocido → CASO 1: pnorm(x, μ, σ/√n)
+│   ├── n > 30 + σ conocido → CASO 2 (TLC): pnorm(x, μ, σ/√n)
+│   └── Pob. normal + S muestral + n ≤ 30 → CASO 3: pt(T, n-1)
+│
+├── S² (una varianza muestral)
+│   └── Pob. normal + σ² conocido → χ²: pchisq((n-1)S²/σ², n-1)
+│
+├── p (una proporción muestral)
+│   └── π conocido + n grande → Normal: pnorm(p, π, √(π(1-π)/n))
+│
+├── X̄₁ − X̄₂ (diferencia de medias)
+│   ├── σ₁, σ₂ conocidos → Normal: pnorm(x, μ₁-μ₂, √(...))
+│   ├── σ desconocidos pero IGUALES → t con n₁+n₂-2 g.l. y Sp²
+│   └── σ desconocidos y DIFERENTES → t con Welch
+│
+├── S₁²/S₂² (razón de varianzas)
+│   └── Ambas pob. normales → F: pf(k·σ₂²/σ₁², n₁-1, n₂-1)
+│
+└── p₁ − p₂ (diferencia de proporciones)
+    └── π₁, π₂ conocidos + n grandes → Normal: pnorm(x, π₁-π₂, √(...))
+```
+
+------------------------------------------------------------------------
+
+# 🏆 Tips finales para el examen {#sec-tips}
+
+::: callout-tip
+## 5 pasos para cualquier problema
+
+1.  **Lee el enunciado dos veces** y subraya: la distribución, los valores poblacionales (μ, σ, π), los valores muestrales (S), los tamaños (n), y qué pide.
+2.  **Identifica el caso** con las palabras clave (sección 9).
+3.  **Escribe la fórmula** correspondiente con números reemplazados.
+4.  **Estandariza si es t-Student, Chi² o F**. Si es Normal, puedes ir directo.
+5.  **Calcula con R** y escribe la respuesta con interpretación.
+:::
+
+::: callout-important
+## Equivalencias útiles que debes recordar
+
+$$P(\bar{X} > k) = 1 - P(\bar{X} \leq k)$$
+
+$$P(a < \bar{X} < b) = P(\bar{X} < b) - P(\bar{X} < a)$$
+
+$$P(|\bar{X} - \mu| < k) = P(\mu-k < \bar{X} < \mu+k)$$
+
+$$\sum x_i \leq k \Leftrightarrow \bar{X} \leq k/n$$
+
+$$CV(X) = \dfrac{\sigma}{\mu}$$
+
+$$\text{Si } X \sim U[a,b]: \mu = \dfrac{a+b}{2}, \sigma^2 = \dfrac{(b-a)^2}{12}$$
+:::
+
+::: callout-note
+## Antes de entregar, verifica
+
+-   ¿Estás usando σ o σ/√n?
+-   ¿La probabilidad tiene sentido (entre 0 y 1)?
+-   ¿Es una probabilidad alta o baja según la intuición?
+-   ¿Tu cálculo va en la cola correcta (izquierda o derecha)?
+-   ¿Los grados de libertad son los correctos?
+-   ¿Despejaste correctamente para Chi² y F?
+:::
+
+------------------------------------------------------------------------
+
+# 📋 Checklist final
+
+Antes del examen verifica que dominas:
+
+-   [ ] Diferencia entre parámetro y estimador
+-   [ ] Las 3 fórmulas de la media muestral (Caso 1, 2, 3)
+-   [ ] La distribución Chi-cuadrado para $S^2$
+-   [ ] La distribución Normal para $p$
+-   [ ] Los 3 casos de diferencia de medias
+-   [ ] La distribución F para razón de varianzas
+-   [ ] La distribución Normal para diferencia de proporciones
+-   [ ] Las funciones R: `pnorm`, `pt`, `pchisq`, `pf` (y sus `q*` para cuantiles)
+-   [ ] Cuándo usar `lower.tail = FALSE`
+-   [ ] Cómo transformar enunciados con "supere a", "difiera de", "al menos", etc.
+-   [ ] Cómo despejar para Chi-cuadrado y F antes de usar R
+-   [ ] Las medias y varianzas de Poisson, Uniforme, Exponencial, Binomial
+
+------------------------------------------------------------------------
+
+**¡Mucha suerte en el examen!** 🍀
+
+> *"Una muestra bien seleccionada dice mucho de toda la población."*

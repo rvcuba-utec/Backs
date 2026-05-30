@@ -1,0 +1,805 @@
+FILE: src/main/java/com/example/project/ProjectApplication.java
+package com.example.project;
+
+import org.springframework.boot.SpringApplication;
+import org.springframework.boot.autoconfigure.SpringBootApplication;
+
+@SpringBootApplication
+public class ProjectApplication {
+
+	public static void main(String[] args) {
+		SpringApplication.run(ProjectApplication.class, args);
+	}
+
+}
+\n---\n
+FILE: src/main/java/com/example/project/enums/RoleName.java
+package com.example.project.enums;
+
+public enum RoleName {
+    ROLE_USER,
+    ROLE_ADMIN,
+}
+\n---\n
+FILE: src/main/java/com/example/project/enums/Status.java
+package com.example.project.enums;
+
+public enum Status {
+    PENDING,
+    PROCESSED,
+}
+\n---\n
+FILE: src/main/java/com/example/project/model/User.java
+package com.example.project.model;
+
+import com.example.project.enums.RoleName;
+import jakarta.persistence.CascadeType;
+import jakarta.persistence.Column;
+import jakarta.persistence.Entity;
+import jakarta.persistence.EnumType;
+import jakarta.persistence.Enumerated;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
+import jakarta.persistence.OneToMany;
+import jakarta.persistence.Table;
+import java.util.Collection;
+import java.util.List;
+import lombok.AllArgsConstructor;
+import lombok.Getter;
+import lombok.NoArgsConstructor;
+import lombok.Setter;
+import org.springframework.security.core.GrantedAuthority;
+import org.springframework.security.core.userdetails.UserDetails;
+
+@Entity
+@Table(name = "users")
+@Getter
+@Setter
+@NoArgsConstructor
+@AllArgsConstructor
+public class User implements UserDetails {
+
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Long id;
+
+    @Column(unique = true, nullable = false)
+    private String username;
+
+    @Column(nullable = false)
+    private String password;
+
+    @Column(unique = true, nullable = false)
+    private String email;
+
+    @Enumerated(EnumType.STRING)
+    private RoleName role;
+
+    @OneToMany(
+        mappedBy = "user",
+        cascade = CascadeType.ALL,
+        orphanRemoval = true
+    ) // poner en las notas
+    private List<Order> orders;
+
+    @Override
+    public Collection<? extends GrantedAuthority> getAuthorities() {
+        return List.of(
+            new org.springframework.security.core.authority.SimpleGrantedAuthority(
+                this.role.name()
+            )
+        );
+    }
+
+    @Override
+    public String getPassword() {
+        return this.password;
+    }
+
+    @Override
+    public String getUsername() {
+        return this.username;
+    }
+
+    @Override
+    public boolean isAccountNonExpired() {
+        return true;
+    }
+
+    @Override
+    public boolean isAccountNonLocked() {
+        return true;
+    }
+
+    @Override
+    public boolean isCredentialsNonExpired() {
+        return true;
+    }
+
+    @Override
+    public boolean isEnabled() {
+        return true;
+    }
+}
+\n---\n
+FILE: src/main/java/com/example/project/model/Order.java
+package com.example.project.model;
+
+import com.example.project.enums.Status;
+import jakarta.persistence.Column;
+import jakarta.persistence.Entity;
+import jakarta.persistence.FetchType;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
+import jakarta.persistence.JoinColumn;
+import jakarta.persistence.ManyToOne;
+import jakarta.persistence.Table;
+import java.math.BigDecimal;
+import java.time.LocalDateTime;
+import lombok.AllArgsConstructor;
+import lombok.Getter;
+import lombok.NoArgsConstructor;
+import lombok.Setter;
+
+@Entity
+@Table(name = "orders")
+@Getter
+@Setter
+@NoArgsConstructor
+@AllArgsConstructor
+public class Order {
+
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Long id;
+
+    @Column(nullable = false)
+    private String description;
+
+    @Column(nullable = false)
+    private BigDecimal totalAmount;
+
+    private LocalDateTime createdAt = LocalDateTime.now();
+
+    private Status status;
+
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "user_id", nullable = false)
+    private User user;
+}
+\n---\n
+FILE: src/main/java/com/example/project/repository/UserRepository.java
+package com.example.project.repository;
+
+import com.example.project.model.User;
+import java.util.Optional;
+import org.springframework.data.jpa.repository.JpaRepository;
+
+public interface UserRepository extends JpaRepository<User, Long> {
+    Optional<User> findByUsername(String username);
+}
+\n---\n
+FILE: src/main/java/com/example/project/repository/OrderRepository.java
+package com.example.project.repository;
+
+import com.example.project.model.Order;
+import java.util.List;
+import org.springframework.data.jpa.repository.JpaRepository;
+
+public interface OrderRepository extends JpaRepository<Order, Long> {
+    List<Order> findByUserId(Long userId);
+}
+\n---\n
+FILE: src/main/java/com/example/project/dto/ErrorResponse.java
+package com.example.project.dto;
+
+import java.time.LocalDateTime;
+import lombok.AllArgsConstructor;
+import lombok.Getter;
+import lombok.Setter;
+
+@Getter
+@Setter
+@AllArgsConstructor
+public class ErrorResponse {
+    private LocalDateTime timestamp;
+    private String message;
+    private String details;
+}
+\n---\n
+FILE: src/main/java/com/example/project/dto/OrderRequest.java
+package com.example.project.dto;
+
+import jakarta.validation.constraints.NotNull;
+import java.math.BigDecimal;
+import lombok.Getter;
+import lombok.RequiredArgsConstructor;
+import lombok.Setter;
+
+@Getter
+@Setter
+@RequiredArgsConstructor
+public class OrderRequest {
+
+    private String description;
+
+    @NotNull
+    private BigDecimal totalAmount;
+
+    Long userId;
+}
+\n---\n
+FILE: src/main/java/com/example/project/dto/OrderResponse.java
+package com.example.project.dto;
+
+import com.example.project.enums.Status;
+import java.math.BigDecimal;
+import java.time.LocalDateTime;
+import lombok.Getter;
+import lombok.RequiredArgsConstructor;
+import lombok.Setter;
+
+@Getter
+@Setter
+@RequiredArgsConstructor
+public class OrderResponse {
+
+    private Long id;
+
+    private String description;
+
+    private BigDecimal totalAmount;
+
+    private LocalDateTime createdAt;
+
+    private Status status;
+}
+\n---\n
+FILE: src/main/java/com/example/project/dto/UserResponse.java
+package com.example.project.dto;
+
+import com.example.project.enums.RoleName;
+import lombok.Getter;
+import lombok.RequiredArgsConstructor;
+import lombok.Setter;
+
+@Getter
+@Setter
+@RequiredArgsConstructor
+public class UserResponse {
+
+    private Long id;
+
+    private String username;
+
+    private String email;
+
+    private RoleName role;
+}
+\n---\n
+FILE: src/main/java/com/example/project/dto/SignInRequest.java
+package com.example.project.dto;
+
+import jakarta.validation.constraints.NotBlank;
+import lombok.Getter;
+import lombok.RequiredArgsConstructor;
+import lombok.Setter;
+
+@Getter
+@Setter
+@RequiredArgsConstructor
+public class SignInRequest {
+
+    @NotBlank(message = "El nombre de usuario es obligatorio")
+    private String username;
+
+    @NotBlank(message = "La contraseña es obligatoria")
+    private String password;
+}
+\n---\n
+FILE: src/main/java/com/example/project/dto/TokenResponse.java
+package com.example.project.dto;
+
+import lombok.AllArgsConstructor;
+import lombok.Getter;
+import lombok.Setter;
+
+@Getter
+@Setter
+@AllArgsConstructor
+public class TokenResponse {
+
+    private String token;
+}
+\n---\n
+FILE: src/main/java/com/example/project/service/OrderService.java
+package com.example.project.service;
+
+import com.example.project.dto.OrderRequest;
+import com.example.project.dto.OrderResponse;
+import com.example.project.enums.Status;
+import com.example.project.exception.ResourceNotFoundException;
+import com.example.project.model.Order;
+import com.example.project.model.User;
+import com.example.project.repository.OrderRepository;
+import com.example.project.repository.UserRepository;
+import lombok.RequiredArgsConstructor;
+import org.modelmapper.ModelMapper;
+import org.springframework.stereotype.Service;
+
+@Service
+@RequiredArgsConstructor
+public class OrderService {
+
+    private final OrderRepository orderRepository;
+    private final ModelMapper modelMapper;
+    private final UserRepository userRepository;
+
+    public OrderResponse createOrder(OrderRequest request) {
+        User user = userRepository
+            .findById(request.getUserId())
+            .orElseThrow(() ->
+                new ResourceNotFoundException("Usuario no encontrado")
+            );
+
+        Order order = modelMapper.map(request, Order.class);
+
+        order.setUser(user);
+        order.setStatus(Status.PENDING);
+
+        return modelMapper.map(
+            orderRepository.save(order),
+            OrderResponse.class
+        );
+    }
+}
+\n---\n
+FILE: src/main/java/com/example/project/service/UserService.java
+package com.example.project.service;
+
+import com.example.project.repository.UserRepository;
+import lombok.RequiredArgsConstructor;
+import org.springframework.security.core.userdetails.UserDetails;
+import org.springframework.security.core.userdetails.UserDetailsService;
+import org.springframework.security.core.userdetails.UsernameNotFoundException;
+import org.springframework.stereotype.Service;
+
+@Service
+@RequiredArgsConstructor
+public class UserService implements UserDetailsService {
+
+    private final UserRepository userRepository;
+
+    @Override
+    public UserDetails loadUserByUsername(String username)
+        throws UsernameNotFoundException {
+        return userRepository
+            .findByUsername(username)
+            .orElseThrow(() ->
+                new UsernameNotFoundException(
+                    "Usuario no encontrado: " + username
+                )
+            );
+    }
+}
+\n---\n
+FILE: src/main/java/com/example/project/service/AuthService.java
+package com.example.project.service;
+
+import com.example.project.dto.SignInRequest;
+import com.example.project.dto.TokenResponse;
+import com.example.project.dto.UserResponse;
+import com.example.project.model.User;
+import com.example.project.repository.UserRepository;
+import com.example.project.security.JwtService;
+import lombok.RequiredArgsConstructor;
+import org.modelmapper.ModelMapper;
+import org.springframework.security.authentication.AuthenticationManager;
+import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
+import org.springframework.security.crypto.password.PasswordEncoder;
+import org.springframework.stereotype.Service;
+
+@Service
+@RequiredArgsConstructor
+public class AuthService {
+
+    private final UserRepository userRepository;
+    private final PasswordEncoder passwordEncoder;
+    private final JwtService jwtService;
+    private final AuthenticationManager authenticationManager;
+    private final ModelMapper modelMapper;
+
+    public TokenResponse signIn(SignInRequest request) {
+        authenticationManager.authenticate(
+            new UsernamePasswordAuthenticationToken(
+                request.getUsername(),
+                request.getPassword()
+            )
+        );
+
+        User user = userRepository
+            .findByUsername(request.getUsername())
+            .orElseThrow();
+        String token = jwtService.generateToken(user);
+        return new TokenResponse(token);
+    }
+
+    public UserResponse createUser(User userRequest) {
+        userRequest.setPassword(
+            passwordEncoder.encode(userRequest.getPassword())
+        );
+        User savedUser = userRepository.save(userRequest);
+        return modelMapper.map(savedUser, UserResponse.class);
+    }
+}
+\n---\n
+FILE: src/main/java/com/example/project/config/ModelMapperConfig.java
+package com.example.project.config;
+
+import org.modelmapper.ModelMapper;
+import org.springframework.context.annotation.Bean;
+import org.springframework.context.annotation.Configuration;
+
+@Configuration
+public class ModelMapperConfig {
+
+    @Bean
+    public ModelMapper modelMapper() {
+        ModelMapper modelMapper = new ModelMapper();
+        modelMapper.getConfiguration().setAmbiguityIgnored(true);
+        return modelMapper;
+    }
+}
+\n---\n
+FILE: src/main/java/com/example/project/config/SecurityConfig.java
+package com.example.project.config;
+
+import com.example.project.security.JwtAuthorizationFilter;
+import com.example.project.service.UserService;
+import java.util.List;
+import org.springframework.context.annotation.Bean;
+import org.springframework.context.annotation.Configuration;
+import org.springframework.security.authentication.AuthenticationManager;
+import org.springframework.security.authentication.ProviderManager;
+import org.springframework.security.authentication.dao.DaoAuthenticationProvider;
+import org.springframework.security.config.annotation.method.configuration.EnableMethodSecurity;
+import org.springframework.security.config.annotation.web.builders.HttpSecurity;
+import org.springframework.security.config.annotation.web.configuration.EnableWebSecurity;
+import org.springframework.security.config.annotation.web.configurers.AbstractHttpConfigurer;
+import org.springframework.security.config.http.SessionCreationPolicy;
+import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
+import org.springframework.security.crypto.password.PasswordEncoder;
+import org.springframework.security.web.SecurityFilterChain;
+import org.springframework.security.web.authentication.UsernamePasswordAuthenticationFilter;
+
+@Configuration
+@EnableWebSecurity
+@EnableMethodSecurity(securedEnabled = true)
+public class SecurityConfig {
+
+    private final UserService userDetailsService;
+    private final JwtAuthorizationFilter jwtFilter;
+
+    public SecurityConfig(
+        UserService userDetailsService,
+        JwtAuthorizationFilter jwtFilter
+    ) {
+        this.userDetailsService = userDetailsService;
+        this.jwtFilter = jwtFilter;
+    }
+
+    @Bean
+    public PasswordEncoder passwordEncoder() {
+        return new BCryptPasswordEncoder();
+    }
+
+    @Bean
+    public DaoAuthenticationProvider authenticationProvider() {
+        DaoAuthenticationProvider provider = new DaoAuthenticationProvider(
+            userDetailsService
+        );
+        provider.setPasswordEncoder(passwordEncoder());
+        return provider;
+    }
+
+    @Bean
+    public AuthenticationManager authenticationManager() {
+        return new ProviderManager(List.of(authenticationProvider()));
+    }
+
+    // ...SecurityFilterChain filterChain(HttpSecurity http)
+    //
+    @Bean
+    public SecurityFilterChain filterChain(HttpSecurity http) throws Exception {
+        return http
+            .csrf(AbstractHttpConfigurer::disable)
+            .sessionManagement(manager ->
+                manager.sessionCreationPolicy(SessionCreationPolicy.STATELESS)
+            )
+            .authorizeHttpRequests(auth ->
+                auth
+                    .requestMatchers("/auth/**")
+                    .permitAll()
+                    .anyRequest()
+                    .authenticated()
+            )
+            .authenticationProvider(authenticationProvider())
+            .addFilterBefore(
+                jwtFilter,
+                UsernamePasswordAuthenticationFilter.class
+            )
+            .build();
+    }
+}
+\n---\n
+FILE: src/main/java/com/example/project/exception/ResourceNotFoundException.java
+package com.example.project.exception;
+
+import org.springframework.http.HttpStatus;
+import org.springframework.web.bind.annotation.ResponseStatus;
+
+@ResponseStatus(HttpStatus.NOT_FOUND)
+public class ResourceNotFoundException extends RuntimeException {
+    public ResourceNotFoundException(String message) {
+        super(message);
+    }
+}
+\n---\n
+FILE: src/main/java/com/example/project/exception/GlobalExceptionHandler.java
+package com.example.project.exception;
+
+import com.example.project.dto.ErrorResponse;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.ExceptionHandler;
+import org.springframework.web.bind.annotation.RestControllerAdvice;
+import org.springframework.web.context.request.WebRequest;
+
+import java.time.LocalDateTime;
+
+@RestControllerAdvice
+public class GlobalExceptionHandler {
+    @ExceptionHandler(ResourceNotFoundException.class)
+    public ResponseEntity<ErrorResponse> handleResourceNotFound(ResourceNotFoundException ex, WebRequest request) {
+        ErrorResponse error = new ErrorResponse(
+            LocalDateTime.now(),
+            ex.getMessage(),
+            request.getDescription(false)
+        );
+        return new ResponseEntity<>(error, HttpStatus.NOT_FOUND);
+    }
+}
+\n---\n
+FILE: src/main/java/com/example/project/security/JwtService.java
+package com.example.project.security;
+
+import io.jsonwebtoken.JwtException;
+import io.jsonwebtoken.Jwts;
+import io.jsonwebtoken.security.Keys;
+import java.security.Key;
+import java.util.Date;
+import javax.crypto.SecretKey;
+import org.springframework.beans.factory.annotation.Value;
+import org.springframework.security.core.GrantedAuthority;
+import org.springframework.security.core.userdetails.UserDetails;
+import org.springframework.stereotype.Component;
+
+@Component
+public class JwtService {
+
+    @Value("${jwt.secret}")
+    private String secret;
+
+    @Value("${jwt.expiration-access}")
+    private Long accessTokenExpiration;
+
+    private Key getSigningKey() {
+        return Keys.hmacShaKeyFor(secret.getBytes());
+    }
+
+    public String generateToken(UserDetails userDetails) {
+        Date now = new Date();
+        return Jwts.builder()
+            .subject(userDetails.getUsername())
+            .claim(
+                "roles",
+                userDetails
+                    .getAuthorities()
+                    .stream()
+                    .map(GrantedAuthority::getAuthority)
+                    .toList()
+            )
+            .issuedAt(now)
+            .expiration(new Date(now.getTime() + accessTokenExpiration))
+            .signWith(getSigningKey())
+            .compact();
+    }
+
+    public boolean isTokenValid(String token) {
+        try {
+            Jwts.parser()
+                .verifyWith((SecretKey) getSigningKey())
+                .build()
+                .parseSignedClaims(token);
+
+            return true;
+        } catch (JwtException | IllegalArgumentException e) {
+            // Token is invalid or expired
+            return false;
+        }
+    }
+
+    public String extractUsername(String token) {
+        return Jwts.parser()
+            .verifyWith((SecretKey) getSigningKey())
+            .build()
+            .parseSignedClaims(token)
+            .getPayload()
+            .getSubject();
+    }
+}
+\n---\n
+FILE: src/main/java/com/example/project/security/JwtAuthorizationFilter.java
+package com.example.project.security;
+
+import com.example.project.service.UserService;
+import jakarta.servlet.FilterChain;
+import jakarta.servlet.ServletException;
+import jakarta.servlet.http.HttpServletRequest;
+import jakarta.servlet.http.HttpServletResponse;
+import java.io.IOException;
+import lombok.RequiredArgsConstructor;
+import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
+import org.springframework.security.core.context.SecurityContext;
+import org.springframework.security.core.context.SecurityContextHolder;
+import org.springframework.security.core.userdetails.UserDetails;
+import org.springframework.security.web.authentication.WebAuthenticationDetailsSource;
+import org.springframework.stereotype.Component;
+import org.springframework.util.StringUtils;
+import org.springframework.web.filter.OncePerRequestFilter;
+
+@Component
+@RequiredArgsConstructor
+public class JwtAuthorizationFilter extends OncePerRequestFilter {
+
+    private final JwtService jwtService;
+    private final UserService userDetailsService;
+
+    @Override
+    protected final void doFilterInternal(
+        HttpServletRequest request,
+        HttpServletResponse response,
+        FilterChain filterChain
+    ) throws ServletException, IOException {
+        final String authHeader = request.getHeader("Authorization");
+
+        if (
+            StringUtils.hasText(authHeader) &&
+            StringUtils.startsWithIgnoreCase(authHeader, "Bearer ")
+        ) {
+            String token = authHeader.substring(7);
+
+            if (jwtService.isTokenValid(token)) {
+                String username = jwtService.extractUsername(token);
+
+                if (
+                    StringUtils.hasText(username) &&
+                    SecurityContextHolder.getContext().getAuthentication() ==
+                    null
+                ) {
+                    UserDetails userDetails =
+                        userDetailsService.loadUserByUsername(username);
+                    SecurityContext context =
+                        SecurityContextHolder.createEmptyContext();
+                    UsernamePasswordAuthenticationToken authToken =
+                        new UsernamePasswordAuthenticationToken(
+                            userDetails,
+                            null,
+                            userDetails.getAuthorities()
+                        );
+                    authToken.setDetails(
+                        new WebAuthenticationDetailsSource().buildDetails(
+                            request
+                        )
+                    );
+                    context.setAuthentication(authToken);
+                    SecurityContextHolder.setContext(context);
+                }
+            }
+        }
+        // follow the chain
+        filterChain.doFilter(request, response);
+    }
+}
+\n---\n
+FILE: src/main/java/com/example/project/controller/OrderController.java
+// FILE: src/main/java/com/example/project/controller/OrderController.java
+package com.example.project.controller;
+
+import com.example.project.dto.OrderRequest;
+import com.example.project.dto.OrderResponse;
+import com.example.project.service.OrderService;
+import jakarta.validation.Valid;
+import lombok.RequiredArgsConstructor;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
+import org.springframework.security.access.prepost.PreAuthorize;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RestController;
+
+@RestController
+@RequestMapping("/api/orders")
+@RequiredArgsConstructor
+public class OrderController {
+
+    private final OrderService orderService;
+
+    /**
+     * Endpoint protegido para crear una orden
+     * URL: POST http://localhost:8080/api/orders
+     * Requiere: Token JWT en la cabecera (Authorization: Bearer <token>)
+     */
+    @PostMapping
+    @PreAuthorize("hasRole('ROLE_USER') or hasRole('ROLE_ADMIN')") // Validación por rol de tu diapo
+    public ResponseEntity<OrderResponse> createOrder(
+        @Valid @RequestBody OrderRequest request
+    ) {
+        OrderResponse response = orderService.createOrder(request);
+        return ResponseEntity.status(HttpStatus.CREATED).body(response);
+    }
+}
+\n---\n
+FILE: src/main/java/com/example/project/controller/AuthController.java
+// FILE: src/main/java/com/example/project/controller/AuthController.java
+package com.example.project.controller;
+
+import com.example.project.dto.SignInRequest;
+import com.example.project.dto.TokenResponse;
+import com.example.project.dto.UserResponse;
+import com.example.project.model.User;
+import com.example.project.service.AuthService;
+import jakarta.validation.Valid;
+import lombok.RequiredArgsConstructor;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RestController;
+
+@RestController
+@RequestMapping("/auth")
+@RequiredArgsConstructor
+public class AuthController {
+
+    private final AuthService authService;
+
+    /**
+     * Endpoint para iniciar sesión (Login)
+     * URL: POST http://localhost:8080/auth/login
+     */
+    @PostMapping("/login")
+    public ResponseEntity<TokenResponse> login(
+        @Valid @RequestBody SignInRequest request
+    ) {
+        TokenResponse response = authService.signIn(request);
+        return ResponseEntity.ok(response);
+    }
+
+    /**
+     * Endpoint para registrar un nuevo usuario
+     * URL: POST http://localhost:8080/auth/register
+     */
+    @PostMapping("/register")
+    public ResponseEntity<UserResponse> register(
+        @Valid @RequestBody User userRequest
+    ) {
+        UserResponse response = authService.createUser(userRequest);
+        return ResponseEntity.status(HttpStatus.CREATED).body(response);
+    }
+}
+\n---\n

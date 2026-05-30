@@ -1,0 +1,30 @@
+
+# == CREATING ==
+mkdir my_new_project && cd my_new_project
+uv init
+uv add pandas numpy
+
+
+# == ACTIVATION ==
+source .venv/bin/activate
+zed .
+
+
+# == REOPEN ==
+cd ~/Documents/Uni/DB\ I/FirstProblem
+source .venv/bin/activate
+zed .
+
+
+# == MANAGING LIBRARIES ==
+uv add matplotlib
+uv remove matplotlib
+uv sync
+
+
+# == DELETING ENV ==
+rm -rf .venv
+
+
+# == DELETING CACHE ==
+uv cache clean

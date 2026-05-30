@@ -1,0 +1,4 @@
+"0","n=50"
+"0","MDFL<- sample_n(DFL,n,replace=FALSE) # al poner FALSE será sin reemplazo"
+"0","# Sin reemplazo: sacar un elemento y no devolverlo."
+"0","MDFL   #muestra del data frame limpio"
